@@ -6,6 +6,8 @@ The command center combines a selectable incident queue, a bundled interactive m
 
 ## Run locally
 
+On this prepared Windows installation, double-click `run.bat`. It starts the built app at `http://127.0.0.1:8000` and opens your browser after the server is ready. Keep its console open; Ctrl+C stops the server it started. If the app is already running, the launcher opens that instance. On a fresh installation, run the setup script below first.
+
 Ubuntu prerequisites: Python 3.10+, Node.js 20+, npm, G++ with C++17 support, and optionally CMake. Install system packages first, then:
 
 ```bash
