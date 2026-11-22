@@ -1471,6 +1471,33 @@ b {
   background: #294152;
   margin: 0 5px;
 }
+.triage-status {
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #2b4c5e;
+  background: #102532;
+  border-radius: 6px;
+}
+.triage-status > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: #a3c1d2;
+}
+.triage-status p {
+  margin-top: 10px;
+  color: #98b8cb;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.triage-status small {
+  display: block;
+  margin-top: 8px;
+  color: #70d6df;
+  font-size: 10px;
+}
 .checklist > div {
   display: flex;
   gap: 7px;

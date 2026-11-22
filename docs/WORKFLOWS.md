@@ -5,7 +5,8 @@ All steps use synthetic records. Sign in as `admin` for the complete local demon
 ## A. Incident to completed response
 
 1. Use the queue's plus button to create an incident. Supply a location, description, severity, affected count and network node.
-2. Select the new card. In Triage, advance NEW → VALIDATING → TRIAGED → PENDING.
+2. Select the new card. For a manual demonstration, pause the simulation first; a running simulation automatically moves newly arrived incidents into VALIDATING. In Triage, use Advance validation for NEW → VALIDATING → TRIAGED → PENDING. The panel shows the current status and next stage.
+   Already-pending seeded incidents show Continue to dispatch. Assigned/En Route/On Site incidents show View response progress; their validation is already complete. Closed incidents link to History.
 3. Generate a dispatch recommendation. Review capability checks, supplies, rejected alternatives and the proposed route.
 4. Approve the recommendation. Confirm the team becomes unavailable and stock is reserved.
 5. Update ASSIGNED → EN_ROUTE → ON_SITE → COMPLETED in Dispatch, or let the server simulation progress a valid approved assignment.

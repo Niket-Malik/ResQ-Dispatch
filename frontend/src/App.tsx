@@ -46,6 +46,7 @@ import {
 import OperationsMap from "./Map";
 const Workspace = lazy(() => import("./Workspace"));
 import { api, Badge, Modal, Field, Submit, Empty, label, time } from "./lib";
+import { getTriageAction } from "./triage";
 const nav = [
   ["Command Center", LayoutDashboard],
   ["Incidents", ClipboardList],
@@ -196,6 +197,12 @@ export default function App() {
     incidents[0];
   const selectedRef = useRef<string | undefined>(selected?.id);
   selectedRef.current = selected?.id;
+  const canUpdateIncidents = ["admin", "dispatcher"].includes(user?.role);
+  const triageAction = getTriageAction(
+    selected?.status,
+    !!selected?.assigned_team,
+    canUpdateIncidents,
+  );
   const filtered = arrived
     .filter(
       (i) =>
@@ -231,7 +238,9 @@ export default function App() {
       ? Math.round((1 - available / data.teams.length) * 100)
       : 0;
   const transition = async (status: string) => {
-    if (await run(`/incidents/${selected.id}/transition`, { status }))
+    const incidentId = selected.id;
+    setSelectedId(incidentId);
+    if (await run(`/incidents/${incidentId}/transition`, { status }))
       setMessage({ text: `Incident ${label(status)}` });
   };
   const recommend = async () => {
@@ -905,6 +914,36 @@ export default function App() {
                     {tab === "Triage" && (
                       <>
                         <div className="section-label">VALIDATION & TRIAGE</div>
+                        <div className="triage-status" role="status">
+                          <div>
+                            <span>Current status</span>
+                            <Badge tone="cyan">{label(selected.status)}</Badge>
+                          </div>
+                          <p id="triage-action-description">
+                            {triageAction.description}
+                          </p>
+                          {triageAction.nextStatus && (
+                            <small>
+                              Next stage: {label(triageAction.nextStatus)}
+                            </small>
+                          )}
+                        </div>
+                        <button
+                          className="primary full"
+                          disabled={busy || triageAction.disabled}
+                          aria-describedby="triage-action-description"
+                          aria-busy={busy && !!triageAction.nextStatus}
+                          onClick={() =>
+                            triageAction.nextStatus
+                              ? transition(triageAction.nextStatus)
+                              : setTab(triageAction.tab || "History")
+                          }
+                        >
+                          {busy && triageAction.nextStatus
+                            ? "Saving validation…"
+                            : triageAction.label}{" "}
+                          <ChevronRight size={15} />
+                        </button>
                         {(selected.validation_warnings || []).map(
                           (warning: string) => (
                             <div className="inline-error" key={warning}>
@@ -937,6 +976,13 @@ export default function App() {
                         <Field label="Severity">
                           <select
                             value={selected.severity}
+                            disabled={
+                              busy ||
+                              !canUpdateIncidents ||
+                              ["COMPLETED", "CANCELLED"].includes(
+                                selected.status,
+                              )
+                            }
                             onChange={(e) =>
                               run(
                                 "/incidents/" + selected.id,
@@ -969,30 +1015,16 @@ export default function App() {
                             </span>
                           ))}
                         </div>
+
                         <button
-                          className="primary full"
+                          className="danger-button full"
                           disabled={
                             busy ||
-                            !["NEW", "VALIDATING", "TRIAGED"].includes(
+                            !canUpdateIncidents ||
+                            ["COMPLETED", "CANCELLED", "ESCALATED"].includes(
                               selected.status,
                             )
                           }
-                          onClick={() =>
-                            transition(
-                              (
-                                {
-                                  NEW: "VALIDATING",
-                                  VALIDATING: "TRIAGED",
-                                  TRIAGED: "PENDING",
-                                } as any
-                              )[selected.status],
-                            )
-                          }
-                        >
-                          Advance validation <ChevronRight size={15} />
-                        </button>
-                        <button
-                          className="danger-button full"
                           onClick={() => transition("ESCALATED")}
                         >
                           Escalate incident

@@ -48,6 +48,11 @@ test("queue search and map selection update details", async ({ page }) => {
 });
 
 test("create and validate a new synthetic incident", async ({ page }) => {
+  const simulationToggle = page.getByRole("button", { name: "Play or pause simulation", exact: true });
+  if (await simulationToggle.getAttribute("title") === "Pause simulation") {
+    await simulationToggle.click();
+    await expect(simulationToggle).toHaveAttribute("title", "Start simulation");
+  }
   await page
     .getByRole("button", { name: "Create incident", exact: true })
     .click();
@@ -72,6 +77,18 @@ test("create and validate a new synthetic incident", async ({ page }) => {
       .click();
     await expect(page.locator(".lifecycle .current")).toHaveText(next);
   }
+  await expect(
+    page.getByRole("button", { name: "Continue to dispatch", exact: true }),
+  ).toBeEnabled();
+  await expect(page.locator(".triage-status")).toContainText(
+    "Validation is complete",
+  );
+  await page
+    .getByRole("button", { name: "Continue to dispatch", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Generate dispatch plan", exact: true }),
+  ).toBeVisible();
 });
 
 test("actual C++ scheduling produces a Gantt chart", async ({ page }) => {
@@ -109,6 +126,20 @@ test("approve a feasible response and release its resources", async ({
   for (const next of ["EN_ROUTE", "ON_SITE", "COMPLETED"]) {
     await status.selectOption(next);
     await expect(status).toHaveValue(next);
+    if (next === "ON_SITE") {
+      await page.getByRole("button", { name: "Triage", exact: true }).click();
+      await expect(page.locator(".triage-status")).toContainText("On Site");
+      await expect(
+        page.getByRole("button", {
+          name: "View response progress",
+          exact: true,
+        }),
+      ).toBeEnabled();
+      await page
+        .getByRole("button", { name: "View response progress", exact: true })
+        .click();
+      await expect(status).toHaveValue("ON_SITE");
+    }
   }
 });
 

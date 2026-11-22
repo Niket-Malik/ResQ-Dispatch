@@ -11,6 +11,7 @@ From the project root after setup:
 .venv/bin/python cpp-engine/tests/benchmark.py
 .venv/bin/python -m pytest tests/backend -q
 npm --prefix frontend run build
+npm --prefix frontend run test:unit
 ```
 
 Windows uses `.venv\Scripts\python.exe` and `npm.cmd`. CMake also registers the engine checks for CTest when Python is discovered.
@@ -27,6 +28,7 @@ For the engine suite, backend suite and production build together, run `bash scr
 | Backend integration and concurrency suite | Passed, 20 tests | Final independent run: 20 passing in 6.16 seconds; includes authenticated WebSocket push, arrival gates, blocked-route handling, CSV import, warehouse bounds and user management |
 | Initial Alembic migration | Passed | Upgrade/current verified at `001_initial` by backend agent |
 | Frontend TypeScript and production build | Passed | Production assets generated; chart/workspace bundles split from the command center |
+| Triage action regression tests | Passed, 16 tests | `npm --prefix frontend run test:unit`; covers validation stages, Pending dispatch navigation, active response progress, terminal history and role restrictions |
 | Browser end-to-end flows | Core workflows passed | Connected-browser checks detailed in `docs/UI_VERIFICATION.md`; production and phone layout inspected |
 | Standalone Playwright suite | 10 tests discovered; runner unexecuted | Source included in `frontend/tests/e2e/`; browser checks above are separate evidence |
 | Ubuntu runtime / pthread branch | Unverified on original host | Windows host has no configured Linux runtime; Ubuntu build instructions supplied |

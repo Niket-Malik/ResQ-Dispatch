@@ -32,6 +32,8 @@ Screenshots in `docs/screenshots/` record desktop and phone layouts. UI operatio
 
 ## Reusable end-to-end suite
 
+On 23 November 2026 the triage action was verified again in the production build. A new synthetic incident progressed through validation and into Pending; Continue to dispatch opened the planning controls. An approved incident at On Site displayed an enabled View response progress action instead of an unexplained disabled validation button. The panel now states the current status and next action. A running simulation may automatically advance NEW to VALIDATING; pause it for a manual three-click demonstration. Sixteen isolated frontend regression tests cover these state/role combinations.
+
 Ten Playwright tests are included in `frontend/tests/e2e/operations.spec.ts`. Discovery was checked with `npm --prefix frontend run test:e2e -- --list`. The separate Playwright runner was **not executed** in this environment; the browser checks above were performed using the connected browser automation tools.
 
 To run the suite yourself, start the app with the supplied run script, then in another terminal:
