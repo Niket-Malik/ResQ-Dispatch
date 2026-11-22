@@ -47,3 +47,5 @@ npm run test:e2e
 Use the starter flood scenario and documented demo credentials. The suite adds synthetic incidents and shelter groups and advances the scenario clock. Use a separate local database for repeatable test runs by setting `RESQ_DATABASE_URL` before launching the backend.
 
 The checks are not a complete accessibility audit, exhaustive test of every role/control combination, performance load test, or long-running simulation soak test. Full event-replay equivalence, general multi-instance deadlock detection, every specialized report format, and all advanced requirements in the master specification are not verified or claimed.
+
+Escalation restart was subsequently verified on 23 November 2026: an assigned synthetic incident was escalated, Restart validation opened the release confirmation, Keep current response left it escalated, and confirmation returned it to VALIDATING. Advance validation then progressed through TRIAGED to PENDING. The original user incidents were left unchanged. The current regression suites have 18 frontend unit tests and 22 backend tests; the standalone Playwright suite remains unexecuted.

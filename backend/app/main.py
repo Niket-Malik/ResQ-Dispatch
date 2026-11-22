@@ -154,7 +154,7 @@ def delete_incident(incident_id:str,user=Depends(roles('dispatcher')),db=Depends
 
 @app.post('/api/incidents/{incident_id}/transition')
 def status(incident_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
-    return s.transition(db,s.require(db,Incident,incident_id),str(data.get('status','')),user,str(data.get('note','')))
+    return s.transition(db,s.require(db,Incident,incident_id),str(data.get('status','')),user,str(data.get('note','')),release_assignment=data.get('release_assignment') is True)
 
 @app.post('/api/incidents/{incident_id}/recommend')
 def recommendation(incident_id:str,user=Depends(roles('dispatcher')),db=Depends(db_dep)):

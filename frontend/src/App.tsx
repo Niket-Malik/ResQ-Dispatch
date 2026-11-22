@@ -237,11 +237,31 @@ export default function App() {
     utilization = data.teams?.length
       ? Math.round((1 - available / data.teams.length) * 100)
       : 0;
-  const transition = async (status: string) => {
+  const transition = async (status: string, releaseAssignment = false) => {
     const incidentId = selected.id;
     setSelectedId(incidentId);
-    if (await run(`/incidents/${incidentId}/transition`, { status }))
+    const result = await run(`/incidents/${incidentId}/transition`, {
+      status,
+      ...(releaseAssignment ? { release_assignment: true } : {}),
+    });
+    if (result) {
+      setRecommendation(null);
+      setRoute(null);
       setMessage({ text: `Incident ${label(status)}` });
+    }
+    return result;
+  };
+  const requestTransition = (status: string) => {
+    if (
+      status === "VALIDATING" &&
+      selected.status === "ESCALATED" &&
+      selected.assigned_team
+    ) {
+      setSelectedId(selected.id);
+      setModal("restart-validation");
+    } else {
+      transition(status);
+    }
   };
   const recommend = async () => {
     const incidentId = selected.id;
@@ -935,7 +955,7 @@ export default function App() {
                           aria-busy={busy && !!triageAction.nextStatus}
                           onClick={() =>
                             triageAction.nextStatus
-                              ? transition(triageAction.nextStatus)
+                              ? requestTransition(triageAction.nextStatus)
                               : setTab(triageAction.tab || "History")
                           }
                         >
@@ -1181,7 +1201,7 @@ export default function App() {
                           <select
                             aria-label="Incident lifecycle status"
                             value={selected.status}
-                            onChange={(e) => transition(e.target.value)}
+                            onChange={(e) => requestTransition(e.target.value)}
                           >
                             {[
                               "NEW",
@@ -1787,6 +1807,31 @@ export default function App() {
             ))}
             <Submit busy={busy}>Save changes</Submit>
           </form>
+        </Modal>
+      )}
+      {modal === "restart-validation" && selected && (
+        <Modal title="Restart validation?" onClose={() => setModal("")}>
+          <p className="subtle">
+            Incident {selected.id} currently has team {selected.assigned_team}{" "}
+            assigned. Restarting validation will release that team and all
+            reserved resources, and return this incident to VALIDATING. Review
+            and approve a new dispatch plan after triage.
+          </p>
+          <button
+            className="primary full"
+            disabled={busy}
+            onClick={async () => {
+              if (await transition("VALIDATING", true)) {
+                setModal("");
+                setTab("Triage");
+              }
+            }}
+          >
+            Confirm restart validation
+          </button>
+          <button className="full" disabled={busy} onClick={() => setModal("")}>
+            Keep current response
+          </button>
         </Modal>
       )}
       {modal === "delete" && selected && (

@@ -48,8 +48,11 @@ test("queue search and map selection update details", async ({ page }) => {
 });
 
 test("create and validate a new synthetic incident", async ({ page }) => {
-  const simulationToggle = page.getByRole("button", { name: "Play or pause simulation", exact: true });
-  if (await simulationToggle.getAttribute("title") === "Pause simulation") {
+  const simulationToggle = page.getByRole("button", {
+    name: "Play or pause simulation",
+    exact: true,
+  });
+  if ((await simulationToggle.getAttribute("title")) === "Pause simulation") {
     await simulationToggle.click();
     await expect(simulationToggle).toHaveAttribute("title", "Start simulation");
   }
@@ -122,6 +125,47 @@ test("approve a feasible response and release its resources", async ({
     .getByRole("button", { name: "Approve dispatch", exact: true })
     .click();
   const status = page.getByLabel("Incident lifecycle status", { exact: true });
+  await expect(status).toHaveValue("ASSIGNED");
+  await page.getByRole("button", { name: "Triage", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Escalate incident", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Restart validation", exact: true })
+    .click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "release that team and all reserved resources",
+  );
+  await page
+    .getByRole("button", { name: "Keep current response", exact: true })
+    .click();
+  await expect(page.locator(".triage-status .badge")).toHaveText("Escalated");
+  await page
+    .getByRole("button", { name: "Restart validation", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Confirm restart validation", exact: true })
+    .click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.locator(".triage-status .badge")).toHaveText("Validating");
+  for (const next of ["Triaged", "Pending"]) {
+    await page
+      .getByRole("button", { name: "Advance validation", exact: true })
+      .click();
+    await expect(page.locator(".lifecycle .current")).toHaveText(next);
+  }
+  await page
+    .getByRole("button", { name: "Continue to dispatch", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Generate dispatch plan", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Approve dispatch", exact: true }),
+  ).toBeEnabled();
+  await page
+    .getByRole("button", { name: "Approve dispatch", exact: true })
+    .click();
   await expect(status).toHaveValue("ASSIGNED");
   for (const next of ["EN_ROUTE", "ON_SITE", "COMPLETED"]) {
     await status.selectOption(next);

@@ -210,10 +210,15 @@ def dispatch(db,inc,team_id,user,recommendation_id=None,reassignment=False):
     audit(db,user,'dispatch.commit',inc.id,team.id,inc.scenario_id)
     return {'incident':payload(inc),'team':payload(team),'route':rt}
 
-def transition(db,inc,status,user,note=''):
+def transition(db,inc,status,user,note='',release_assignment=False):
     if status not in TRANSITIONS.get(inc.status,set()):fail(f'Invalid transition: {inc.status} → {status}')
     if status in ['EN_ROUTE','ON_SITE','COMPLETED'] and not inc.assigned_team:fail('Active team assignment is required')
     if status=='TRIAGED' and (not inc.data['description'] or not inc.data['capabilities']):fail('Description and required capabilities must be validated')
+    if inc.status=='ESCALATED' and status=='PENDING' and inc.assigned_team:fail('Use Restart validation in Triage before returning an assigned escalated incident to Pending.')
+    if inc.status=='ESCALATED' and status=='VALIDATING' and inc.assigned_team:
+        if not release_assignment:fail('Restarting validation releases the assigned team and reserved resources. Confirm Restart validation in Triage to continue.')
+        release(db,inc)
+        note=note or 'Escalated incident returned for validation; assigned team and reserved resources released.'
     inc.status=status
     if status in TERMINAL: release(db,inc)
     if status=='BLOCKED' and inc.assigned_team:release(db,inc)

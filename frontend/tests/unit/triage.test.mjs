@@ -75,10 +75,24 @@ test("unassigned escalated incidents can restart validation", () => {
   assert.equal(action.label, "Restart validation");
   assert.equal(action.nextStatus, "VALIDATING");
 });
-test("escalation with an existing team keeps the response progress action", () => {
+test("escalation with an existing team requires an explicit release confirmation", () => {
   const action = getTriageAction("ESCALATED", true);
-  assert.equal(action.tab, "Dispatch");
-  assert.equal(action.nextStatus, undefined);
+  assert.equal(action.label, "Restart validation");
+  assert.equal(action.nextStatus, "VALIDATING");
+  assert.equal(action.disabled, false);
+  assert.equal(action.requiresReleaseConfirmation, true);
+  assert.match(
+    action.description,
+    /releases its current team and reserved resources/,
+  );
+});
+test("unassigned escalations do not request a resource release confirmation", () => {
+  assert.equal(getTriageAction("ESCALATED").requiresReleaseConfirmation, false);
+});
+test("read-only users cannot restart an assigned escalation", () => {
+  const action = getTriageAction("ESCALATED", true, false);
+  assert.equal(action.disabled, true);
+  assert.match(action.description, /administrator or dispatcher/);
 });
 test("analysts can inspect a validated response without write permission", () => {
   assert.notEqual(getTriageAction("PENDING", false, false).disabled, true);

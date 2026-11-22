@@ -243,3 +243,47 @@ def test_scheduled_incident_cannot_dispatch_before_arrival(client):
     assert response.status_code==409 and 'not arrived' in response.json()['detail']
     after=state(client)
     assert before['resources']==after['resources'] and before['teams']==after['teams']
+
+
+def test_unassigned_escalation_can_restart_validation(client):
+    inc=new_incident(client)
+    assert client.post(f'/api/incidents/{inc["id"]}/transition',json={'status':'ESCALATED'}).status_code==200
+    response=client.post(f'/api/incidents/{inc["id"]}/transition',json={'status':'VALIDATING'})
+    assert response.status_code==200,response.text
+    assert response.json()['status']=='VALIDATING'
+    assert response.json()['assigned_team'] is None
+
+
+def test_assigned_escalation_restart_requires_confirmation_and_releases_atomically(client):
+    inc=new_incident(client,required_resources={'medical_supplies':2,'water':3})
+    prepare(client,inc)
+    before=state(client)
+    recommendation=client.post(f'/api/incidents/{inc["id"]}/recommend').json()
+    assert recommendation['feasible'],recommendation
+    team_id=recommendation['team_id']
+    approved=client.post(f'/api/incidents/{inc["id"]}/dispatch',json={'team_id':team_id,'recommendation_id':recommendation['id']})
+    assert approved.status_code==200,approved.text
+    assert client.post(f'/api/incidents/{inc["id"]}/transition',json={'status':'ESCALATED'}).status_code==200
+    reserved=state(client)
+    for body in [{'status':'VALIDATING'},{'status':'VALIDATING','release_assignment':'true'},{'status':'PENDING'}]:
+        rejected=client.post(f'/api/incidents/{inc["id"]}/transition',json=body)
+        assert rejected.status_code==409,rejected.text
+    unchanged=state(client)
+    assert unchanged['resources']==reserved['resources']
+    assert unchanged['teams']==reserved['teams']
+    assert next(i for i in unchanged['incidents'] if i['id']==inc['id'])['status']=='ESCALATED'
+    restarted=client.post(f'/api/incidents/{inc["id"]}/transition',json={'status':'VALIDATING','release_assignment':True})
+    assert restarted.status_code==200,restarted.text
+    assert restarted.json()['status']=='VALIDATING' and restarted.json()['assigned_team'] is None
+    released=state(client)
+    assert released['resources']==before['resources']
+    team=next(t for t in released['teams'] if t['id']==team_id)
+    assert team['available'] and team['assigned_incident'] is None
+    assert 'resources released' in restarted.json()['history'][-1]['action']
+    for status in ['TRIAGED','PENDING']:
+        assert client.post(f'/api/incidents/{inc["id"]}/transition',json={'status':status}).status_code==200
+    fresh=client.post(f'/api/incidents/{inc["id"]}/recommend').json()
+    assert fresh['feasible'],fresh
+    assert client.post(f'/api/incidents/{inc["id"]}/dispatch',json={'team_id':fresh['team_id'],'recommendation_id':fresh['id']}).status_code==200
+    assert client.post(f'/api/incidents/{inc["id"]}/transition',json={'status':'CANCELLED'}).status_code==200
+    assert state(client)['resources']==before['resources']

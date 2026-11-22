@@ -4,6 +4,7 @@ type TriageAction = {
   nextStatus?: string;
   tab?: "Dispatch" | "History";
   disabled?: boolean;
+  requiresReleaseConfirmation?: boolean;
 };
 
 /** Keep validation actions separate from the response stages that follow them. */
@@ -17,7 +18,7 @@ export function getTriageAction(
       NEW: "VALIDATING",
       VALIDATING: "TRIAGED",
       TRIAGED: "PENDING",
-      ESCALATED: hasAssignment ? undefined : "VALIDATING",
+      ESCALATED: "VALIDATING",
     } as Record<string, string | undefined>
   )[status];
 
@@ -26,10 +27,13 @@ export function getTriageAction(
       label:
         status === "ESCALATED" ? "Restart validation" : "Advance validation",
       description: canMutate
-        ? "Review the incident information, then advance to the next validation stage."
+        ? status === "ESCALATED" && hasAssignment
+          ? "Restart validation to review this escalated incident. Confirmation releases its current team and reserved resources; a new dispatch approval will be required."
+          : "Review the incident information, then advance to the next validation stage."
         : "Only an administrator or dispatcher can advance validation. Sign in with an authorized account to update this incident.",
       nextStatus,
       disabled: !canMutate,
+      requiresReleaseConfirmation: status === "ESCALATED" && hasAssignment,
     };
   }
   if (status === "PENDING") {
@@ -40,10 +44,7 @@ export function getTriageAction(
       tab: "Dispatch",
     };
   }
-  if (
-    ["ASSIGNED", "EN_ROUTE", "ON_SITE"].includes(status) ||
-    (status === "ESCALATED" && hasAssignment)
-  ) {
+  if (["ASSIGNED", "EN_ROUTE", "ON_SITE"].includes(status)) {
     return {
       label: "View response progress",
       description:
