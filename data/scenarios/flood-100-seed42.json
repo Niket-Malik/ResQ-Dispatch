@@ -1,0 +1,6644 @@
+{
+  "scenario": {
+    "id": "SCN-01947876d1",
+    "name": "Don Valley flood response",
+    "template": "flood",
+    "count": 100,
+    "seed": 42,
+    "teams": 14,
+    "road_blockage": 0.04,
+    "shelter_capacity": 240,
+    "supply_stock": 500,
+    "arrival_rate": 3,
+    "duration": 3600,
+    "created_at": "2026-11-22T16:54:06.738932+00:00",
+    "synthetic": true,
+    "mode": "disaster"
+  },
+  "incidents": [
+    {
+      "id": "INC-0042-0001-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N78",
+      "severity": "MEDIUM",
+      "affected": 9,
+      "service_duration": 21.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Queens Quay",
+      "x": 710,
+      "y": 875,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.769652+00:00",
+      "updated_at": "2026-11-22T16:54:06.769652+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 44.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.769652+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0002-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N57",
+      "severity": "LOW",
+      "affected": 12,
+      "service_duration": 35.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & King St W",
+      "x": 395,
+      "y": 675,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.771394+00:00",
+      "updated_at": "2026-11-22T16:54:06.771394+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 26.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.771394+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0003-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N57",
+      "severity": "HIGH",
+      "affected": 4,
+      "service_duration": 34.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & King St W",
+      "x": 395,
+      "y": 675,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.772862+00:00",
+      "updated_at": "2026-11-22T16:54:06.772862+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 62.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.772862+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0004-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N66",
+      "severity": "MEDIUM",
+      "affected": 4,
+      "service_duration": 16.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Front St",
+      "x": 395,
+      "y": 775,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.774405+00:00",
+      "updated_at": "2026-11-22T16:54:06.774405+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 42.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.774405+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0005-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N9",
+      "severity": "MEDIUM",
+      "affected": 4,
+      "service_duration": 16.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Harbord St",
+      "x": 80,
+      "y": 175,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.775951+00:00",
+      "updated_at": "2026-11-22T16:54:06.775951+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 42.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.775951+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0006-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N40",
+      "severity": "LOW",
+      "affected": 2,
+      "service_duration": 12.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & Queen St W",
+      "x": 500,
+      "y": 475,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.777420+00:00",
+      "updated_at": "2026-11-22T16:54:06.777420+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 21.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.777420+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0007-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N29",
+      "severity": "HIGH",
+      "affected": 3,
+      "service_duration": 30.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Dundas St W",
+      "x": 290,
+      "y": 375,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.778785+00:00",
+      "updated_at": "2026-11-22T16:54:06.778785+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 61.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.778785+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0008-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N8",
+      "severity": "HIGH",
+      "affected": 6,
+      "service_duration": 25.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & Bloor St W",
+      "x": 920,
+      "y": 75,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.780568+00:00",
+      "updated_at": "2026-11-22T16:54:06.780568+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 63.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.780568+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0009-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N53",
+      "severity": "CRITICAL",
+      "affected": 7,
+      "service_duration": 20.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & Richmond St",
+      "x": 920,
+      "y": 575,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.782418+00:00",
+      "updated_at": "2026-11-22T16:54:06.782418+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 83.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.782418+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0010-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N2",
+      "severity": "LOW",
+      "affected": 10,
+      "service_duration": 20.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Bloor St W",
+      "x": 290,
+      "y": 75,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.785593+00:00",
+      "updated_at": "2026-11-22T16:54:06.785593+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 25.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.785593+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0011-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N0",
+      "severity": "LOW",
+      "affected": 5,
+      "service_duration": 32.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Bloor St W",
+      "x": 80,
+      "y": 75,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.787417+00:00",
+      "updated_at": "2026-11-22T16:54:06.787417+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 22.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.787417+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0012-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N53",
+      "severity": "MEDIUM",
+      "affected": 12,
+      "service_duration": 25.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & Richmond St",
+      "x": 920,
+      "y": 575,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.788824+00:00",
+      "updated_at": "2026-11-22T16:54:06.788824+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 46.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.788824+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0013-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N28",
+      "severity": "MEDIUM",
+      "affected": 5,
+      "service_duration": 21.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & Dundas St W",
+      "x": 185,
+      "y": 375,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.790158+00:00",
+      "updated_at": "2026-11-22T16:54:06.790158+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 42.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.790158+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0014-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N3",
+      "severity": "HIGH",
+      "affected": 11,
+      "service_duration": 29.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Bloor St W",
+      "x": 395,
+      "y": 75,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.791415+00:00",
+      "updated_at": "2026-11-22T16:54:06.791415+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 65.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.791415+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0015-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N21",
+      "severity": "LOW",
+      "affected": 3,
+      "service_duration": 27.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & College St",
+      "x": 395,
+      "y": 275,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.792589+00:00",
+      "updated_at": "2026-11-22T16:54:06.792589+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 21.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.792589+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0016-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N3",
+      "severity": "LOW",
+      "affected": 10,
+      "service_duration": 26.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Bloor St W",
+      "x": 395,
+      "y": 75,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.793673+00:00",
+      "updated_at": "2026-11-22T16:54:06.793673+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 25.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.793673+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0017-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N10",
+      "severity": "MEDIUM",
+      "affected": 3,
+      "service_duration": 35.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & Harbord St",
+      "x": 185,
+      "y": 175,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.794799+00:00",
+      "updated_at": "2026-11-22T16:54:06.794799+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 41.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.794799+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0018-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N23",
+      "severity": "CRITICAL",
+      "affected": 7,
+      "service_duration": 18.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Church St & College St",
+      "x": 605,
+      "y": 275,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.795985+00:00",
+      "updated_at": "2026-11-22T16:54:06.795985+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 83.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.795985+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0019-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N58",
+      "severity": "HIGH",
+      "affected": 7,
+      "service_duration": 16.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & King St W",
+      "x": 500,
+      "y": 675,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.797824+00:00",
+      "updated_at": "2026-11-22T16:54:06.797824+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 63.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.797824+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0020-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N32",
+      "severity": "LOW",
+      "affected": 8,
+      "service_duration": 8.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Church St & Dundas St W",
+      "x": 605,
+      "y": 375,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.798884+00:00",
+      "updated_at": "2026-11-22T16:54:06.798884+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 24.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.798884+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0021-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N6",
+      "severity": "LOW",
+      "affected": 6,
+      "service_duration": 15.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Bloor St W",
+      "x": 710,
+      "y": 75,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.799926+00:00",
+      "updated_at": "2026-11-22T16:54:06.799926+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 23.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.799926+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0022-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N5",
+      "severity": "MEDIUM",
+      "affected": 4,
+      "service_duration": 14.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Church St & Bloor St W",
+      "x": 605,
+      "y": 75,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.800986+00:00",
+      "updated_at": "2026-11-22T16:54:06.800986+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 42.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.800986+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0023-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N79",
+      "severity": "HIGH",
+      "affected": 3,
+      "service_duration": 23.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Queens Quay",
+      "x": 815,
+      "y": 875,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.802042+00:00",
+      "updated_at": "2026-11-22T16:54:06.802042+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 61.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.802042+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0024-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N72",
+      "severity": "LOW",
+      "affected": 8,
+      "service_duration": 30.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Queens Quay",
+      "x": 80,
+      "y": 875,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.803093+00:00",
+      "updated_at": "2026-11-22T16:54:06.803093+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 24.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.803093+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0025-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N47",
+      "severity": "HIGH",
+      "affected": 10,
+      "service_duration": 31.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Richmond St",
+      "x": 290,
+      "y": 575,
+      "arrival_time": 0,
+      "created_at": "2026-11-22T16:54:06.804157+00:00",
+      "updated_at": "2026-11-22T16:54:06.804157+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 65.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.804157+00:00",
+          "action": "Created",
+          "status": "PENDING"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "PENDING",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0026-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N20",
+      "severity": "LOW",
+      "affected": 2,
+      "service_duration": 26.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & College St",
+      "x": 290,
+      "y": 275,
+      "arrival_time": 500.00000000000006,
+      "created_at": "2026-11-22T16:54:06.805241+00:00",
+      "updated_at": "2026-11-22T16:54:06.805241+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 21.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.805241+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0027-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N39",
+      "severity": "MEDIUM",
+      "affected": 7,
+      "service_duration": 20.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Queen St W",
+      "x": 395,
+      "y": 475,
+      "arrival_time": 520.0,
+      "created_at": "2026-11-22T16:54:06.806374+00:00",
+      "updated_at": "2026-11-22T16:54:06.806374+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 43.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.806374+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0028-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N9",
+      "severity": "MEDIUM",
+      "affected": 11,
+      "service_duration": 15.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Harbord St",
+      "x": 80,
+      "y": 175,
+      "arrival_time": 540.0,
+      "created_at": "2026-11-22T16:54:06.807430+00:00",
+      "updated_at": "2026-11-22T16:54:06.807430+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 45.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.807430+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0029-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N38",
+      "severity": "LOW",
+      "affected": 10,
+      "service_duration": 33.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Queen St W",
+      "x": 290,
+      "y": 475,
+      "arrival_time": 560.0,
+      "created_at": "2026-11-22T16:54:06.808520+00:00",
+      "updated_at": "2026-11-22T16:54:06.808520+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 25.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.808520+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0030-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N72",
+      "severity": "MEDIUM",
+      "affected": 6,
+      "service_duration": 25.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Queens Quay",
+      "x": 80,
+      "y": 875,
+      "arrival_time": 580.0,
+      "created_at": "2026-11-22T16:54:06.809603+00:00",
+      "updated_at": "2026-11-22T16:54:06.809603+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 43.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.809603+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0031-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N47",
+      "severity": "CRITICAL",
+      "affected": 11,
+      "service_duration": 18.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Richmond St",
+      "x": 290,
+      "y": 575,
+      "arrival_time": 600.0,
+      "created_at": "2026-11-22T16:54:06.810915+00:00",
+      "updated_at": "2026-11-22T16:54:06.810915+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 85.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.810915+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0032-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N53",
+      "severity": "LOW",
+      "affected": 2,
+      "service_duration": 21.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & Richmond St",
+      "x": 920,
+      "y": 575,
+      "arrival_time": 620.0,
+      "created_at": "2026-11-22T16:54:06.812864+00:00",
+      "updated_at": "2026-11-22T16:54:06.812864+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 21.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.812864+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0033-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N58",
+      "severity": "MEDIUM",
+      "affected": 7,
+      "service_duration": 13.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & King St W",
+      "x": 500,
+      "y": 675,
+      "arrival_time": 640.0,
+      "created_at": "2026-11-22T16:54:06.814124+00:00",
+      "updated_at": "2026-11-22T16:54:06.814124+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 43.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.814124+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0034-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N34",
+      "severity": "MEDIUM",
+      "affected": 9,
+      "service_duration": 32.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Dundas St W",
+      "x": 815,
+      "y": 375,
+      "arrival_time": 660.0,
+      "created_at": "2026-11-22T16:54:06.815307+00:00",
+      "updated_at": "2026-11-22T16:54:06.815307+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 44.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.815307+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0035-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N59",
+      "severity": "MEDIUM",
+      "affected": 12,
+      "service_duration": 26.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Church St & King St W",
+      "x": 605,
+      "y": 675,
+      "arrival_time": 680.0,
+      "created_at": "2026-11-22T16:54:06.816463+00:00",
+      "updated_at": "2026-11-22T16:54:06.816463+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 46.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.816463+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0036-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N41",
+      "severity": "LOW",
+      "affected": 2,
+      "service_duration": 16.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Church St & Queen St W",
+      "x": 605,
+      "y": 475,
+      "arrival_time": 700.0,
+      "created_at": "2026-11-22T16:54:06.817594+00:00",
+      "updated_at": "2026-11-22T16:54:06.817594+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 21.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.817594+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0037-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N31",
+      "severity": "MEDIUM",
+      "affected": 10,
+      "service_duration": 27.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & Dundas St W",
+      "x": 500,
+      "y": 375,
+      "arrival_time": 720.0,
+      "created_at": "2026-11-22T16:54:06.818858+00:00",
+      "updated_at": "2026-11-22T16:54:06.818858+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 45.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.818858+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0038-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N43",
+      "severity": "CRITICAL",
+      "affected": 6,
+      "service_duration": 13.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Queen St W",
+      "x": 815,
+      "y": 475,
+      "arrival_time": 740.0,
+      "created_at": "2026-11-22T16:54:06.820030+00:00",
+      "updated_at": "2026-11-22T16:54:06.820030+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 83.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.820030+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0039-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N27",
+      "severity": "HIGH",
+      "affected": 5,
+      "service_duration": 18.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Dundas St W",
+      "x": 80,
+      "y": 375,
+      "arrival_time": 760.0,
+      "created_at": "2026-11-22T16:54:06.822117+00:00",
+      "updated_at": "2026-11-22T16:54:06.822117+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 62.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.822117+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0040-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N76",
+      "severity": "MEDIUM",
+      "affected": 5,
+      "service_duration": 25.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & Queens Quay",
+      "x": 500,
+      "y": 875,
+      "arrival_time": 780.0,
+      "created_at": "2026-11-22T16:54:06.823467+00:00",
+      "updated_at": "2026-11-22T16:54:06.823467+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 42.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.823467+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0041-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N66",
+      "severity": "LOW",
+      "affected": 2,
+      "service_duration": 15.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Front St",
+      "x": 395,
+      "y": 775,
+      "arrival_time": 800.0,
+      "created_at": "2026-11-22T16:54:06.824707+00:00",
+      "updated_at": "2026-11-22T16:54:06.824707+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 21.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.824707+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0042-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N62",
+      "severity": "MEDIUM",
+      "affected": 4,
+      "service_duration": 30.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & King St W",
+      "x": 920,
+      "y": 675,
+      "arrival_time": 820.0,
+      "created_at": "2026-11-22T16:54:06.825944+00:00",
+      "updated_at": "2026-11-22T16:54:06.825944+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 42.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.825944+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0043-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N62",
+      "severity": "MEDIUM",
+      "affected": 1,
+      "service_duration": 10.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & King St W",
+      "x": 920,
+      "y": 675,
+      "arrival_time": 840.0,
+      "created_at": "2026-11-22T16:54:06.827208+00:00",
+      "updated_at": "2026-11-22T16:54:06.827208+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 40.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.827208+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0044-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N28",
+      "severity": "HIGH",
+      "affected": 4,
+      "service_duration": 17.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & Dundas St W",
+      "x": 185,
+      "y": 375,
+      "arrival_time": 860.0,
+      "created_at": "2026-11-22T16:54:06.828552+00:00",
+      "updated_at": "2026-11-22T16:54:06.828552+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 62.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.828552+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0045-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N47",
+      "severity": "MEDIUM",
+      "affected": 9,
+      "service_duration": 19.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Richmond St",
+      "x": 290,
+      "y": 575,
+      "arrival_time": 880.0,
+      "created_at": "2026-11-22T16:54:06.830158+00:00",
+      "updated_at": "2026-11-22T16:54:06.830158+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 44.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.830158+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0046-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N70",
+      "severity": "HIGH",
+      "affected": 12,
+      "service_duration": 22.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Front St",
+      "x": 815,
+      "y": 775,
+      "arrival_time": 900.0,
+      "created_at": "2026-11-22T16:54:06.831540+00:00",
+      "updated_at": "2026-11-22T16:54:06.831540+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 66.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.831540+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0047-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N39",
+      "severity": "HIGH",
+      "affected": 2,
+      "service_duration": 31.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Queen St W",
+      "x": 395,
+      "y": 475,
+      "arrival_time": 920.0,
+      "created_at": "2026-11-22T16:54:06.832786+00:00",
+      "updated_at": "2026-11-22T16:54:06.832786+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 61.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.832786+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0048-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N40",
+      "severity": "CRITICAL",
+      "affected": 9,
+      "service_duration": 32.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & Queen St W",
+      "x": 500,
+      "y": 475,
+      "arrival_time": 940.0,
+      "created_at": "2026-11-22T16:54:06.833891+00:00",
+      "updated_at": "2026-11-22T16:54:06.833891+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 84.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.833891+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0049-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N24",
+      "severity": "HIGH",
+      "affected": 8,
+      "service_duration": 16.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & College St",
+      "x": 710,
+      "y": 275,
+      "arrival_time": 960.0,
+      "created_at": "2026-11-22T16:54:06.836386+00:00",
+      "updated_at": "2026-11-22T16:54:06.836386+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 64.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.836386+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0050-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N67",
+      "severity": "MEDIUM",
+      "affected": 2,
+      "service_duration": 34.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & Front St",
+      "x": 500,
+      "y": 775,
+      "arrival_time": 979.9999999999999,
+      "created_at": "2026-11-22T16:54:06.837547+00:00",
+      "updated_at": "2026-11-22T16:54:06.837547+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 41.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.837547+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0051-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N37",
+      "severity": "HIGH",
+      "affected": 3,
+      "service_duration": 17.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & Queen St W",
+      "x": 185,
+      "y": 475,
+      "arrival_time": 1000.0000000000001,
+      "created_at": "2026-11-22T16:54:06.838780+00:00",
+      "updated_at": "2026-11-22T16:54:06.838780+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 61.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.838780+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0052-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N68",
+      "severity": "HIGH",
+      "affected": 1,
+      "service_duration": 9.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Church St & Front St",
+      "x": 605,
+      "y": 775,
+      "arrival_time": 1020.0,
+      "created_at": "2026-11-22T16:54:06.839856+00:00",
+      "updated_at": "2026-11-22T16:54:06.839856+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 60.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.839856+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0053-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N37",
+      "severity": "MEDIUM",
+      "affected": 3,
+      "service_duration": 28.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & Queen St W",
+      "x": 185,
+      "y": 475,
+      "arrival_time": 1040.0,
+      "created_at": "2026-11-22T16:54:06.841198+00:00",
+      "updated_at": "2026-11-22T16:54:06.841198+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 41.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.841198+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0054-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N13",
+      "severity": "LOW",
+      "affected": 10,
+      "service_duration": 17.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & Harbord St",
+      "x": 500,
+      "y": 175,
+      "arrival_time": 1060.0,
+      "created_at": "2026-11-22T16:54:06.842476+00:00",
+      "updated_at": "2026-11-22T16:54:06.842476+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 25.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.842476+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0055-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N61",
+      "severity": "MEDIUM",
+      "affected": 3,
+      "service_duration": 9.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & King St W",
+      "x": 815,
+      "y": 675,
+      "arrival_time": 1080.0,
+      "created_at": "2026-11-22T16:54:06.843910+00:00",
+      "updated_at": "2026-11-22T16:54:06.843910+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 41.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.843910+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0056-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N61",
+      "severity": "CRITICAL",
+      "affected": 2,
+      "service_duration": 20.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & King St W",
+      "x": 815,
+      "y": 675,
+      "arrival_time": 1100.0,
+      "created_at": "2026-11-22T16:54:06.845481+00:00",
+      "updated_at": "2026-11-22T16:54:06.845481+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 81.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.845481+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0057-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N9",
+      "severity": "MEDIUM",
+      "affected": 11,
+      "service_duration": 9.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Harbord St",
+      "x": 80,
+      "y": 175,
+      "arrival_time": 1120.0,
+      "created_at": "2026-11-22T16:54:06.849244+00:00",
+      "updated_at": "2026-11-22T16:54:06.849244+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 45.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.849244+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0058-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N19",
+      "severity": "MEDIUM",
+      "affected": 5,
+      "service_duration": 10.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & College St",
+      "x": 185,
+      "y": 275,
+      "arrival_time": 1140.0,
+      "created_at": "2026-11-22T16:54:06.850735+00:00",
+      "updated_at": "2026-11-22T16:54:06.850735+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 42.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.850735+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0059-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N15",
+      "severity": "MEDIUM",
+      "affected": 7,
+      "service_duration": 27.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Harbord St",
+      "x": 710,
+      "y": 175,
+      "arrival_time": 1160.0,
+      "created_at": "2026-11-22T16:54:06.852794+00:00",
+      "updated_at": "2026-11-22T16:54:06.852794+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 43.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.852794+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0060-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N79",
+      "severity": "HIGH",
+      "affected": 9,
+      "service_duration": 20.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Queens Quay",
+      "x": 815,
+      "y": 875,
+      "arrival_time": 1180.0,
+      "created_at": "2026-11-22T16:54:06.854406+00:00",
+      "updated_at": "2026-11-22T16:54:06.854406+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 64.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.854406+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0061-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N56",
+      "severity": "HIGH",
+      "affected": 10,
+      "service_duration": 21.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & King St W",
+      "x": 290,
+      "y": 675,
+      "arrival_time": 1200.0,
+      "created_at": "2026-11-22T16:54:06.856605+00:00",
+      "updated_at": "2026-11-22T16:54:06.856605+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 65.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.856605+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0062-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N72",
+      "severity": "MEDIUM",
+      "affected": 10,
+      "service_duration": 31.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Queens Quay",
+      "x": 80,
+      "y": 875,
+      "arrival_time": 1220.0,
+      "created_at": "2026-11-22T16:54:06.858306+00:00",
+      "updated_at": "2026-11-22T16:54:06.858306+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 45.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.858306+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0063-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N26",
+      "severity": "MEDIUM",
+      "affected": 5,
+      "service_duration": 29.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & College St",
+      "x": 920,
+      "y": 275,
+      "arrival_time": 1240.0,
+      "created_at": "2026-11-22T16:54:06.859967+00:00",
+      "updated_at": "2026-11-22T16:54:06.859967+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 42.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.859967+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0064-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N20",
+      "severity": "HIGH",
+      "affected": 9,
+      "service_duration": 10.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & College St",
+      "x": 290,
+      "y": 275,
+      "arrival_time": 1260.0,
+      "created_at": "2026-11-22T16:54:06.861636+00:00",
+      "updated_at": "2026-11-22T16:54:06.861636+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 64.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.861636+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0065-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N0",
+      "severity": "HIGH",
+      "affected": 12,
+      "service_duration": 27.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Bloor St W",
+      "x": 80,
+      "y": 75,
+      "arrival_time": 1280.0,
+      "created_at": "2026-11-22T16:54:06.863309+00:00",
+      "updated_at": "2026-11-22T16:54:06.863309+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 66.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.863309+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0066-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N37",
+      "severity": "CRITICAL",
+      "affected": 5,
+      "service_duration": 30.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & Queen St W",
+      "x": 185,
+      "y": 475,
+      "arrival_time": 1300.0,
+      "created_at": "2026-11-22T16:54:06.864929+00:00",
+      "updated_at": "2026-11-22T16:54:06.864929+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 82.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.864929+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0067-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N58",
+      "severity": "CRITICAL",
+      "affected": 4,
+      "service_duration": 16.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & King St W",
+      "x": 500,
+      "y": 675,
+      "arrival_time": 1320.0,
+      "created_at": "2026-11-22T16:54:06.867564+00:00",
+      "updated_at": "2026-11-22T16:54:06.867564+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 82.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.867564+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0068-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N25",
+      "severity": "MEDIUM",
+      "affected": 9,
+      "service_duration": 15.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & College St",
+      "x": 815,
+      "y": 275,
+      "arrival_time": 1340.0,
+      "created_at": "2026-11-22T16:54:06.870678+00:00",
+      "updated_at": "2026-11-22T16:54:06.870678+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 44.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.870678+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0069-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N34",
+      "severity": "LOW",
+      "affected": 2,
+      "service_duration": 9.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Dundas St W",
+      "x": 815,
+      "y": 375,
+      "arrival_time": 1360.0,
+      "created_at": "2026-11-22T16:54:06.872103+00:00",
+      "updated_at": "2026-11-22T16:54:06.872103+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 21.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.872103+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0070-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N39",
+      "severity": "MEDIUM",
+      "affected": 10,
+      "service_duration": 17.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Queen St W",
+      "x": 395,
+      "y": 475,
+      "arrival_time": 1380.0,
+      "created_at": "2026-11-22T16:54:06.873605+00:00",
+      "updated_at": "2026-11-22T16:54:06.873605+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 45.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.873605+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0071-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N15",
+      "severity": "MEDIUM",
+      "affected": 5,
+      "service_duration": 30.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Harbord St",
+      "x": 710,
+      "y": 175,
+      "arrival_time": 1400.0,
+      "created_at": "2026-11-22T16:54:06.875311+00:00",
+      "updated_at": "2026-11-22T16:54:06.875311+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 42.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.875311+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0072-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N34",
+      "severity": "MEDIUM",
+      "affected": 8,
+      "service_duration": 22.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Dundas St W",
+      "x": 815,
+      "y": 375,
+      "arrival_time": 1420.0,
+      "created_at": "2026-11-22T16:54:06.877183+00:00",
+      "updated_at": "2026-11-22T16:54:06.877183+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 44.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.877183+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0073-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N76",
+      "severity": "CRITICAL",
+      "affected": 7,
+      "service_duration": 31.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & Queens Quay",
+      "x": 500,
+      "y": 875,
+      "arrival_time": 1440.0,
+      "created_at": "2026-11-22T16:54:06.878804+00:00",
+      "updated_at": "2026-11-22T16:54:06.878804+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 83.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.878804+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0074-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N77",
+      "severity": "HIGH",
+      "affected": 2,
+      "service_duration": 15.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Church St & Queens Quay",
+      "x": 605,
+      "y": 875,
+      "arrival_time": 1460.0,
+      "created_at": "2026-11-22T16:54:06.882542+00:00",
+      "updated_at": "2026-11-22T16:54:06.882542+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 61.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.882542+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0075-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N75",
+      "severity": "LOW",
+      "affected": 11,
+      "service_duration": 34.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Queens Quay",
+      "x": 395,
+      "y": 875,
+      "arrival_time": 1480.0,
+      "created_at": "2026-11-22T16:54:06.884183+00:00",
+      "updated_at": "2026-11-22T16:54:06.884183+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 25.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.884183+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0076-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N73",
+      "severity": "CRITICAL",
+      "affected": 3,
+      "service_duration": 23.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & Queens Quay",
+      "x": 185,
+      "y": 875,
+      "arrival_time": 1500.0,
+      "created_at": "2026-11-22T16:54:06.886251+00:00",
+      "updated_at": "2026-11-22T16:54:06.886251+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 81.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.886251+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0077-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N56",
+      "severity": "LOW",
+      "affected": 3,
+      "service_duration": 26.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & King St W",
+      "x": 290,
+      "y": 675,
+      "arrival_time": 1520.0,
+      "created_at": "2026-11-22T16:54:06.889561+00:00",
+      "updated_at": "2026-11-22T16:54:06.889561+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 21.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.889561+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0078-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N62",
+      "severity": "LOW",
+      "affected": 8,
+      "service_duration": 19.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & King St W",
+      "x": 920,
+      "y": 675,
+      "arrival_time": 1540.0,
+      "created_at": "2026-11-22T16:54:06.891462+00:00",
+      "updated_at": "2026-11-22T16:54:06.891462+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 24.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.891462+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0079-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N42",
+      "severity": "HIGH",
+      "affected": 2,
+      "service_duration": 35.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Queen St W",
+      "x": 710,
+      "y": 475,
+      "arrival_time": 1560.0,
+      "created_at": "2026-11-22T16:54:06.893422+00:00",
+      "updated_at": "2026-11-22T16:54:06.893422+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 61.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.893422+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0080-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N42",
+      "severity": "HIGH",
+      "affected": 8,
+      "service_duration": 17.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Queen St W",
+      "x": 710,
+      "y": 475,
+      "arrival_time": 1580.0,
+      "created_at": "2026-11-22T16:54:06.895128+00:00",
+      "updated_at": "2026-11-22T16:54:06.895128+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 64.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.895128+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0081-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N70",
+      "severity": "CRITICAL",
+      "affected": 2,
+      "service_duration": 18.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Front St",
+      "x": 815,
+      "y": 775,
+      "arrival_time": 1600.0,
+      "created_at": "2026-11-22T16:54:06.897033+00:00",
+      "updated_at": "2026-11-22T16:54:06.897033+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 81.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.897033+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0082-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N41",
+      "severity": "CRITICAL",
+      "affected": 7,
+      "service_duration": 35.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Church St & Queen St W",
+      "x": 605,
+      "y": 475,
+      "arrival_time": 1620.0,
+      "created_at": "2026-11-22T16:54:06.900329+00:00",
+      "updated_at": "2026-11-22T16:54:06.900329+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 83.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.900329+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0083-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N0",
+      "severity": "MEDIUM",
+      "affected": 9,
+      "service_duration": 22.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Bloor St W",
+      "x": 80,
+      "y": 75,
+      "arrival_time": 1640.0,
+      "created_at": "2026-11-22T16:54:06.903223+00:00",
+      "updated_at": "2026-11-22T16:54:06.903223+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 44.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.903223+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0084-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N6",
+      "severity": "HIGH",
+      "affected": 6,
+      "service_duration": 27.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Bloor St W",
+      "x": 710,
+      "y": 75,
+      "arrival_time": 1660.0,
+      "created_at": "2026-11-22T16:54:06.905000+00:00",
+      "updated_at": "2026-11-22T16:54:06.905000+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 63.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.905000+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0085-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N80",
+      "severity": "MEDIUM",
+      "affected": 1,
+      "service_duration": 14.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & Queens Quay",
+      "x": 920,
+      "y": 875,
+      "arrival_time": 1680.0,
+      "created_at": "2026-11-22T16:54:06.906726+00:00",
+      "updated_at": "2026-11-22T16:54:06.906726+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 40.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.906726+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0086-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N70",
+      "severity": "HIGH",
+      "affected": 5,
+      "service_duration": 22.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Front St",
+      "x": 815,
+      "y": 775,
+      "arrival_time": 1700.0,
+      "created_at": "2026-11-22T16:54:06.908356+00:00",
+      "updated_at": "2026-11-22T16:54:06.908356+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 62.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.908356+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0087-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N15",
+      "severity": "CRITICAL",
+      "affected": 11,
+      "service_duration": 27.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Harbord St",
+      "x": 710,
+      "y": 175,
+      "arrival_time": 1720.0,
+      "created_at": "2026-11-22T16:54:06.910072+00:00",
+      "updated_at": "2026-11-22T16:54:06.910072+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 85.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.910072+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0088-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N20",
+      "severity": "HIGH",
+      "affected": 1,
+      "service_duration": 25.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & College St",
+      "x": 290,
+      "y": 275,
+      "arrival_time": 1740.0,
+      "created_at": "2026-11-22T16:54:06.912909+00:00",
+      "updated_at": "2026-11-22T16:54:06.912909+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 60.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.912909+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0089-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N11",
+      "severity": "HIGH",
+      "affected": 2,
+      "service_duration": 22.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Harbord St",
+      "x": 290,
+      "y": 175,
+      "arrival_time": 1760.0,
+      "created_at": "2026-11-22T16:54:06.914437+00:00",
+      "updated_at": "2026-11-22T16:54:06.914437+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 61.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.914437+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0090-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N19",
+      "severity": "MEDIUM",
+      "affected": 12,
+      "service_duration": 17.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & College St",
+      "x": 185,
+      "y": 275,
+      "arrival_time": 1780.0,
+      "created_at": "2026-11-22T16:54:06.915803+00:00",
+      "updated_at": "2026-11-22T16:54:06.915803+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 46.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.915803+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0091-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N34",
+      "severity": "HIGH",
+      "affected": 8,
+      "service_duration": 23.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Dundas St W",
+      "x": 815,
+      "y": 375,
+      "arrival_time": 1800.0,
+      "created_at": "2026-11-22T16:54:06.917023+00:00",
+      "updated_at": "2026-11-22T16:54:06.917023+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 64.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.917023+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0092-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N58",
+      "severity": "MEDIUM",
+      "affected": 7,
+      "service_duration": 14.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & King St W",
+      "x": 500,
+      "y": 675,
+      "arrival_time": 1820.0,
+      "created_at": "2026-11-22T16:54:06.918586+00:00",
+      "updated_at": "2026-11-22T16:54:06.918586+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 43.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.918586+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0093-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N65",
+      "severity": "MEDIUM",
+      "affected": 3,
+      "service_duration": 35.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Front St",
+      "x": 290,
+      "y": 775,
+      "arrival_time": 1840.0,
+      "created_at": "2026-11-22T16:54:06.920280+00:00",
+      "updated_at": "2026-11-22T16:54:06.920280+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 41.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.920280+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0094-76d1",
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N35",
+      "severity": "MEDIUM",
+      "affected": 7,
+      "service_duration": 18.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & Dundas St W",
+      "x": 920,
+      "y": 375,
+      "arrival_time": 1860.0,
+      "created_at": "2026-11-22T16:54:06.921974+00:00",
+      "updated_at": "2026-11-22T16:54:06.921974+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 43.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.921974+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0095-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N34",
+      "severity": "LOW",
+      "affected": 5,
+      "service_duration": 31.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Dundas St W",
+      "x": 815,
+      "y": 375,
+      "arrival_time": 1880.0,
+      "created_at": "2026-11-22T16:54:06.923587+00:00",
+      "updated_at": "2026-11-22T16:54:06.923587+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 22.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.923587+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0096-76d1",
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N75",
+      "severity": "MEDIUM",
+      "affected": 11,
+      "service_duration": 23.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Queens Quay",
+      "x": 395,
+      "y": 875,
+      "arrival_time": 1900.0,
+      "created_at": "2026-11-22T16:54:06.925463+00:00",
+      "updated_at": "2026-11-22T16:54:06.925463+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 45.5,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.925463+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0097-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N57",
+      "severity": "MEDIUM",
+      "affected": 6,
+      "service_duration": 18.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & King St W",
+      "x": 395,
+      "y": 675,
+      "arrival_time": 1920.0,
+      "created_at": "2026-11-22T16:54:06.926981+00:00",
+      "updated_at": "2026-11-22T16:54:06.926981+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 43.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.926981+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0098-76d1",
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N69",
+      "severity": "HIGH",
+      "affected": 6,
+      "service_duration": 35.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Front St",
+      "x": 710,
+      "y": 775,
+      "arrival_time": 1940.0000000000002,
+      "created_at": "2026-11-22T16:54:06.928852+00:00",
+      "updated_at": "2026-11-22T16:54:06.928852+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 63.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.928852+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0099-76d1",
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N30",
+      "severity": "MEDIUM",
+      "affected": 4,
+      "service_duration": 35.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Dundas St W",
+      "x": 395,
+      "y": 375,
+      "arrival_time": 1959.9999999999998,
+      "created_at": "2026-11-22T16:54:06.930629+00:00",
+      "updated_at": "2026-11-22T16:54:06.930629+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 42.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.930629+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    },
+    {
+      "id": "INC-0042-0100-76d1",
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N5",
+      "severity": "HIGH",
+      "affected": 8,
+      "service_duration": 30.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Church St & Bloor St W",
+      "x": 605,
+      "y": 75,
+      "arrival_time": 1980.0,
+      "created_at": "2026-11-22T16:54:06.932274+00:00",
+      "updated_at": "2026-11-22T16:54:06.932274+00:00",
+      "synthetic": true,
+      "assigned_operator": null,
+      "priority_score": 64.0,
+      "notes": [],
+      "history": [
+        {
+          "time": "2026-11-22T16:54:06.932274+00:00",
+          "action": "Created",
+          "status": "NEW"
+        }
+      ],
+      "scenario_id": "SCN-01947876d1",
+      "status": "NEW",
+      "assigned_team": null
+    }
+  ],
+  "teams": [
+    {
+      "id": "TEAM-0c4cce4e50",
+      "name": "Medic unit 01",
+      "capabilities": [
+        "medical"
+      ],
+      "node_id": "N22",
+      "x": 500,
+      "y": 275,
+      "vehicle": "ambulance",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-9d6f68fa30",
+      "name": "Rescue unit 02",
+      "capabilities": [
+        "rescue"
+      ],
+      "node_id": "N66",
+      "x": 395,
+      "y": 775,
+      "vehicle": "rescue",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-083327b21b",
+      "name": "Fire unit 03",
+      "capabilities": [
+        "fire"
+      ],
+      "node_id": "N59",
+      "x": 605,
+      "y": 675,
+      "vehicle": "fire",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-6d155eda4b",
+      "name": "Medic unit 04",
+      "capabilities": [
+        "medical",
+        "rescue"
+      ],
+      "node_id": "N6",
+      "x": 710,
+      "y": 75,
+      "vehicle": "ambulance",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-460f0ebff9",
+      "name": "Medic unit 05",
+      "capabilities": [
+        "medical"
+      ],
+      "node_id": "N71",
+      "x": 920,
+      "y": 775,
+      "vehicle": "ambulance",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-e1a339ef00",
+      "name": "Rescue unit 06",
+      "capabilities": [
+        "rescue"
+      ],
+      "node_id": "N31",
+      "x": 500,
+      "y": 375,
+      "vehicle": "rescue",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-f3fe9b9a19",
+      "name": "Fire unit 07",
+      "capabilities": [
+        "fire"
+      ],
+      "node_id": "N15",
+      "x": 710,
+      "y": 175,
+      "vehicle": "fire",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-c714a843dc",
+      "name": "Medic unit 08",
+      "capabilities": [
+        "medical",
+        "rescue"
+      ],
+      "node_id": "N58",
+      "x": 500,
+      "y": 675,
+      "vehicle": "ambulance",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-d4921ffbac",
+      "name": "Medic unit 09",
+      "capabilities": [
+        "medical"
+      ],
+      "node_id": "N17",
+      "x": 920,
+      "y": 175,
+      "vehicle": "ambulance",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-6514b042b5",
+      "name": "Rescue unit 10",
+      "capabilities": [
+        "rescue"
+      ],
+      "node_id": "N59",
+      "x": 605,
+      "y": 675,
+      "vehicle": "rescue",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-a4937fe3bf",
+      "name": "Fire unit 11",
+      "capabilities": [
+        "fire"
+      ],
+      "node_id": "N67",
+      "x": 500,
+      "y": 775,
+      "vehicle": "fire",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-cc6e369e02",
+      "name": "Medic unit 12",
+      "capabilities": [
+        "medical",
+        "rescue"
+      ],
+      "node_id": "N71",
+      "x": 920,
+      "y": 775,
+      "vehicle": "ambulance",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-edfbb0a89e",
+      "name": "Medic unit 13",
+      "capabilities": [
+        "medical"
+      ],
+      "node_id": "N76",
+      "x": 500,
+      "y": 875,
+      "vehicle": "ambulance",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    },
+    {
+      "id": "TEAM-85b1f05bbc",
+      "name": "Rescue unit 14",
+      "capabilities": [
+        "rescue"
+      ],
+      "node_id": "N40",
+      "x": 500,
+      "y": 475,
+      "vehicle": "rescue",
+      "synthetic": true,
+      "available": true,
+      "assigned_incident": null
+    }
+  ],
+  "resources": [
+    {
+      "id": "RES-f465659d47",
+      "name": "Medical supplies",
+      "unit": "units",
+      "synthetic": true,
+      "category": "medical_supplies",
+      "total": 500,
+      "available": 500
+    },
+    {
+      "id": "RES-d29ba83290",
+      "name": "Food kits",
+      "unit": "units",
+      "synthetic": true,
+      "category": "food_kits",
+      "total": 500,
+      "available": 500
+    },
+    {
+      "id": "RES-a39847b3ee",
+      "name": "Drinking water",
+      "unit": "units",
+      "synthetic": true,
+      "category": "water",
+      "total": 500,
+      "available": 500
+    },
+    {
+      "id": "RES-e19c4f8c67",
+      "name": "Fuel reserves",
+      "unit": "units",
+      "synthetic": true,
+      "category": "fuel",
+      "total": 500,
+      "available": 500
+    },
+    {
+      "id": "RES-b8ce376482",
+      "name": "Rescue equipment",
+      "unit": "units",
+      "synthetic": true,
+      "category": "rescue_equipment",
+      "total": 500,
+      "available": 500
+    },
+    {
+      "id": "RES-05bf903925",
+      "name": "Ambulances",
+      "unit": "units",
+      "synthetic": true,
+      "category": "ambulance",
+      "total": 25,
+      "available": 25
+    },
+    {
+      "id": "RES-0b557c4b86",
+      "name": "Transport vehicles",
+      "unit": "units",
+      "synthetic": true,
+      "category": "transport",
+      "total": 25,
+      "available": 25
+    }
+  ],
+  "shelters": [
+    {
+      "id": "SH-4a8f85ad83",
+      "name": "Trinity community shelter",
+      "node_id": "N10",
+      "x": 185,
+      "y": 175,
+      "accessible": true,
+      "facilities": [
+        "water",
+        "medical",
+        "families"
+      ],
+      "status": "OPEN",
+      "synthetic": true,
+      "capacity": 240,
+      "occupancy": 0,
+      "available": 240
+    },
+    {
+      "id": "SH-f221e06dcd",
+      "name": "Alexandra relief center",
+      "node_id": "N30",
+      "x": 395,
+      "y": 375,
+      "accessible": true,
+      "facilities": [
+        "water",
+        "medical",
+        "families"
+      ],
+      "status": "OPEN",
+      "synthetic": true,
+      "capacity": 240,
+      "occupancy": 0,
+      "available": 240
+    },
+    {
+      "id": "SH-d13be7bd99",
+      "name": "Riverdale reception hub",
+      "node_id": "N58",
+      "x": 500,
+      "y": 675,
+      "accessible": false,
+      "facilities": [
+        "water"
+      ],
+      "status": "OPEN",
+      "synthetic": true,
+      "capacity": 240,
+      "occupancy": 0,
+      "available": 240
+    },
+    {
+      "id": "SH-a3d74f5950",
+      "name": "Harbourfront shelter",
+      "node_id": "N75",
+      "x": 395,
+      "y": 875,
+      "accessible": true,
+      "facilities": [
+        "water",
+        "medical",
+        "families"
+      ],
+      "status": "OPEN",
+      "synthetic": true,
+      "capacity": 240,
+      "occupancy": 0,
+      "available": 240
+    }
+  ],
+  "warehouses": [
+    {
+      "id": "WAR-a1145685de",
+      "name": "West logistics depot",
+      "capacity": 2000,
+      "used": 500,
+      "node_id": "N36",
+      "x": 80,
+      "y": 475,
+      "synthetic": true,
+      "storage_history": [],
+      "created_at": "2026-11-22T16:54:06.752829+00:00"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N0",
+      "x": 80,
+      "y": 75,
+      "name": "Bathurst St & Bloor St W"
+    },
+    {
+      "id": "N1",
+      "x": 185,
+      "y": 75,
+      "name": "Spadina Ave & Bloor St W"
+    },
+    {
+      "id": "N2",
+      "x": 290,
+      "y": 75,
+      "name": "University Ave & Bloor St W"
+    },
+    {
+      "id": "N3",
+      "x": 395,
+      "y": 75,
+      "name": "Bay St & Bloor St W"
+    },
+    {
+      "id": "N4",
+      "x": 500,
+      "y": 75,
+      "name": "Yonge St & Bloor St W"
+    },
+    {
+      "id": "N5",
+      "x": 605,
+      "y": 75,
+      "name": "Church St & Bloor St W"
+    },
+    {
+      "id": "N6",
+      "x": 710,
+      "y": 75,
+      "name": "Jarvis St & Bloor St W"
+    },
+    {
+      "id": "N7",
+      "x": 815,
+      "y": 75,
+      "name": "Sherbourne St & Bloor St W"
+    },
+    {
+      "id": "N8",
+      "x": 920,
+      "y": 75,
+      "name": "Parliament St & Bloor St W"
+    },
+    {
+      "id": "N9",
+      "x": 80,
+      "y": 175,
+      "name": "Bathurst St & Harbord St"
+    },
+    {
+      "id": "N10",
+      "x": 185,
+      "y": 175,
+      "name": "Spadina Ave & Harbord St"
+    },
+    {
+      "id": "N11",
+      "x": 290,
+      "y": 175,
+      "name": "University Ave & Harbord St"
+    },
+    {
+      "id": "N12",
+      "x": 395,
+      "y": 175,
+      "name": "Bay St & Harbord St"
+    },
+    {
+      "id": "N13",
+      "x": 500,
+      "y": 175,
+      "name": "Yonge St & Harbord St"
+    },
+    {
+      "id": "N14",
+      "x": 605,
+      "y": 175,
+      "name": "Church St & Harbord St"
+    },
+    {
+      "id": "N15",
+      "x": 710,
+      "y": 175,
+      "name": "Jarvis St & Harbord St"
+    },
+    {
+      "id": "N16",
+      "x": 815,
+      "y": 175,
+      "name": "Sherbourne St & Harbord St"
+    },
+    {
+      "id": "N17",
+      "x": 920,
+      "y": 175,
+      "name": "Parliament St & Harbord St"
+    },
+    {
+      "id": "N18",
+      "x": 80,
+      "y": 275,
+      "name": "Bathurst St & College St"
+    },
+    {
+      "id": "N19",
+      "x": 185,
+      "y": 275,
+      "name": "Spadina Ave & College St"
+    },
+    {
+      "id": "N20",
+      "x": 290,
+      "y": 275,
+      "name": "University Ave & College St"
+    },
+    {
+      "id": "N21",
+      "x": 395,
+      "y": 275,
+      "name": "Bay St & College St"
+    },
+    {
+      "id": "N22",
+      "x": 500,
+      "y": 275,
+      "name": "Yonge St & College St"
+    },
+    {
+      "id": "N23",
+      "x": 605,
+      "y": 275,
+      "name": "Church St & College St"
+    },
+    {
+      "id": "N24",
+      "x": 710,
+      "y": 275,
+      "name": "Jarvis St & College St"
+    },
+    {
+      "id": "N25",
+      "x": 815,
+      "y": 275,
+      "name": "Sherbourne St & College St"
+    },
+    {
+      "id": "N26",
+      "x": 920,
+      "y": 275,
+      "name": "Parliament St & College St"
+    },
+    {
+      "id": "N27",
+      "x": 80,
+      "y": 375,
+      "name": "Bathurst St & Dundas St W"
+    },
+    {
+      "id": "N28",
+      "x": 185,
+      "y": 375,
+      "name": "Spadina Ave & Dundas St W"
+    },
+    {
+      "id": "N29",
+      "x": 290,
+      "y": 375,
+      "name": "University Ave & Dundas St W"
+    },
+    {
+      "id": "N30",
+      "x": 395,
+      "y": 375,
+      "name": "Bay St & Dundas St W"
+    },
+    {
+      "id": "N31",
+      "x": 500,
+      "y": 375,
+      "name": "Yonge St & Dundas St W"
+    },
+    {
+      "id": "N32",
+      "x": 605,
+      "y": 375,
+      "name": "Church St & Dundas St W"
+    },
+    {
+      "id": "N33",
+      "x": 710,
+      "y": 375,
+      "name": "Jarvis St & Dundas St W"
+    },
+    {
+      "id": "N34",
+      "x": 815,
+      "y": 375,
+      "name": "Sherbourne St & Dundas St W"
+    },
+    {
+      "id": "N35",
+      "x": 920,
+      "y": 375,
+      "name": "Parliament St & Dundas St W"
+    },
+    {
+      "id": "N36",
+      "x": 80,
+      "y": 475,
+      "name": "Bathurst St & Queen St W"
+    },
+    {
+      "id": "N37",
+      "x": 185,
+      "y": 475,
+      "name": "Spadina Ave & Queen St W"
+    },
+    {
+      "id": "N38",
+      "x": 290,
+      "y": 475,
+      "name": "University Ave & Queen St W"
+    },
+    {
+      "id": "N39",
+      "x": 395,
+      "y": 475,
+      "name": "Bay St & Queen St W"
+    },
+    {
+      "id": "N40",
+      "x": 500,
+      "y": 475,
+      "name": "Yonge St & Queen St W"
+    },
+    {
+      "id": "N41",
+      "x": 605,
+      "y": 475,
+      "name": "Church St & Queen St W"
+    },
+    {
+      "id": "N42",
+      "x": 710,
+      "y": 475,
+      "name": "Jarvis St & Queen St W"
+    },
+    {
+      "id": "N43",
+      "x": 815,
+      "y": 475,
+      "name": "Sherbourne St & Queen St W"
+    },
+    {
+      "id": "N44",
+      "x": 920,
+      "y": 475,
+      "name": "Parliament St & Queen St W"
+    },
+    {
+      "id": "N45",
+      "x": 80,
+      "y": 575,
+      "name": "Bathurst St & Richmond St"
+    },
+    {
+      "id": "N46",
+      "x": 185,
+      "y": 575,
+      "name": "Spadina Ave & Richmond St"
+    },
+    {
+      "id": "N47",
+      "x": 290,
+      "y": 575,
+      "name": "University Ave & Richmond St"
+    },
+    {
+      "id": "N48",
+      "x": 395,
+      "y": 575,
+      "name": "Bay St & Richmond St"
+    },
+    {
+      "id": "N49",
+      "x": 500,
+      "y": 575,
+      "name": "Yonge St & Richmond St"
+    },
+    {
+      "id": "N50",
+      "x": 605,
+      "y": 575,
+      "name": "Church St & Richmond St"
+    },
+    {
+      "id": "N51",
+      "x": 710,
+      "y": 575,
+      "name": "Jarvis St & Richmond St"
+    },
+    {
+      "id": "N52",
+      "x": 815,
+      "y": 575,
+      "name": "Sherbourne St & Richmond St"
+    },
+    {
+      "id": "N53",
+      "x": 920,
+      "y": 575,
+      "name": "Parliament St & Richmond St"
+    },
+    {
+      "id": "N54",
+      "x": 80,
+      "y": 675,
+      "name": "Bathurst St & King St W"
+    },
+    {
+      "id": "N55",
+      "x": 185,
+      "y": 675,
+      "name": "Spadina Ave & King St W"
+    },
+    {
+      "id": "N56",
+      "x": 290,
+      "y": 675,
+      "name": "University Ave & King St W"
+    },
+    {
+      "id": "N57",
+      "x": 395,
+      "y": 675,
+      "name": "Bay St & King St W"
+    },
+    {
+      "id": "N58",
+      "x": 500,
+      "y": 675,
+      "name": "Yonge St & King St W"
+    },
+    {
+      "id": "N59",
+      "x": 605,
+      "y": 675,
+      "name": "Church St & King St W"
+    },
+    {
+      "id": "N60",
+      "x": 710,
+      "y": 675,
+      "name": "Jarvis St & King St W"
+    },
+    {
+      "id": "N61",
+      "x": 815,
+      "y": 675,
+      "name": "Sherbourne St & King St W"
+    },
+    {
+      "id": "N62",
+      "x": 920,
+      "y": 675,
+      "name": "Parliament St & King St W"
+    },
+    {
+      "id": "N63",
+      "x": 80,
+      "y": 775,
+      "name": "Bathurst St & Front St"
+    },
+    {
+      "id": "N64",
+      "x": 185,
+      "y": 775,
+      "name": "Spadina Ave & Front St"
+    },
+    {
+      "id": "N65",
+      "x": 290,
+      "y": 775,
+      "name": "University Ave & Front St"
+    },
+    {
+      "id": "N66",
+      "x": 395,
+      "y": 775,
+      "name": "Bay St & Front St"
+    },
+    {
+      "id": "N67",
+      "x": 500,
+      "y": 775,
+      "name": "Yonge St & Front St"
+    },
+    {
+      "id": "N68",
+      "x": 605,
+      "y": 775,
+      "name": "Church St & Front St"
+    },
+    {
+      "id": "N69",
+      "x": 710,
+      "y": 775,
+      "name": "Jarvis St & Front St"
+    },
+    {
+      "id": "N70",
+      "x": 815,
+      "y": 775,
+      "name": "Sherbourne St & Front St"
+    },
+    {
+      "id": "N71",
+      "x": 920,
+      "y": 775,
+      "name": "Parliament St & Front St"
+    },
+    {
+      "id": "N72",
+      "x": 80,
+      "y": 875,
+      "name": "Bathurst St & Queens Quay"
+    },
+    {
+      "id": "N73",
+      "x": 185,
+      "y": 875,
+      "name": "Spadina Ave & Queens Quay"
+    },
+    {
+      "id": "N74",
+      "x": 290,
+      "y": 875,
+      "name": "University Ave & Queens Quay"
+    },
+    {
+      "id": "N75",
+      "x": 395,
+      "y": 875,
+      "name": "Bay St & Queens Quay"
+    },
+    {
+      "id": "N76",
+      "x": 500,
+      "y": 875,
+      "name": "Yonge St & Queens Quay"
+    },
+    {
+      "id": "N77",
+      "x": 605,
+      "y": 875,
+      "name": "Church St & Queens Quay"
+    },
+    {
+      "id": "N78",
+      "x": 710,
+      "y": 875,
+      "name": "Jarvis St & Queens Quay"
+    },
+    {
+      "id": "N79",
+      "x": 815,
+      "y": 875,
+      "name": "Sherbourne St & Queens Quay"
+    },
+    {
+      "id": "N80",
+      "x": 920,
+      "y": 875,
+      "name": "Parliament St & Queens Quay"
+    }
+  ],
+  "roads": [
+    {
+      "id": "RD-a8aa15e14a",
+      "source": "N0",
+      "target": "N1",
+      "distance": 0.64,
+      "travel_time": 1.05,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bloor St W"
+    },
+    {
+      "id": "RD-25f845e62a",
+      "source": "N0",
+      "target": "N9",
+      "distance": 0.45,
+      "travel_time": 2.47,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bathurst St"
+    },
+    {
+      "id": "RD-2459dae547",
+      "source": "N1",
+      "target": "N2",
+      "distance": 0.75,
+      "travel_time": 1.17,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bloor St W"
+    },
+    {
+      "id": "RD-e2ac1c03e5",
+      "source": "N1",
+      "target": "N10",
+      "distance": 0.36,
+      "travel_time": 1.44,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Spadina Ave"
+    },
+    {
+      "id": "RD-8fd54702b8",
+      "source": "N2",
+      "target": "N3",
+      "distance": 0.36,
+      "travel_time": 1.4,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bloor St W"
+    },
+    {
+      "id": "RD-82ef2b2744",
+      "source": "N2",
+      "target": "N11",
+      "distance": 0.6,
+      "travel_time": 1.44,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "University Ave"
+    },
+    {
+      "id": "RD-3f31a1a91e",
+      "source": "N3",
+      "target": "N4",
+      "distance": 0.71,
+      "travel_time": 1.01,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bloor St W"
+    },
+    {
+      "id": "RD-c3a5be5c35",
+      "source": "N3",
+      "target": "N12",
+      "distance": 0.66,
+      "travel_time": 1.68,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bay St"
+    },
+    {
+      "id": "RD-0ab70a8a75",
+      "source": "N4",
+      "target": "N5",
+      "distance": 0.78,
+      "travel_time": 1.67,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bloor St W"
+    },
+    {
+      "id": "RD-60275fa4e2",
+      "source": "N4",
+      "target": "N13",
+      "distance": 0.39,
+      "travel_time": 2.69,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Yonge St"
+    },
+    {
+      "id": "RD-050eff89ed",
+      "source": "N5",
+      "target": "N6",
+      "distance": 0.71,
+      "travel_time": 2.46,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bloor St W"
+    },
+    {
+      "id": "RD-ebb8b86612",
+      "source": "N5",
+      "target": "N14",
+      "distance": 0.79,
+      "travel_time": 1.76,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Church St"
+    },
+    {
+      "id": "RD-7852ef0e74",
+      "source": "N6",
+      "target": "N7",
+      "distance": 0.72,
+      "travel_time": 2.24,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bloor St W"
+    },
+    {
+      "id": "RD-df05817e59",
+      "source": "N6",
+      "target": "N15",
+      "distance": 0.61,
+      "travel_time": 2.41,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Jarvis St"
+    },
+    {
+      "id": "RD-ebde8c7661",
+      "source": "N7",
+      "target": "N8",
+      "distance": 0.45,
+      "travel_time": 1.58,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bloor St W"
+    },
+    {
+      "id": "RD-e51aa6b5e5",
+      "source": "N7",
+      "target": "N16",
+      "distance": 0.45,
+      "travel_time": 1.2,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Sherbourne St"
+    },
+    {
+      "id": "RD-fa33dc592a",
+      "source": "N8",
+      "target": "N17",
+      "distance": 0.64,
+      "travel_time": 1.73,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Parliament St"
+    },
+    {
+      "id": "RD-10cb1ef48b",
+      "source": "N9",
+      "target": "N10",
+      "distance": 0.44,
+      "travel_time": 1.53,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Harbord St"
+    },
+    {
+      "id": "RD-948d94eced",
+      "source": "N9",
+      "target": "N18",
+      "distance": 0.64,
+      "travel_time": 2.22,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bathurst St"
+    },
+    {
+      "id": "RD-03f36c69bf",
+      "source": "N10",
+      "target": "N11",
+      "distance": 0.68,
+      "travel_time": 1.33,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Harbord St"
+    },
+    {
+      "id": "RD-570c357336",
+      "source": "N10",
+      "target": "N19",
+      "distance": 0.8,
+      "travel_time": 2.28,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Spadina Ave"
+    },
+    {
+      "id": "RD-3defc5c91e",
+      "source": "N11",
+      "target": "N12",
+      "distance": 0.66,
+      "travel_time": 2.69,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Harbord St"
+    },
+    {
+      "id": "RD-5f5b066afc",
+      "source": "N11",
+      "target": "N20",
+      "distance": 0.45,
+      "travel_time": 1.06,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "University Ave"
+    },
+    {
+      "id": "RD-b4bb0d657c",
+      "source": "N12",
+      "target": "N13",
+      "distance": 0.47,
+      "travel_time": 1.42,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Harbord St"
+    },
+    {
+      "id": "RD-afd452c7f3",
+      "source": "N12",
+      "target": "N21",
+      "distance": 0.74,
+      "travel_time": 1.63,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bay St"
+    },
+    {
+      "id": "RD-0a1130aecd",
+      "source": "N13",
+      "target": "N14",
+      "distance": 0.53,
+      "travel_time": 2.83,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Harbord St"
+    },
+    {
+      "id": "RD-7306d6e859",
+      "source": "N13",
+      "target": "N22",
+      "distance": 0.47,
+      "travel_time": 1.49,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Yonge St"
+    },
+    {
+      "id": "RD-ebc4ea36fd",
+      "source": "N14",
+      "target": "N15",
+      "distance": 0.47,
+      "travel_time": 2.17,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Harbord St"
+    },
+    {
+      "id": "RD-a30318a5dd",
+      "source": "N14",
+      "target": "N23",
+      "distance": 0.53,
+      "travel_time": 1.44,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Church St"
+    },
+    {
+      "id": "RD-35f8ad57c5",
+      "source": "N15",
+      "target": "N16",
+      "distance": 0.58,
+      "travel_time": 1.18,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Harbord St"
+    },
+    {
+      "id": "RD-b036dedb03",
+      "source": "N15",
+      "target": "N24",
+      "distance": 0.4,
+      "travel_time": 2.25,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Jarvis St"
+    },
+    {
+      "id": "RD-2634856586",
+      "source": "N16",
+      "target": "N17",
+      "distance": 0.54,
+      "travel_time": 1.13,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Harbord St"
+    },
+    {
+      "id": "RD-decbdb1ad3",
+      "source": "N16",
+      "target": "N25",
+      "distance": 0.8,
+      "travel_time": 2.06,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Sherbourne St"
+    },
+    {
+      "id": "RD-1561a0e518",
+      "source": "N17",
+      "target": "N26",
+      "distance": 0.74,
+      "travel_time": 1.02,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Parliament St"
+    },
+    {
+      "id": "RD-c7be9748d8",
+      "source": "N18",
+      "target": "N19",
+      "distance": 0.66,
+      "travel_time": 2.07,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "College St"
+    },
+    {
+      "id": "RD-0421d9de12",
+      "source": "N18",
+      "target": "N27",
+      "distance": 0.64,
+      "travel_time": 1.22,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bathurst St"
+    },
+    {
+      "id": "RD-2337a1a21e",
+      "source": "N19",
+      "target": "N20",
+      "distance": 0.55,
+      "travel_time": 2.91,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "College St"
+    },
+    {
+      "id": "RD-8fc5520699",
+      "source": "N19",
+      "target": "N28",
+      "distance": 0.47,
+      "travel_time": 2.0,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Spadina Ave"
+    },
+    {
+      "id": "RD-e4fe96b4a7",
+      "source": "N20",
+      "target": "N21",
+      "distance": 0.76,
+      "travel_time": 2.74,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "College St"
+    },
+    {
+      "id": "RD-541b5c101f",
+      "source": "N20",
+      "target": "N29",
+      "distance": 0.64,
+      "travel_time": 2.22,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "University Ave"
+    },
+    {
+      "id": "RD-fcf83477cd",
+      "source": "N21",
+      "target": "N22",
+      "distance": 0.69,
+      "travel_time": 2.08,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "College St"
+    },
+    {
+      "id": "RD-5199fde2b4",
+      "source": "N21",
+      "target": "N30",
+      "distance": 0.59,
+      "travel_time": 1.0,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bay St"
+    },
+    {
+      "id": "RD-3a2cb4fbda",
+      "source": "N22",
+      "target": "N23",
+      "distance": 0.36,
+      "travel_time": 2.86,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "College St"
+    },
+    {
+      "id": "RD-2e735e1004",
+      "source": "N22",
+      "target": "N31",
+      "distance": 0.72,
+      "travel_time": 1.62,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Yonge St"
+    },
+    {
+      "id": "RD-698ac9697a",
+      "source": "N23",
+      "target": "N24",
+      "distance": 0.75,
+      "travel_time": 2.89,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "College St"
+    },
+    {
+      "id": "RD-ac59627ea2",
+      "source": "N23",
+      "target": "N32",
+      "distance": 0.57,
+      "travel_time": 1.14,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Church St"
+    },
+    {
+      "id": "RD-5db747fac7",
+      "source": "N24",
+      "target": "N25",
+      "distance": 0.69,
+      "travel_time": 1.26,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "College St"
+    },
+    {
+      "id": "RD-f465229b14",
+      "source": "N24",
+      "target": "N33",
+      "distance": 0.6,
+      "travel_time": 1.53,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Jarvis St"
+    },
+    {
+      "id": "RD-82273ead62",
+      "source": "N25",
+      "target": "N26",
+      "distance": 0.54,
+      "travel_time": 1.42,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "College St"
+    },
+    {
+      "id": "RD-fa478cac81",
+      "source": "N25",
+      "target": "N34",
+      "distance": 0.68,
+      "travel_time": 1.4,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Sherbourne St"
+    },
+    {
+      "id": "RD-f7928219d8",
+      "source": "N26",
+      "target": "N35",
+      "distance": 0.8,
+      "travel_time": 2.3,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Parliament St"
+    },
+    {
+      "id": "RD-cb0381977e",
+      "source": "N27",
+      "target": "N28",
+      "distance": 0.58,
+      "travel_time": 1.24,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Dundas St W"
+    },
+    {
+      "id": "RD-cf0b5cb5f5",
+      "source": "N27",
+      "target": "N36",
+      "distance": 0.5,
+      "travel_time": 2.18,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bathurst St"
+    },
+    {
+      "id": "RD-569dfea227",
+      "source": "N28",
+      "target": "N29",
+      "distance": 0.45,
+      "travel_time": 1.14,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Dundas St W"
+    },
+    {
+      "id": "RD-7497acd9b8",
+      "source": "N28",
+      "target": "N37",
+      "distance": 0.45,
+      "travel_time": 2.81,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Spadina Ave"
+    },
+    {
+      "id": "RD-b6755d762d",
+      "source": "N29",
+      "target": "N30",
+      "distance": 0.38,
+      "travel_time": 1.48,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Dundas St W"
+    },
+    {
+      "id": "RD-88cca7e9e4",
+      "source": "N29",
+      "target": "N38",
+      "distance": 0.45,
+      "travel_time": 1.26,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "University Ave"
+    },
+    {
+      "id": "RD-09d3e2f78b",
+      "source": "N30",
+      "target": "N31",
+      "distance": 0.61,
+      "travel_time": 1.95,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Dundas St W"
+    },
+    {
+      "id": "RD-86e1af6ce8",
+      "source": "N30",
+      "target": "N39",
+      "distance": 0.71,
+      "travel_time": 1.38,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bay St"
+    },
+    {
+      "id": "RD-69927eadf9",
+      "source": "N31",
+      "target": "N32",
+      "distance": 0.54,
+      "travel_time": 1.85,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Dundas St W"
+    },
+    {
+      "id": "RD-93a0022a51",
+      "source": "N31",
+      "target": "N40",
+      "distance": 0.68,
+      "travel_time": 2.35,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Yonge St"
+    },
+    {
+      "id": "RD-3ef6aab2eb",
+      "source": "N32",
+      "target": "N33",
+      "distance": 0.39,
+      "travel_time": 1.81,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Dundas St W"
+    },
+    {
+      "id": "RD-3a89a4ab17",
+      "source": "N32",
+      "target": "N41",
+      "distance": 0.74,
+      "travel_time": 1.5,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Church St"
+    },
+    {
+      "id": "RD-4065c48dcb",
+      "source": "N33",
+      "target": "N34",
+      "distance": 0.55,
+      "travel_time": 1.84,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Dundas St W"
+    },
+    {
+      "id": "RD-c03325483a",
+      "source": "N33",
+      "target": "N42",
+      "distance": 0.46,
+      "travel_time": 2.85,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Jarvis St"
+    },
+    {
+      "id": "RD-ee7b13aa6e",
+      "source": "N34",
+      "target": "N35",
+      "distance": 0.74,
+      "travel_time": 2.1,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Dundas St W"
+    },
+    {
+      "id": "RD-83eefaab33",
+      "source": "N34",
+      "target": "N43",
+      "distance": 0.8,
+      "travel_time": 2.67,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Sherbourne St"
+    },
+    {
+      "id": "RD-2ef0089114",
+      "source": "N35",
+      "target": "N44",
+      "distance": 0.77,
+      "travel_time": 2.7,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Parliament St"
+    },
+    {
+      "id": "RD-56111e0076",
+      "source": "N36",
+      "target": "N37",
+      "distance": 0.57,
+      "travel_time": 1.43,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queen St W"
+    },
+    {
+      "id": "RD-55f5f6422f",
+      "source": "N36",
+      "target": "N45",
+      "distance": 0.38,
+      "travel_time": 1.76,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bathurst St"
+    },
+    {
+      "id": "RD-485abf328b",
+      "source": "N37",
+      "target": "N38",
+      "distance": 0.47,
+      "travel_time": 2.57,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queen St W"
+    },
+    {
+      "id": "RD-217277a7a1",
+      "source": "N37",
+      "target": "N46",
+      "distance": 0.54,
+      "travel_time": 2.91,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Spadina Ave"
+    },
+    {
+      "id": "RD-2f90e5b1bf",
+      "source": "N38",
+      "target": "N39",
+      "distance": 0.6,
+      "travel_time": 2.44,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queen St W"
+    },
+    {
+      "id": "RD-9450f5c72f",
+      "source": "N38",
+      "target": "N47",
+      "distance": 0.48,
+      "travel_time": 2.94,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "University Ave"
+    },
+    {
+      "id": "RD-ee22f423c0",
+      "source": "N39",
+      "target": "N40",
+      "distance": 0.59,
+      "travel_time": 2.5,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queen St W"
+    },
+    {
+      "id": "RD-f75045572f",
+      "source": "N39",
+      "target": "N48",
+      "distance": 0.61,
+      "travel_time": 2.01,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bay St"
+    },
+    {
+      "id": "RD-076d5d3c66",
+      "source": "N40",
+      "target": "N41",
+      "distance": 0.42,
+      "travel_time": 2.92,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queen St W"
+    },
+    {
+      "id": "RD-c371ed830d",
+      "source": "N40",
+      "target": "N49",
+      "distance": 0.43,
+      "travel_time": 2.19,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Yonge St"
+    },
+    {
+      "id": "RD-9b920f9c34",
+      "source": "N41",
+      "target": "N42",
+      "distance": 0.46,
+      "travel_time": 1.24,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queen St W"
+    },
+    {
+      "id": "RD-f47218560e",
+      "source": "N41",
+      "target": "N50",
+      "distance": 0.46,
+      "travel_time": 2.19,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Church St"
+    },
+    {
+      "id": "RD-495fa6e0a3",
+      "source": "N42",
+      "target": "N43",
+      "distance": 0.54,
+      "travel_time": 2.17,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queen St W"
+    },
+    {
+      "id": "RD-b35053a052",
+      "source": "N42",
+      "target": "N51",
+      "distance": 0.77,
+      "travel_time": 1.41,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Jarvis St"
+    },
+    {
+      "id": "RD-afbd29e72e",
+      "source": "N43",
+      "target": "N44",
+      "distance": 0.46,
+      "travel_time": 1.79,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queen St W"
+    },
+    {
+      "id": "RD-1499d2257c",
+      "source": "N43",
+      "target": "N52",
+      "distance": 0.48,
+      "travel_time": 1.63,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Sherbourne St"
+    },
+    {
+      "id": "RD-07e0b56db1",
+      "source": "N44",
+      "target": "N53",
+      "distance": 0.38,
+      "travel_time": 1.92,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Parliament St"
+    },
+    {
+      "id": "RD-01caa80c2b",
+      "source": "N45",
+      "target": "N46",
+      "distance": 0.8,
+      "travel_time": 1.15,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Richmond St"
+    },
+    {
+      "id": "RD-44d32f4f34",
+      "source": "N45",
+      "target": "N54",
+      "distance": 0.47,
+      "travel_time": 2.87,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bathurst St"
+    },
+    {
+      "id": "RD-be91445ab3",
+      "source": "N46",
+      "target": "N47",
+      "distance": 0.75,
+      "travel_time": 1.74,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Richmond St"
+    },
+    {
+      "id": "RD-41cc47d6bc",
+      "source": "N46",
+      "target": "N55",
+      "distance": 0.73,
+      "travel_time": 2.41,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Spadina Ave"
+    },
+    {
+      "id": "RD-1d4902f0fb",
+      "source": "N47",
+      "target": "N48",
+      "distance": 0.79,
+      "travel_time": 2.31,
+      "blocked": true,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Richmond St"
+    },
+    {
+      "id": "RD-e531fdf956",
+      "source": "N47",
+      "target": "N56",
+      "distance": 0.72,
+      "travel_time": 1.6,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "University Ave"
+    },
+    {
+      "id": "RD-f1baf6cc82",
+      "source": "N48",
+      "target": "N49",
+      "distance": 0.77,
+      "travel_time": 1.27,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Richmond St"
+    },
+    {
+      "id": "RD-74c9824811",
+      "source": "N48",
+      "target": "N57",
+      "distance": 0.4,
+      "travel_time": 2.11,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bay St"
+    },
+    {
+      "id": "RD-07de56c74c",
+      "source": "N49",
+      "target": "N50",
+      "distance": 0.62,
+      "travel_time": 2.44,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Richmond St"
+    },
+    {
+      "id": "RD-760865f34a",
+      "source": "N49",
+      "target": "N58",
+      "distance": 0.64,
+      "travel_time": 1.53,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Yonge St"
+    },
+    {
+      "id": "RD-866cef84d6",
+      "source": "N50",
+      "target": "N51",
+      "distance": 0.76,
+      "travel_time": 2.69,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Richmond St"
+    },
+    {
+      "id": "RD-9cd067cea0",
+      "source": "N50",
+      "target": "N59",
+      "distance": 0.54,
+      "travel_time": 1.55,
+      "blocked": true,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Church St"
+    },
+    {
+      "id": "RD-20edf8c0e3",
+      "source": "N51",
+      "target": "N52",
+      "distance": 0.7,
+      "travel_time": 2.27,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Richmond St"
+    },
+    {
+      "id": "RD-422bfe9f30",
+      "source": "N51",
+      "target": "N60",
+      "distance": 0.68,
+      "travel_time": 2.1,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Jarvis St"
+    },
+    {
+      "id": "RD-47bc19562c",
+      "source": "N52",
+      "target": "N53",
+      "distance": 0.35,
+      "travel_time": 1.15,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Richmond St"
+    },
+    {
+      "id": "RD-6ea5658004",
+      "source": "N52",
+      "target": "N61",
+      "distance": 0.76,
+      "travel_time": 2.09,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Sherbourne St"
+    },
+    {
+      "id": "RD-933d6dd9e9",
+      "source": "N53",
+      "target": "N62",
+      "distance": 0.61,
+      "travel_time": 1.3,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Parliament St"
+    },
+    {
+      "id": "RD-f2688b32b9",
+      "source": "N54",
+      "target": "N55",
+      "distance": 0.49,
+      "travel_time": 2.8,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "King St W"
+    },
+    {
+      "id": "RD-ea133564f5",
+      "source": "N54",
+      "target": "N63",
+      "distance": 0.74,
+      "travel_time": 2.8,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bathurst St"
+    },
+    {
+      "id": "RD-169eb6b1a8",
+      "source": "N55",
+      "target": "N56",
+      "distance": 0.46,
+      "travel_time": 1.21,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "King St W"
+    },
+    {
+      "id": "RD-bd49e6d88c",
+      "source": "N55",
+      "target": "N64",
+      "distance": 0.75,
+      "travel_time": 1.81,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Spadina Ave"
+    },
+    {
+      "id": "RD-f9630e98b4",
+      "source": "N56",
+      "target": "N57",
+      "distance": 0.42,
+      "travel_time": 2.86,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "King St W"
+    },
+    {
+      "id": "RD-3866b1ffa8",
+      "source": "N56",
+      "target": "N65",
+      "distance": 0.79,
+      "travel_time": 2.62,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "University Ave"
+    },
+    {
+      "id": "RD-2e26c14ebf",
+      "source": "N57",
+      "target": "N58",
+      "distance": 0.36,
+      "travel_time": 2.47,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "King St W"
+    },
+    {
+      "id": "RD-cb951623ef",
+      "source": "N57",
+      "target": "N66",
+      "distance": 0.77,
+      "travel_time": 2.6,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bay St"
+    },
+    {
+      "id": "RD-47c4bacc39",
+      "source": "N58",
+      "target": "N59",
+      "distance": 0.71,
+      "travel_time": 1.53,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "King St W"
+    },
+    {
+      "id": "RD-26041d1d8d",
+      "source": "N58",
+      "target": "N67",
+      "distance": 0.4,
+      "travel_time": 2.74,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Yonge St"
+    },
+    {
+      "id": "RD-74fe0c18ba",
+      "source": "N59",
+      "target": "N60",
+      "distance": 0.45,
+      "travel_time": 2.63,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "King St W"
+    },
+    {
+      "id": "RD-83a8693fae",
+      "source": "N59",
+      "target": "N68",
+      "distance": 0.49,
+      "travel_time": 2.59,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Church St"
+    },
+    {
+      "id": "RD-900eda3aa9",
+      "source": "N60",
+      "target": "N61",
+      "distance": 0.36,
+      "travel_time": 1.39,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "King St W"
+    },
+    {
+      "id": "RD-6c215e52c5",
+      "source": "N60",
+      "target": "N69",
+      "distance": 0.74,
+      "travel_time": 2.93,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Jarvis St"
+    },
+    {
+      "id": "RD-67368bedac",
+      "source": "N61",
+      "target": "N62",
+      "distance": 0.64,
+      "travel_time": 1.8,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "King St W"
+    },
+    {
+      "id": "RD-01e7191bb5",
+      "source": "N61",
+      "target": "N70",
+      "distance": 0.59,
+      "travel_time": 2.88,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Sherbourne St"
+    },
+    {
+      "id": "RD-4e3d65ce0d",
+      "source": "N62",
+      "target": "N71",
+      "distance": 0.79,
+      "travel_time": 1.36,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Parliament St"
+    },
+    {
+      "id": "RD-38ebfba2a8",
+      "source": "N63",
+      "target": "N64",
+      "distance": 0.47,
+      "travel_time": 1.22,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Front St"
+    },
+    {
+      "id": "RD-4c674b6780",
+      "source": "N63",
+      "target": "N72",
+      "distance": 0.68,
+      "travel_time": 1.63,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bathurst St"
+    },
+    {
+      "id": "RD-530637d0f0",
+      "source": "N64",
+      "target": "N65",
+      "distance": 0.58,
+      "travel_time": 1.77,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Front St"
+    },
+    {
+      "id": "RD-8f80a3e0eb",
+      "source": "N64",
+      "target": "N73",
+      "distance": 0.46,
+      "travel_time": 2.42,
+      "blocked": true,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Spadina Ave"
+    },
+    {
+      "id": "RD-b456543239",
+      "source": "N65",
+      "target": "N66",
+      "distance": 0.77,
+      "travel_time": 2.08,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Front St"
+    },
+    {
+      "id": "RD-6c33a35c3d",
+      "source": "N65",
+      "target": "N74",
+      "distance": 0.68,
+      "travel_time": 2.34,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "University Ave"
+    },
+    {
+      "id": "RD-6745c7a643",
+      "source": "N66",
+      "target": "N67",
+      "distance": 0.38,
+      "travel_time": 2.33,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Front St"
+    },
+    {
+      "id": "RD-3e4d74d575",
+      "source": "N66",
+      "target": "N75",
+      "distance": 0.49,
+      "travel_time": 2.7,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Bay St"
+    },
+    {
+      "id": "RD-a4aef64032",
+      "source": "N67",
+      "target": "N68",
+      "distance": 0.49,
+      "travel_time": 1.62,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Front St"
+    },
+    {
+      "id": "RD-79af1d5bb4",
+      "source": "N67",
+      "target": "N76",
+      "distance": 0.53,
+      "travel_time": 1.59,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Yonge St"
+    },
+    {
+      "id": "RD-1b4ebd1b0b",
+      "source": "N68",
+      "target": "N69",
+      "distance": 0.54,
+      "travel_time": 2.88,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Front St"
+    },
+    {
+      "id": "RD-70a260466c",
+      "source": "N68",
+      "target": "N77",
+      "distance": 0.76,
+      "travel_time": 2.23,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Church St"
+    },
+    {
+      "id": "RD-1c9519025d",
+      "source": "N69",
+      "target": "N70",
+      "distance": 0.6,
+      "travel_time": 1.0,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Front St"
+    },
+    {
+      "id": "RD-0196a2acb2",
+      "source": "N69",
+      "target": "N78",
+      "distance": 0.54,
+      "travel_time": 2.16,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Jarvis St"
+    },
+    {
+      "id": "RD-4546f1a87f",
+      "source": "N70",
+      "target": "N71",
+      "distance": 0.56,
+      "travel_time": 1.88,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Front St"
+    },
+    {
+      "id": "RD-38ce0779c8",
+      "source": "N70",
+      "target": "N79",
+      "distance": 0.56,
+      "travel_time": 2.8,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Sherbourne St"
+    },
+    {
+      "id": "RD-f197d88a27",
+      "source": "N71",
+      "target": "N80",
+      "distance": 0.43,
+      "travel_time": 1.17,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Parliament St"
+    },
+    {
+      "id": "RD-a275e44554",
+      "source": "N72",
+      "target": "N73",
+      "distance": 0.63,
+      "travel_time": 1.67,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queens Quay"
+    },
+    {
+      "id": "RD-09aaca98ab",
+      "source": "N73",
+      "target": "N74",
+      "distance": 0.69,
+      "travel_time": 2.35,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queens Quay"
+    },
+    {
+      "id": "RD-9efe53c413",
+      "source": "N74",
+      "target": "N75",
+      "distance": 0.44,
+      "travel_time": 1.05,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queens Quay"
+    },
+    {
+      "id": "RD-1052c8641d",
+      "source": "N75",
+      "target": "N76",
+      "distance": 0.56,
+      "travel_time": 2.7,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queens Quay"
+    },
+    {
+      "id": "RD-0d1230375b",
+      "source": "N76",
+      "target": "N77",
+      "distance": 0.54,
+      "travel_time": 2.26,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queens Quay"
+    },
+    {
+      "id": "RD-32d8787c68",
+      "source": "N77",
+      "target": "N78",
+      "distance": 0.66,
+      "travel_time": 1.99,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queens Quay"
+    },
+    {
+      "id": "RD-400c56e615",
+      "source": "N78",
+      "target": "N79",
+      "distance": 0.65,
+      "travel_time": 1.01,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queens Quay"
+    },
+    {
+      "id": "RD-6fda9dfa8e",
+      "source": "N79",
+      "target": "N80",
+      "distance": 0.7,
+      "travel_time": 1.21,
+      "blocked": false,
+      "accessible": [
+        "ambulance",
+        "rescue",
+        "fire"
+      ],
+      "name": "Queens Quay"
+    }
+  ]
+}

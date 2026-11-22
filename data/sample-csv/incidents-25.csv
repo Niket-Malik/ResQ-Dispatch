@@ -1,0 +1,26 @@
+type,title,description,node_id,severity,affected,service_duration,required_resources,capabilities,mode,location
+Evacuation request,Evacuation request,Residents request assisted evacuation to a safe shelter.,N78,MEDIUM,9,21.0,"{""food_kits"": 3, ""water"": 3}","[""rescue""]",disaster,Jarvis St & Queens Quay
+Utility failure,Utility failure,Local power outage affecting vulnerable residents.,N57,LOW,12,35.0,"{""rescue_equipment"": 1}","[""rescue""]",disaster,Bay St & King St W
+Evacuation request,Evacuation request,Residents request assisted evacuation to a safe shelter.,N57,HIGH,4,34.0,"{""food_kits"": 3, ""water"": 3}","[""rescue""]",disaster,Bay St & King St W
+Structure fire,Structure fire,Smoke and fire reported in residential building.,N66,MEDIUM,4,16.0,"{""rescue_equipment"": 2, ""water"": 5}","[""fire""]",disaster,Bay St & Front St
+Evacuation request,Evacuation request,Residents request assisted evacuation to a safe shelter.,N9,MEDIUM,4,16.0,"{""food_kits"": 3, ""water"": 3}","[""rescue""]",disaster,Bathurst St & Harbord St
+Structure fire,Structure fire,Smoke and fire reported in residential building.,N40,LOW,2,12.0,"{""rescue_equipment"": 2, ""water"": 5}","[""fire""]",disaster,Yonge St & Queen St W
+Road accident,Road accident,Multi-vehicle collision reported at junction.,N29,HIGH,3,30.0,"{""rescue_equipment"": 1, ""fuel"": 1}","[""rescue""]",disaster,University Ave & Dundas St W
+Road accident,Road accident,Multi-vehicle collision reported at junction.,N8,HIGH,6,25.0,"{""rescue_equipment"": 1, ""fuel"": 1}","[""rescue""]",disaster,Parliament St & Bloor St W
+Evacuation request,Evacuation request,Residents request assisted evacuation to a safe shelter.,N53,CRITICAL,7,20.0,"{""food_kits"": 3, ""water"": 3}","[""rescue""]",disaster,Parliament St & Richmond St
+Utility failure,Utility failure,Local power outage affecting vulnerable residents.,N2,LOW,10,20.0,"{""rescue_equipment"": 1}","[""rescue""]",disaster,University Ave & Bloor St W
+Evacuation request,Evacuation request,Residents request assisted evacuation to a safe shelter.,N0,LOW,5,32.0,"{""food_kits"": 3, ""water"": 3}","[""rescue""]",disaster,Bathurst St & Bloor St W
+Evacuation request,Evacuation request,Residents request assisted evacuation to a safe shelter.,N53,MEDIUM,12,25.0,"{""food_kits"": 3, ""water"": 3}","[""rescue""]",disaster,Parliament St & Richmond St
+Utility failure,Utility failure,Local power outage affecting vulnerable residents.,N28,MEDIUM,5,21.0,"{""rescue_equipment"": 1}","[""rescue""]",disaster,Spadina Ave & Dundas St W
+Evacuation request,Evacuation request,Residents request assisted evacuation to a safe shelter.,N3,HIGH,11,29.0,"{""food_kits"": 3, ""water"": 3}","[""rescue""]",disaster,Bay St & Bloor St W
+Evacuation request,Evacuation request,Residents request assisted evacuation to a safe shelter.,N21,LOW,3,27.0,"{""food_kits"": 3, ""water"": 3}","[""rescue""]",disaster,Bay St & College St
+Utility failure,Utility failure,Local power outage affecting vulnerable residents.,N3,LOW,10,26.0,"{""rescue_equipment"": 1}","[""rescue""]",disaster,Bay St & Bloor St W
+Medical assistance,Medical assistance,Resident needs urgent medical assessment.,N10,MEDIUM,3,35.0,"{""medical_supplies"": 2}","[""medical""]",disaster,Spadina Ave & Harbord St
+Evacuation request,Evacuation request,Residents request assisted evacuation to a safe shelter.,N23,CRITICAL,7,18.0,"{""food_kits"": 3, ""water"": 3}","[""rescue""]",disaster,Church St & College St
+Road accident,Road accident,Multi-vehicle collision reported at junction.,N58,HIGH,7,16.0,"{""rescue_equipment"": 1, ""fuel"": 1}","[""rescue""]",disaster,Yonge St & King St W
+Evacuation request,Evacuation request,Residents request assisted evacuation to a safe shelter.,N32,LOW,8,8.0,"{""food_kits"": 3, ""water"": 3}","[""rescue""]",disaster,Church St & Dundas St W
+Utility failure,Utility failure,Local power outage affecting vulnerable residents.,N6,LOW,6,15.0,"{""rescue_equipment"": 1}","[""rescue""]",disaster,Jarvis St & Bloor St W
+Medical assistance,Medical assistance,Resident needs urgent medical assessment.,N5,MEDIUM,4,14.0,"{""medical_supplies"": 2}","[""medical""]",disaster,Church St & Bloor St W
+Medical assistance,Medical assistance,Resident needs urgent medical assessment.,N79,HIGH,3,23.0,"{""medical_supplies"": 2}","[""medical""]",disaster,Sherbourne St & Queens Quay
+Medical assistance,Medical assistance,Resident needs urgent medical assessment.,N72,LOW,8,30.0,"{""medical_supplies"": 2}","[""medical""]",disaster,Bathurst St & Queens Quay
+Structure fire,Structure fire,Smoke and fire reported in residential building.,N47,HIGH,10,31.0,"{""rescue_equipment"": 2, ""water"": 5}","[""fire""]",disaster,University Ave & Richmond St

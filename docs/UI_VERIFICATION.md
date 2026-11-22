@@ -1,0 +1,47 @@
+# Browser verification
+
+Verified through the browser against the running local development application and then its production build on 22 November 2026. The production app is served by FastAPI at `http://127.0.0.1:8000/`; Vite development uses port 5173. These checks used synthetic records only.
+
+| Workflow | Observed result |
+| --- | --- |
+| Local authentication | Demo administrator signs in; authenticated state loads |
+| Command center | Incident queue, map, details, live connection and persisted metrics render |
+| Search/filter/selection | Critical filter narrows the queue; selection changes the incident detail and highlighted marker |
+| Incident creation | New medical incident appears with entered description and a persisted identifier |
+| Validation and triage | NEW advances to VALIDATING, TRIAGED and PENDING through operator controls |
+| Dispatch lifecycle | Feasible recommendation approves; ASSIGNED progresses through EN_ROUTE and ON_SITE to COMPLETED; team availability returns |
+| Shelter placement | Four-person group increases occupancy from 0 to 4 and reduces available places from 960 to 956 |
+| Graph route | Computed route displays 9.98 km and 22.0 simulated minutes on the tested starter graph |
+| Scheduling | Real C++ result produces per-worker Gantt segments and computed waiting/turnaround/response/utilization metrics |
+| Banker safety | Submitted matrices produce a safe sequence P1, P3, P4, P0, P2 and computed need matrix |
+| Deadlock | Submitted T1→T2→T3→T1 graph detects its cycle and reports a simulated dependency release |
+| Fit allocation | Best Fit computes 1,167 placed units with per-bin free capacities |
+| Disk scheduling | SCAN computes 331 cylinders of head movement for the submitted reference input |
+| Synchronization | 100 actual threaded jobs complete exactly once, with 0 violations and resources released |
+| Simulation | Start advances the server clock; Pause freezes it; stopped/paused clock is displayed |
+| Reports | CSV download succeeds and is saved by the browser as `resq-operations.csv` |
+| Navigation | All twelve application workspaces render their intended headings and populated data or functional forms |
+| Administration | Local users load from the protected GET endpoint and display their actual roles |
+| Persistence | Browser reload and backend restarts preserve created incident, completed assignment and shelter placement |
+| Marker clustering | Selecting a two-incident cluster opens the actual incident list |
+| Responsive layout | Phone viewport stacks map, queue and details; measured document width equals viewport width, without horizontal overflow |
+| Independent what-if | Baseline and modified C++ schedules return saved comparison metrics without changing operational assignments |
+| Production assets | Built application loads and maintains an authenticated WebSocket connection from port 8000 |
+
+Screenshots in `docs/screenshots/` record desktop and phone layouts. UI operations are asynchronous; assertions must wait for their resulting state, not only the click to finish.
+
+## Reusable end-to-end suite
+
+Ten Playwright tests are included in `frontend/tests/e2e/operations.spec.ts`. Discovery was checked with `npm --prefix frontend run test:e2e -- --list`. The separate Playwright runner was **not executed** in this environment; the browser checks above were performed using the connected browser automation tools.
+
+To run the suite yourself, start the app with the supplied run script, then in another terminal:
+
+```bash
+cd frontend
+npx playwright install chromium
+npm run test:e2e
+```
+
+Use the starter flood scenario and documented demo credentials. The suite adds synthetic incidents and shelter groups and advances the scenario clock. Use a separate local database for repeatable test runs by setting `RESQ_DATABASE_URL` before launching the backend.
+
+The checks are not a complete accessibility audit, exhaustive test of every role/control combination, performance load test, or long-running simulation soak test. Full event-replay equivalence, general multi-instance deadlock detection, every specialized report format, and all advanced requirements in the master specification are not verified or claimed.

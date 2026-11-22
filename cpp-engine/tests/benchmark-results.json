@@ -1,0 +1,260 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6",
+  "compiler": "g++ 6.3.0 MinGW -std=c++17 -O2",
+  "model": "Integer simulated service times; measured milliseconds are real software execution wall time. Includes subprocess launch, JSON input/output and computation. Local synthetic workloads; not an emergency response performance claim.",
+  "results": [
+    {
+      "incidents": 50,
+      "algorithm": "FCFS",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 36.86,
+      "engine_ms_median": 9.354,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 50,
+      "algorithm": "SJF",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 38.856,
+      "engine_ms_median": 6.832,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 50,
+      "algorithm": "PRIORITY",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 42.843,
+      "engine_ms_median": 7.816,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 50,
+      "algorithm": "RR",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 44.639,
+      "engine_ms_median": 11.845,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 50,
+      "algorithm": "SRTF",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 44.154,
+      "engine_ms_median": 10.32,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 50,
+      "algorithm": "PREEMPTIVE_PRIORITY",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 48.9,
+      "engine_ms_median": 10.914,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 50,
+      "algorithm": "MLFQ",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 46.261,
+      "engine_ms_median": 10.32,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 100,
+      "algorithm": "FCFS",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 69.178,
+      "engine_ms_median": 29.03,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 100,
+      "algorithm": "SJF",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 52.234,
+      "engine_ms_median": 18.71,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 100,
+      "algorithm": "PRIORITY",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 63.682,
+      "engine_ms_median": 22.605,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 100,
+      "algorithm": "RR",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 61.207,
+      "engine_ms_median": 22.616,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 100,
+      "algorithm": "SRTF",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 49.168,
+      "engine_ms_median": 16.733,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 100,
+      "algorithm": "PREEMPTIVE_PRIORITY",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 52.861,
+      "engine_ms_median": 19.659,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 100,
+      "algorithm": "MLFQ",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 59.345,
+      "engine_ms_median": 25.124,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 500,
+      "algorithm": "FCFS",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 423.922,
+      "engine_ms_median": 375.792,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 500,
+      "algorithm": "SJF",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 164.126,
+      "engine_ms_median": 126.404,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 500,
+      "algorithm": "PRIORITY",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 335.574,
+      "engine_ms_median": 287.305,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 500,
+      "algorithm": "RR",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 433.487,
+      "engine_ms_median": 385.077,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 500,
+      "algorithm": "SRTF",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 243.374,
+      "engine_ms_median": 191.314,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 500,
+      "algorithm": "PREEMPTIVE_PRIORITY",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 331.24,
+      "engine_ms_median": 288.937,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 500,
+      "algorithm": "MLFQ",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 313.235,
+      "engine_ms_median": 275.698,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 1000,
+      "algorithm": "FCFS",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 986.761,
+      "engine_ms_median": 937.801,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 1000,
+      "algorithm": "SJF",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 367.335,
+      "engine_ms_median": 316.506,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 1000,
+      "algorithm": "PRIORITY",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 725.715,
+      "engine_ms_median": 672.911,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 1000,
+      "algorithm": "RR",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 1005.638,
+      "engine_ms_median": 962.035,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 1000,
+      "algorithm": "SRTF",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 628.278,
+      "engine_ms_median": 587.475,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 1000,
+      "algorithm": "PREEMPTIVE_PRIORITY",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 1334.418,
+      "engine_ms_median": 1260.475,
+      "under_two_seconds": true
+    },
+    {
+      "incidents": 1000,
+      "algorithm": "MLFQ",
+      "workers": 4,
+      "repetitions": 3,
+      "wall_ms_median": 1337.552,
+      "engine_ms_median": 1284.045,
+      "under_two_seconds": true
+    }
+  ]
+}

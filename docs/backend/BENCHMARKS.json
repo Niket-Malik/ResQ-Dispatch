@@ -1,0 +1,35 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6",
+  "method": "Single measured API call per size; includes HTTP TestClient overhead, SQLite persistence, JSON serialization. Not a statistical production load test.",
+  "results": [
+    {
+      "incidents": 50,
+      "generation_seconds": 0.2309,
+      "state_seconds": 0.0961,
+      "schedule_api_seconds": 0.1622,
+      "engine_execution_ms": 43.205
+    },
+    {
+      "incidents": 100,
+      "generation_seconds": 0.3841,
+      "state_seconds": 0.1315,
+      "schedule_api_seconds": 0.1773,
+      "engine_execution_ms": 90.176
+    },
+    {
+      "incidents": 500,
+      "generation_seconds": 1.2963,
+      "state_seconds": 0.165,
+      "schedule_api_seconds": 0.9683,
+      "engine_execution_ms": 811.19
+    },
+    {
+      "incidents": 1000,
+      "generation_seconds": 3.1271,
+      "state_seconds": 0.5188,
+      "schedule_api_seconds": 2.5874,
+      "engine_execution_ms": 2338.413
+    }
+  ]
+}

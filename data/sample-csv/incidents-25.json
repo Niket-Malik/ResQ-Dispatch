@@ -1,0 +1,445 @@
+{
+  "incidents": [
+    {
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N78",
+      "severity": "MEDIUM",
+      "affected": 9,
+      "service_duration": 21.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Queens Quay"
+    },
+    {
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N57",
+      "severity": "LOW",
+      "affected": 12,
+      "service_duration": 35.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & King St W"
+    },
+    {
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N57",
+      "severity": "HIGH",
+      "affected": 4,
+      "service_duration": 34.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & King St W"
+    },
+    {
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N66",
+      "severity": "MEDIUM",
+      "affected": 4,
+      "service_duration": 16.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Front St"
+    },
+    {
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N9",
+      "severity": "MEDIUM",
+      "affected": 4,
+      "service_duration": 16.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Harbord St"
+    },
+    {
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N40",
+      "severity": "LOW",
+      "affected": 2,
+      "service_duration": 12.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & Queen St W"
+    },
+    {
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N29",
+      "severity": "HIGH",
+      "affected": 3,
+      "service_duration": 30.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Dundas St W"
+    },
+    {
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N8",
+      "severity": "HIGH",
+      "affected": 6,
+      "service_duration": 25.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & Bloor St W"
+    },
+    {
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N53",
+      "severity": "CRITICAL",
+      "affected": 7,
+      "service_duration": 20.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & Richmond St"
+    },
+    {
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N2",
+      "severity": "LOW",
+      "affected": 10,
+      "service_duration": 20.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Bloor St W"
+    },
+    {
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N0",
+      "severity": "LOW",
+      "affected": 5,
+      "service_duration": 32.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Bloor St W"
+    },
+    {
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N53",
+      "severity": "MEDIUM",
+      "affected": 12,
+      "service_duration": 25.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Parliament St & Richmond St"
+    },
+    {
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N28",
+      "severity": "MEDIUM",
+      "affected": 5,
+      "service_duration": 21.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & Dundas St W"
+    },
+    {
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N3",
+      "severity": "HIGH",
+      "affected": 11,
+      "service_duration": 29.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Bloor St W"
+    },
+    {
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N21",
+      "severity": "LOW",
+      "affected": 3,
+      "service_duration": 27.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & College St"
+    },
+    {
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N3",
+      "severity": "LOW",
+      "affected": 10,
+      "service_duration": 26.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Bay St & Bloor St W"
+    },
+    {
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N10",
+      "severity": "MEDIUM",
+      "affected": 3,
+      "service_duration": 35.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Spadina Ave & Harbord St"
+    },
+    {
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N23",
+      "severity": "CRITICAL",
+      "affected": 7,
+      "service_duration": 18.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Church St & College St"
+    },
+    {
+      "type": "Road accident",
+      "title": "Road accident",
+      "description": "Multi-vehicle collision reported at junction.",
+      "node_id": "N58",
+      "severity": "HIGH",
+      "affected": 7,
+      "service_duration": 16.0,
+      "required_resources": {
+        "rescue_equipment": 1,
+        "fuel": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Yonge St & King St W"
+    },
+    {
+      "type": "Evacuation request",
+      "title": "Evacuation request",
+      "description": "Residents request assisted evacuation to a safe shelter.",
+      "node_id": "N32",
+      "severity": "LOW",
+      "affected": 8,
+      "service_duration": 8.0,
+      "required_resources": {
+        "food_kits": 3,
+        "water": 3
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Church St & Dundas St W"
+    },
+    {
+      "type": "Utility failure",
+      "title": "Utility failure",
+      "description": "Local power outage affecting vulnerable residents.",
+      "node_id": "N6",
+      "severity": "LOW",
+      "affected": 6,
+      "service_duration": 15.0,
+      "required_resources": {
+        "rescue_equipment": 1
+      },
+      "capabilities": [
+        "rescue"
+      ],
+      "mode": "disaster",
+      "location": "Jarvis St & Bloor St W"
+    },
+    {
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N5",
+      "severity": "MEDIUM",
+      "affected": 4,
+      "service_duration": 14.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Church St & Bloor St W"
+    },
+    {
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N79",
+      "severity": "HIGH",
+      "affected": 3,
+      "service_duration": 23.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Sherbourne St & Queens Quay"
+    },
+    {
+      "type": "Medical assistance",
+      "title": "Medical assistance",
+      "description": "Resident needs urgent medical assessment.",
+      "node_id": "N72",
+      "severity": "LOW",
+      "affected": 8,
+      "service_duration": 30.0,
+      "required_resources": {
+        "medical_supplies": 2
+      },
+      "capabilities": [
+        "medical"
+      ],
+      "mode": "disaster",
+      "location": "Bathurst St & Queens Quay"
+    },
+    {
+      "type": "Structure fire",
+      "title": "Structure fire",
+      "description": "Smoke and fire reported in residential building.",
+      "node_id": "N47",
+      "severity": "HIGH",
+      "affected": 10,
+      "service_duration": 31.0,
+      "required_resources": {
+        "rescue_equipment": 2,
+        "water": 5
+      },
+      "capabilities": [
+        "fire"
+      ],
+      "mode": "disaster",
+      "location": "University Ave & Richmond St"
+    }
+  ]
+}
