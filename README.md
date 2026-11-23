@@ -4,6 +4,8 @@ ResQ-Dispatch is a local educational disaster-relief planner with a screenshot-i
 
 The command center combines a selectable incident queue, a bundled interactive map, response recommendations, operator-approved dispatch, constrained resource reservation, shelter placement, simulation controls, reports, and audit records. Scheduling, safety, deadlock, allocation, disk scheduling, routing, and concurrency demonstrations call the C++ subprocess; its results are computed rather than canned chart values.
 
+Simulation defaults to Continuous mode and runs until paused or stopped, including beyond the former one-hour limit. Optional Timed mode is available in Simulation Control. Existing saved clocks and assignments are preserved.
+
 ## Run locally
 
 On this prepared Windows installation, double-click `run.bat`. It starts the built app at `http://127.0.0.1:8000` and opens your browser after the server is ready. Keep its console open; Ctrl+C stops the server it started. If the app is already running, the launcher opens that instance. On a fresh installation, run the setup script below first.

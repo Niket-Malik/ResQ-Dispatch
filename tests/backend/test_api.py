@@ -287,3 +287,78 @@ def test_assigned_escalation_restart_requires_confirmation_and_releases_atomical
     assert client.post(f'/api/incidents/{inc["id"]}/dispatch',json={'team_id':fresh['team_id'],'recommendation_id':fresh['id']}).status_code==200
     assert client.post(f'/api/incidents/{inc["id"]}/transition',json={'status':'CANCELLED'}).status_code==200
     assert state(client)['resources']==before['resources']
+
+
+@pytest.fixture
+def clock_scenario(client):
+    original=state(client)['scenario']['id']
+    response=client.post('/api/scenarios/generate',json={'template':'normal','count':1,'seed':909,'teams':1})
+    assert response.status_code==200,response.text
+    sid=response.json()['id']
+    yield sid
+    assert client.post('/api/scenarios/'+original+'/activate').status_code==200
+
+
+def set_test_clock(sid,**values):
+    with s.LOCK, SessionLocal.begin() as db:
+        s.put_config(db,'sim:'+sid,{**s.config(db,'sim:'+sid),**values})
+
+
+def test_continuous_clock_crosses_one_hour_and_can_pause_stop_resume(client,clock_scenario):
+    assert state(client)['simulation']['auto_stop'] is False
+    set_test_clock(clock_scenario,clock=3599,status='paused')
+    step=client.post('/api/simulation/control',json={'action':'step'})
+    assert step.status_code==200,step.text
+    assert step.json()['clock']==3604 and step.json()['status']=='paused'
+    assert client.post('/api/simulation/control',json={'action':'resume'}).json()['status']=='running'
+    assert client.post('/api/simulation/control',json={'action':'pause'}).json()['clock']>=3604
+    assert client.post('/api/simulation/control',json={'action':'stop'}).json()['status']=='stopped'
+    assert client.post('/api/simulation/control',json={'action':'start'}).json()['status']=='running'
+    client.post('/api/simulation/control',json={'action':'pause'})
+    assert not any(n['title']=='Simulation completed' for n in state(client)['notifications'])
+
+
+def test_legacy_completed_one_hour_run_can_continue_without_reset(client,clock_scenario):
+    with s.LOCK, SessionLocal.begin() as db:
+        legacy={**s.config(db,'sim:'+clock_scenario),'clock':3600,'status':'completed'}
+        legacy.pop('auto_stop',None)
+        s.put_config(db,'sim:'+clock_scenario,legacy)
+    started=client.post('/api/simulation/control',json={'action':'start'})
+    assert started.status_code==200 and started.json()['status']=='running'
+    assert started.json()['clock']>=3600 and started.json()['auto_stop'] is False
+    with s.LOCK, SessionLocal.begin() as db:
+        advanced=s.tick(db,clock_scenario,1)
+        assert advanced['clock']>=3601 and advanced['status']=='running'
+    client.post('/api/simulation/control',json={'action':'pause'})
+
+
+def test_auto_stop_is_explicit_and_clamps_fast_steps_at_the_end(client,clock_scenario):
+    configured=client.post('/api/simulation/control',json={'action':'configure','auto_stop':True,'duration':60})
+    assert configured.status_code==200 and configured.json()['auto_stop'] is True
+    set_test_clock(clock_scenario,clock=59,status='paused')
+    ended=client.post('/api/simulation/control',json={'action':'step','speed':10})
+    assert ended.status_code==200 and ended.json()['clock']==60
+    assert ended.json()['status']=='completed'
+    assert client.post('/api/simulation/control',json={'action':'start'}).status_code==409
+    continuous=client.post('/api/simulation/control',json={'action':'configure','auto_stop':False})
+    assert continuous.status_code==200 and continuous.json()['clock']==60
+    assert client.post('/api/simulation/control',json={'action':'start'}).json()['status']=='running'
+    client.post('/api/simulation/control',json={'action':'pause'})
+
+
+def test_simulation_mode_validation_does_not_overwrite_state(client,clock_scenario):
+    before=state(client)['simulation']
+    for body in [{'auto_stop':'false'},{'duration':0},{'duration':86401},{'duration':True},{'duration':'60'}]:
+        response=client.post('/api/simulation/control',json={'action':'configure',**body})
+        assert response.status_code==422,response.text
+    assert state(client)['simulation']==before
+    set_test_clock(clock_scenario,clock=3601)
+    assert client.post('/api/simulation/control',json={'action':'configure','auto_stop':True,'duration':3600}).status_code==409
+
+
+def test_reset_preserves_selected_run_mode_and_duration(client,clock_scenario):
+    assert client.post('/api/simulation/control',json={'action':'configure','auto_stop':True,'duration':120}).status_code==200
+    reset=client.post('/api/simulation/control',json={'action':'reset'})
+    assert reset.status_code==200,reset.text
+    assert reset.json()['clock']==0 and reset.json()['status']=='stopped'
+    assert reset.json()['auto_stop'] is True and reset.json()['duration']==120

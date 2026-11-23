@@ -21,6 +21,8 @@ All steps use synthetic records. Sign in as `admin` for the complete local demon
 4. Open Shelters and allocate a group. Try a capacity-exceeding request and confirm it is rejected.
 5. Run or step the simulation, inspect changes and export the scenario.
 
+Simulation now defaults to Continuous mode, including saved scenarios created before this option existed. It keeps advancing beyond 60 minutes until Pause or Stop is selected. The toolbar shows HH:MM:SS after one hour. To intentionally end a run, open Simulation, choose Timed mode, set its end in elapsed minutes and save. A previously completed one-hour run can continue using Start/Resume without resetting its records. Reset preserves the selected run mode and timed duration.
+
 ## C. Competing dispatchers
 
 Use the automated backend concurrency test rather than relying on sequential browser clicks. It sends competing requests for one exclusive team and checks that one succeeds while the other receives a conflict, with consistent stock and assignment state. The native C++ concurrency lab is a separate producer/consumer exercise.

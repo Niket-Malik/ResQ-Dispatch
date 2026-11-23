@@ -25,10 +25,11 @@ For the engine suite, backend suite and production build together, run `bash scr
 | C++ engine compilation | Passed on original Windows host | MinGW G++ 6.3, C++17 compatibility build |
 | Engine known-answer and invariant tests | Passed, 17 tests reported by engine agent | Scheduling, safety, fit algorithms, disk movement, routes and native synchronization |
 | Engine benchmarks | Passed on original Windows host | Seven policies at 50/100/500/1,000 jobs; actual measurements in `cpp-engine/tests/benchmark-results.json` |
-| Backend integration and concurrency suite | Passed, 22 tests | Latest run: 22 passing in 8.71 seconds; includes authenticated WebSocket push, arrival gates, blocked-route handling, CSV import, warehouse bounds and user management |
+| Backend integration and concurrency suite | Passed, 27 tests | Latest run: 27 passing in 9.01 seconds; includes continuous/legacy/timed simulation boundaries, authenticated WebSocket push, arrival gates, blocked-route handling, CSV import, warehouse bounds and user management |
 | Initial Alembic migration | Passed | Upgrade/current verified at `001_initial` by backend agent |
 | Frontend TypeScript and production build | Passed | Production assets generated; chart/workspace bundles split from the command center |
 | Triage action regression tests | Passed, 18 tests | `npm --prefix frontend run test:unit`; covers validation stages, Pending dispatch navigation, active response progress, terminal history, role restrictions and escalation restart confirmation |
+| Simulation clock formatting regression tests | Passed, 9 tests | Same frontend unit command; seconds/minutes/hour boundaries, fractional speeds and clocks beyond 24 hours; 27 frontend unit tests in total |
 | Browser end-to-end flows | Core workflows passed | Connected-browser checks detailed in `docs/UI_VERIFICATION.md`; production and phone layout inspected |
 | Standalone Playwright suite | 10 tests discovered; runner unexecuted | Source included in `frontend/tests/e2e/`; browser checks above are separate evidence |
 | Ubuntu runtime / pthread branch | Unverified on original host | Windows host has no configured Linux runtime; Ubuntu build instructions supplied |

@@ -1,5 +1,5 @@
 """Local synthetic decision-support API. Run with uvicorn backend.app.main:app."""
-import asyncio, csv, io, json, hashlib, secrets, os, time
+import asyncio, csv, io, json, hashlib, secrets, os, time, math
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -199,7 +199,11 @@ def activate(scenario_id:str,user=Depends(roles('dispatcher')),db=Depends(db_dep
 def control(data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
     sid=s.active_id(db);sim=s.config(db,'sim:'+sid);action=data.get('action');speed=data.get('speed',sim['speed'])
     if speed not in [.5,1,2,5,10]:s.fail('Invalid simulation speed',422)
-    sim={**sim,'speed':speed}
+    auto_stop=data.get('auto_stop',sim.get('auto_stop',False));duration=data.get('duration',sim.get('duration',3600))
+    if not isinstance(auto_stop,bool):s.fail('auto_stop must be true or false',422)
+    if isinstance(duration,bool) or not isinstance(duration,(int,float)) or not math.isfinite(duration) or not 60<=duration<=86400:s.fail('Timed duration must be 60..86400 seconds',422)
+    if auto_stop and action in ['configure','start','resume'] and duration<=sim['clock']:s.fail('Timed end has already been reached. Choose a later end time, switch to Continuous, or reset the scenario.')
+    sim={**sim,'speed':speed,'auto_stop':auto_stop,'duration':duration}
     states={'start':'running','resume':'running','pause':'paused','stop':'stopped'}
     if action in states:sim['status']=states[action]
     elif action=='step':
@@ -208,11 +212,11 @@ def control(data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
     elif action=='reset':
         old=s.require(db,Scenario,sid)
         s.put_config(db,'sim:'+sid,{**sim,'status':'stopped'})
-        spec=ScenarioInput.model_validate({k:v for k,v in old.data.items() if k in ScenarioInput.model_fields})
+        spec=ScenarioInput.model_validate({**{k:v for k,v in old.data.items() if k in ScenarioInput.model_fields},'auto_stop':sim['auto_stop'],'duration':sim['duration']})
         new=s.generate(db,spec,user)
         sid=new.id;sim=s.config(db,'sim:'+sid)
-    elif action!='speed':s.fail('Unknown simulation action',422)
-    s.put_config(db,'sim:'+sid,sim);s.record(db,'event',{'action':action,'clock':sim['clock'],'speed':speed},sid);s.audit(db,user,'simulation.'+str(action),sid,scenario_id=sid)
+    elif action not in ['speed','configure']:s.fail('Unknown simulation action',422)
+    s.put_config(db,'sim:'+sid,sim);s.record(db,'event',{'action':action,'clock':sim['clock'],'speed':speed,'auto_stop':sim['auto_stop'],'duration':sim['duration']},sid);s.audit(db,user,'simulation.'+str(action),sid,scenario_id=sid)
     return sim
 
 @app.post('/api/resources',status_code=201)

@@ -1148,8 +1148,58 @@ export default function Workspace({
             <p className="subtle">
               Simulation advances assigned teams through travel, on-site service
               and completion. Pausing freezes the server clock. No
-              recommendation commits without an operator. Reset behavior is
-              validated by the backend.
+              recommendation commits without an operator. Continuous mode keeps
+              running until you pause or stop it.
+            </p>
+            <form
+              className="algorithm-controls"
+              key={`${data.simulation?.auto_stop}-${data.simulation?.duration}`}
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const f = new FormData(e.currentTarget);
+                await call("/simulation/control", {
+                  action: "configure",
+                  auto_stop: f.get("run_mode") === "timed",
+                  duration: Number(f.get("end_minutes")) * 60,
+                });
+              }}
+            >
+              <Field label="Run mode">
+                <select
+                  name="run_mode"
+                  defaultValue={
+                    data.simulation?.auto_stop ? "timed" : "continuous"
+                  }
+                >
+                  <option value="continuous">Continuous — manual stop</option>
+                  <option value="timed">Timed — automatic stop</option>
+                </select>
+              </Field>
+              <Field label="Timed end (elapsed minutes)">
+                <input
+                  name="end_minutes"
+                  type="number"
+                  min="1"
+                  max="1440"
+                  step="1"
+                  required
+                  defaultValue={Math.min(
+                    1440,
+                    Math.max(
+                      Math.ceil((data.simulation?.duration || 3600) / 60),
+                      Math.floor((data.simulation?.clock || 0) / 60) + 1,
+                    ),
+                  )}
+                />
+              </Field>
+              <Submit busy={busy}>Save run mode</Submit>
+              <Badge tone="cyan">
+                {data.simulation?.auto_stop ? "Timed run" : "Continuous run"}
+              </Badge>
+            </form>
+            <p className="subtle">
+              The end time applies only to Timed mode. Switching modes preserves
+              the elapsed clock, incidents and assignments.
             </p>
           </div>
           <div className="panel">

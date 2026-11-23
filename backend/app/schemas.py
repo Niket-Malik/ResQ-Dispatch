@@ -25,3 +25,4 @@ class ScenarioInput(BaseModel):
     supply_stock: int = Field(default=500, ge=0, le=1000000)
     arrival_rate: float = Field(default=3, gt=0, le=100)
     duration: float = Field(default=3600, ge=60, le=86400)
+    auto_stop: bool = False

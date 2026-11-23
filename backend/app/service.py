@@ -112,7 +112,7 @@ def generate(db, spec, user='system'):
         n=rng.randint(0,80);sev=rng.choices(['CRITICAL','HIGH','MEDIUM','LOW'],[12,30,40,18])[0]
         create_incident(db,IncidentInput(type=typ,title=typ,description=description,node_id=f'N{n}',severity=sev,affected=rng.randint(1,12),service_duration=rng.randint(8,35),required_resources=resources,capabilities=[cap],mode=scenario.data['mode'],location=f'{streets[n%9]} & {avenues[n//9]}'),sid,identifier=f'INC-{spec.seed:04}-{index+1:04}-{sid[-4:]}',arrival=index/spec.arrival_rate*60 if index>24 else 0,status='PENDING' if index<25 else 'NEW')
     put_config(db,'active_scenario',{'id':sid})
-    put_config(db,'sim:'+sid,{'status':'stopped','clock':0,'speed':1,'tick':0,'seed':spec.seed,'duration':spec.duration})
+    put_config(db,'sim:'+sid,{'status':'stopped','clock':0,'speed':1,'tick':0,'seed':spec.seed,'duration':spec.duration,'auto_stop':spec.auto_stop})
     notification(db,f'{spec.count} synthetic incidents generated','info',sid,sid)
     audit(db,user,'scenario.generate',sid,f'{spec.template}, seed {spec.seed}, {spec.count} incidents',sid)
     return scenario
@@ -228,7 +228,11 @@ def transition(db,inc,status,user,note='',release_assignment=False):
     return payload(inc)
 
 def tick(db,sid,seconds=5):
-    sim=config(db,'sim:'+sid);sim={**sim,'clock':round(sim['clock']+seconds,2),'tick':sim['tick']+1}
+    sim=config(db,'sim:'+sid)
+    clock=sim['clock']+seconds
+    # Legacy scenarios also default to continuous mode; only an explicit timed run ends automatically.
+    if sim.get('auto_stop',False):clock=max(sim['clock'],min(clock,sim['duration']))
+    sim={**sim,'clock':round(clock,2),'tick':sim['tick']+1}
     for inc in rows(db,Incident,sid):
         if inc.status=='NEW' and inc.data['arrival_time']<=sim['clock']:
             transition(db,inc,'VALIDATING','simulation','Synthetic incident arrived')
@@ -247,7 +251,7 @@ def tick(db,sid,seconds=5):
         inc.data={**inc.data,'priority_score':priority(inc.data['severity'],inc.data['affected'],waiting,config(db,'settings'))}
         if waiting>30 and inc.status in ['PENDING','ESCALATED']:
             notification(db,'Incident waiting beyond 30 minutes','warning',inc.id,sid)
-    if sim['clock']>=sim['duration']:
+    if sim.get('auto_stop',False) and clock>=sim['duration']:
         sim['status']='completed';notification(db,'Simulation completed','success',sid,sid)
     put_config(db,'sim:'+sid,sim)
     record(db,'event',{'action':'tick','clock':sim['clock'],'seconds':seconds},sid)

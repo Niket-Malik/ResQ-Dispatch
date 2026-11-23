@@ -47,6 +47,7 @@ import OperationsMap from "./Map";
 const Workspace = lazy(() => import("./Workspace"));
 import { api, Badge, Modal, Field, Submit, Empty, label, time } from "./lib";
 import { getTriageAction } from "./triage";
+import { formatSimulationClock } from "./simulation";
 const nav = [
   ["Command Center", LayoutDashboard],
   ["Incidents", ClipboardList],
@@ -561,14 +562,11 @@ export default function App() {
             >
               <StepForward size={14} />
             </button>
-            <span>
-              {Math.floor((data.simulation?.clock || 0) / 60)
-                .toString()
-                .padStart(2, "0")}
-              :
-              {Math.floor((data.simulation?.clock || 0) % 60)
-                .toString()
-                .padStart(2, "0")}
+            <span
+              aria-label="Elapsed simulation time"
+              title="Elapsed simulation time"
+            >
+              {formatSimulationClock(data.simulation?.clock || 0)}
             </span>
             <select
               aria-label="Simulation speed"
