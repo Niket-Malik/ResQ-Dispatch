@@ -105,7 +105,7 @@ def active_sessions(keys):
     with ReadSession(db_engine) as db:
         return set(db.scalars(select(Session.id).where(Session.id.in_(keys),Session.expires>now())))
 
-def authenticated(request:Request,db=Depends(db_dep)):
+def authenticated(request:Request,db=Depends(db_dep,scope='function')):
     key=session_key(request)
     session=db.get(Session,key) if key else None
     if not session or session.expires<now():raise HTTPException(401,'Sign in required')
@@ -121,7 +121,7 @@ def roles(*allowed):
 def health():return {'status':'healthy','synthetic':True,'engine_available':cpp.executable() is not None}
 
 @app.post('/api/auth/login')
-def login(data:dict,response:Response,request:Request,db=Depends(db_dep)):
+def login(data:dict,response:Response,request:Request,db=Depends(db_dep,scope='function')):
     address=request.client.host if request.client else 'local'
     stamp=time.monotonic()
     while login_failures and next(iter(login_failures.values()))[0]<=stamp-LOGIN_WINDOW_SECONDS:
@@ -147,7 +147,7 @@ def login(data:dict,response:Response,request:Request,db=Depends(db_dep)):
     return {'user':{'id':user.id,'username':user.username,'role':user.role}}
 
 @app.post('/api/auth/logout')
-def logout(request:Request,response:Response,db=Depends(db_dep)):
+def logout(request:Request,response:Response,db=Depends(db_dep,scope='function')):
     token=request.cookies.get('resq_session')
     if token:
         session=db.get(Session,hashlib.sha256(token.encode()).hexdigest())
@@ -158,13 +158,13 @@ def logout(request:Request,response:Response,db=Depends(db_dep)):
 def me(user=Depends(authenticated)):return {'id':user.id,'username':user.username,'role':user.role}
 
 @app.get('/api/state')
-def get_state(user=Depends(authenticated),db=Depends(db_dep)):return s.state(db,user)
+def get_state(user=Depends(authenticated),db=Depends(db_dep,scope='function')):return s.state(db,user)
 
 @app.get('/api/incidents')
-def incidents(user=Depends(authenticated),db=Depends(db_dep)):return [s.payload(i) for i in s.rows(db,Incident,s.active_id(db))]
+def incidents(user=Depends(authenticated),db=Depends(db_dep,scope='function')):return [s.payload(i) for i in s.rows(db,Incident,s.active_id(db))]
 
 @app.post('/api/incidents',status_code=201)
-def create(data:IncidentInput,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def create(data:IncidentInput,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     sid=s.active_id(db)
     duplicates=[i.id for i in s.rows(db,Incident,sid) if i.data['node_id']==data.node_id and i.data['type']==data.type and i.status not in s.TERMINAL]
     inc=s.create_incident(db,data,sid)
@@ -173,7 +173,7 @@ def create(data:IncidentInput,user=Depends(roles('dispatcher')),db=Depends(db_de
     return s.payload(inc)
 
 @app.patch('/api/incidents/{incident_id}')
-def update_incident(incident_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def update_incident(incident_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     inc=s.require(db,Incident,incident_id)
     if inc.status in s.TERMINAL:s.fail('Completed/cancelled incident is immutable')
     allowed={'title','description','severity','affected','location','note'}
@@ -190,7 +190,7 @@ def update_incident(incident_id:str,data:dict,user=Depends(roles('dispatcher')),
     return s.payload(inc)
 
 @app.delete('/api/incidents/{incident_id}')
-def delete_incident(incident_id:str,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def delete_incident(incident_id:str,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     inc=s.require(db,Incident,incident_id)
     if inc.assigned_team:s.fail('Cancel active assignment before deletion')
     # Soft deletion preserves foreign-key references and audit history.
@@ -199,25 +199,25 @@ def delete_incident(incident_id:str,user=Depends(roles('dispatcher')),db=Depends
     return {'ok':True}
 
 @app.post('/api/incidents/{incident_id}/transition')
-def status(incident_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def status(incident_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     return s.transition(db,s.require(db,Incident,incident_id),str(data.get('status','')),user,str(data.get('note','')),release_assignment=data.get('release_assignment') is True)
 
 @app.post('/api/incidents/{incident_id}/recommend')
-def recommendation(incident_id:str,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def recommendation(incident_id:str,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     return s.recommend(db,s.require(db,Incident,incident_id),user)
 
 @app.post('/api/incidents/{incident_id}/dispatch')
-def commit_dispatch(incident_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def commit_dispatch(incident_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     return s.dispatch(db,s.require(db,Incident,incident_id),str(data.get('team_id','')),user,data.get('recommendation_id'))
 
 @app.post('/api/incidents/{incident_id}/reassign')
-def reassign(incident_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def reassign(incident_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     inc=s.require(db,Incident,incident_id)
     if inc.status not in s.ACTIVE:s.fail('Only active assignments may be reassigned')
     return s.dispatch(db,inc,str(data.get('team_id','')),user,reassignment=True)
 
 @app.post('/api/recommendations/{rec_id}/reject')
-def reject(rec_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def reject(rec_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     rec=s.require(db,Record,rec_id)
     if rec.kind!='recommendation' or rec.data['status']!='proposed':s.fail('Recommendation is not pending')
     rec.data={**rec.data,'status':'rejected','reason':str(data.get('reason','Operator rejected'))}
@@ -225,15 +225,15 @@ def reject(rec_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_
     return s.payload(rec)
 
 @app.get('/api/scenarios')
-def scenarios(user=Depends(authenticated),db=Depends(db_dep)):
+def scenarios(user=Depends(authenticated),db=Depends(db_dep,scope='function')):
     return [{'id':x.id,'name':x.name,**x.data} for x in db.scalars(select(Scenario))]
 
 @app.post('/api/scenarios/generate')
-def generate(data:ScenarioInput,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def generate(data:ScenarioInput,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     sc=s.generate(db,data,user);return {'id':sc.id,'name':sc.name,**sc.data}
 
 @app.post('/api/scenarios/{scenario_id}/activate')
-def activate(scenario_id:str,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def activate(scenario_id:str,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     s.require(db,Scenario,scenario_id)
     old=s.active_id(db)
     old_sim=s.config(db,'sim:'+old)
@@ -242,7 +242,7 @@ def activate(scenario_id:str,user=Depends(roles('dispatcher')),db=Depends(db_dep
     return {'ok':True}
 
 @app.post('/api/simulation/control')
-def control(data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def control(data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     sid=s.active_id(db);sim=s.config(db,'sim:'+sid);action=data.get('action');speed=data.get('speed',sim['speed'])
     if speed not in [.5,1,2,5,10]:s.fail('Invalid simulation speed',422)
     auto_stop=data.get('auto_stop',sim.get('auto_stop',False));duration=data.get('duration',sim.get('duration',3600))
@@ -266,14 +266,14 @@ def control(data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
     return sim
 
 @app.post('/api/resources',status_code=201)
-def add_resource(data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
+def add_resource(data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep,scope='function')):
     total=data.get('total',0)
     if not isinstance(total,int) or not 0<=total<=1000000 or not data.get('name') or not data.get('category'):s.fail('Valid name, category and nonnegative total required',422)
     obj=Resource(id=s.uid('RES'),scenario_id=s.active_id(db),category=str(data['category']),total=total,available=total,data={'name':str(data['name']),'unit':'units','synthetic':True})
     db.add(obj);s.audit(db,user,'resource.create',obj.id,scenario_id=obj.scenario_id);return s.payload(obj)
 
 @app.patch('/api/resources/{resource_id}')
-def update_resource(resource_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
+def update_resource(resource_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep,scope='function')):
     obj=s.require(db,Resource,resource_id);used=obj.total-obj.available;total=data.get('total',obj.total)
     if not isinstance(total,int) or total<used or total>1000000:s.fail('Stock cannot be lower than committed inventory',422)
     if 'available' in data and data['available']!=total-used:s.fail('Availability is derived from total minus active allocations',422)
@@ -283,7 +283,7 @@ def update_resource(resource_id:str,data:dict,user=Depends(roles('resource_manag
     s.audit(db,user,'resource.update',obj.id,json.dumps(data),obj.scenario_id);return s.payload(obj)
 
 @app.post('/api/teams',status_code=201)
-def add_team(data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
+def add_team(data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep,scope='function')):
     sid=s.active_id(db);nid=str(data.get('node_id','N40'));n=s.node(db,nid,sid);caps=data.get('capabilities',['rescue'])
     if not caps or not isinstance(caps,list) or not all(c in ['medical','rescue','fire'] for c in caps):s.fail('Invalid capabilities',422)
     if len(s.rows(db,Team,sid))>=200:s.fail('A scenario supports up to 200 response teams',422)
@@ -291,7 +291,7 @@ def add_team(data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep
     db.add(obj);s.audit(db,user,'team.create',obj.id,scenario_id=sid);return s.payload(obj)
 
 @app.patch('/api/teams/{team_id}')
-def update_team(team_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
+def update_team(team_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep,scope='function')):
     obj=s.require(db,Team,team_id)
     if obj.assigned_incident and data.get('available'):s.fail('Cannot release a team with an active assignment')
     if 'available' in data:
@@ -301,7 +301,7 @@ def update_team(team_id:str,data:dict,user=Depends(roles('resource_manager')),db
     s.audit(db,user,'team.update',obj.id,json.dumps(data),obj.scenario_id);return s.payload(obj)
 
 @app.patch('/api/shelters/{shelter_id}')
-def update_shelter(shelter_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
+def update_shelter(shelter_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep,scope='function')):
     obj=s.require(db,Shelter,shelter_id);capacity=data.get('capacity',obj.capacity)
     if not isinstance(capacity,int) or not obj.occupancy<=capacity<=100000:s.fail('Capacity cannot be below current occupancy',422)
     if data.get('status',obj.data['status']) not in ['OPEN','CLOSED']:s.fail('Invalid shelter status',422)
@@ -309,7 +309,7 @@ def update_shelter(shelter_id:str,data:dict,user=Depends(roles('resource_manager
     return s.payload(obj)
 
 @app.post('/api/shelters/{shelter_id}/allocate')
-def shelter_allocate(shelter_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
+def shelter_allocate(shelter_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep,scope='function')):
     obj=s.require(db,Shelter,shelter_id);people=data.get('people',0);group=str(data.get('group_id','')).strip()
     if not group or not isinstance(people,int) or isinstance(people,bool) or people<=0:s.fail('Positive group size and group_id required',422)
     if db.scalar(select(ShelterAssignment).where(ShelterAssignment.scenario_id==obj.scenario_id,ShelterAssignment.group_id==group,ShelterAssignment.active.is_(True))):s.fail('Group already has an assignment')
@@ -322,14 +322,14 @@ def shelter_allocate(shelter_id:str,data:dict,user=Depends(roles('resource_manag
     return {'id':a.id,'shelter':s.payload(obj),'group_id':group,'people':people}
 
 @app.delete('/api/shelter-assignments/{assignment_id}')
-def shelter_release(assignment_id:str,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
+def shelter_release(assignment_id:str,user=Depends(roles('resource_manager')),db=Depends(db_dep,scope='function')):
     a=s.require(db,ShelterAssignment,assignment_id)
     if not a.active:s.fail('Group has already departed')
     shelter=s.require(db,Shelter,a.shelter_id);shelter.occupancy-=a.people;a.active=False
     s.audit(db,user,'shelter.release',shelter.id,a.group_id,shelter.scenario_id);return {'ok':True}
 
 @app.patch('/api/roads/{road_id}')
-def road_update(road_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def road_update(road_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     obj=s.require(db,Record,road_id)
     if obj.kind!='road':s.fail('Road not found',404)
     if not isinstance(data.get('blocked'),bool):s.fail('blocked must be a boolean',422)
@@ -354,7 +354,7 @@ def road_update(road_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depen
     return s.payload(obj)
 
 @app.post('/api/routes')
-def routing(data:dict,user=Depends(authenticated),db=Depends(db_dep)):
+def routing(data:dict,user=Depends(authenticated),db=Depends(db_dep,scope='function')):
     sid=s.active_id(db);s.node(db,str(data.get('start')),sid);s.node(db,str(data.get('goal')),sid)
     rt=s.route(db,sid,str(data['start']),str(data['goal']),str(data.get('algorithm','dijkstra')),data.get('vehicle'))
     s.record(db,'route',rt,sid);return rt
@@ -377,11 +377,11 @@ def algorithm(data:dict,request:Request):
     return result
 
 @app.get('/api/analytics')
-def analytics(user=Depends(authenticated),db=Depends(db_dep)):
+def analytics(user=Depends(authenticated),db=Depends(db_dep,scope='function')):
     sid=s.active_id(db);return {**s.metrics(db,sid),'events':s.records(db,'event',sid),'algorithms':s.records(db,'algorithm_result',sid),'shelters':[s.payload(x) for x in s.rows(db,Shelter,sid)]}
 
 @app.post('/api/what-if')
-def whatif(data:dict,user=Depends(authenticated),db=Depends(db_dep)):
+def whatif(data:dict,user=Depends(authenticated),db=Depends(db_dep,scope='function')):
     sid=s.active_id(db);incidents=s.rows(db,Incident,sid);teams=s.rows(db,Team,sid);mult=float(data.get('incident_multiplier',1));extra=int(data.get('extra_teams',0));stock=float(data.get('supply_multiplier',1));capacity=int(data.get('shelter_capacity_delta',0))
     if not .1<=mult<=10 or not -len(teams)+1<=extra<=100 or not 0<=stock<=10 or not -100000<=capacity<=100000:s.fail('Comparison parameters outside permitted range',422)
     import math
@@ -397,20 +397,20 @@ def whatif(data:dict,user=Depends(authenticated),db=Depends(db_dep)):
     rec=s.record(db,'what_if',result,sid);s.audit(db,user,'analysis.what_if',rec.id,scenario_id=sid);return {'id':rec.id,**result}
 
 @app.get('/api/what-if')
-def comparisons(user=Depends(authenticated),db=Depends(db_dep)):return s.records(db,'what_if',s.active_id(db))
+def comparisons(user=Depends(authenticated),db=Depends(db_dep,scope='function')):return s.records(db,'what_if',s.active_id(db))
 
 @app.get('/api/audit')
-def audit(user=Depends(authenticated),db=Depends(db_dep)):return s.records(db,'audit',s.active_id(db))
+def audit(user=Depends(authenticated),db=Depends(db_dep,scope='function')):return s.records(db,'audit',s.active_id(db))
 
 @app.patch('/api/notifications/{notification_id}')
-def notification_update(notification_id:str,data:dict,user=Depends(authenticated),db=Depends(db_dep)):
+def notification_update(notification_id:str,data:dict,user=Depends(authenticated),db=Depends(db_dep,scope='function')):
     obj=s.require(db,Record,notification_id)
     if obj.kind!='notification':s.fail('Notification not found',404)
     if set(data)-{'read','dismissed'} or not all(isinstance(v,bool) for v in data.values()):s.fail('Invalid notification update',422)
     obj.data={**obj.data,**data};return s.payload(obj)
 
 @app.patch('/api/settings')
-def settings(data:dict,user=Depends(roles()),db=Depends(db_dep)):
+def settings(data:dict,user=Depends(roles()),db=Depends(db_dep,scope='function')):
     current=s.config(db,'settings')
     if set(data)-set(current) or not all(isinstance(v,(float,int)) and 0<=v<=1000 for v in data.values()):s.fail('Invalid priority weights',422)
     current={**current,**data};s.put_config(db,'settings',current)
@@ -421,17 +421,17 @@ def settings(data:dict,user=Depends(roles()),db=Depends(db_dep)):
     s.audit(db,user,'settings.update','settings',json.dumps(data),sid);return current
 
 @app.get('/api/users')
-def users(user=Depends(roles()),db=Depends(db_dep)):return [{'id':u.id,'username':u.username,'role':u.role} for u in db.scalars(select(User))]
+def users(user=Depends(roles()),db=Depends(db_dep,scope='function')):return [{'id':u.id,'username':u.username,'role':u.role} for u in db.scalars(select(User))]
 
 @app.post('/api/users',status_code=201)
-def add_user(data:dict,user=Depends(roles()),db=Depends(db_dep)):
+def add_user(data:dict,user=Depends(roles()),db=Depends(db_dep,scope='function')):
     username=str(data.get('username','')).strip();password=str(data.get('password',''));role=data.get('role')
     if not 3<=len(username)<=50 or len(password)<12 or role not in ['admin','dispatcher','resource_manager','analyst']:s.fail('Username 3..50 chars, password >=12 chars and valid role required',422)
     if db.scalar(select(User).where(User.username==username)):s.fail('Username already exists')
     obj=User(id=s.uid('USR'),username=username,password_hash=s.password_hash(password),role=role);db.add(obj);s.audit(db,user,'user.create',obj.id);return {'id':obj.id,'username':obj.username,'role':obj.role}
 
 @app.post('/api/auth/password')
-def change_password(data:dict,response:Response,user=Depends(authenticated),db=Depends(db_dep)):
+def change_password(data:dict,response:Response,user=Depends(authenticated),db=Depends(db_dep,scope='function')):
     if not s.password_valid(str(data.get('current_password','')),user.password_hash):s.fail('Current password is incorrect',403)
     new=str(data.get('new_password',''))
     if len(new)<12:s.fail('New password must have at least 12 characters',422)
@@ -442,7 +442,7 @@ def change_password(data:dict,response:Response,user=Depends(authenticated),db=D
     return {'ok':True}
 
 @app.patch('/api/users/{user_id}')
-def update_user(user_id:str,data:dict,user=Depends(roles()),db=Depends(db_dep)):
+def update_user(user_id:str,data:dict,user=Depends(roles()),db=Depends(db_dep,scope='function')):
     obj=s.require(db,User,user_id)
     if set(data)-{'username','role','password'}:s.fail('Unsupported user field',422)
     if 'username' in data:
@@ -463,14 +463,14 @@ def update_user(user_id:str,data:dict,user=Depends(roles()),db=Depends(db_dep)):
     return {'id':obj.id,'username':obj.username,'role':obj.role}
 
 @app.delete('/api/users/{user_id}')
-def remove_user(user_id:str,user=Depends(roles()),db=Depends(db_dep)):
+def remove_user(user_id:str,user=Depends(roles()),db=Depends(db_dep,scope='function')):
     obj=s.require(db,User,user_id)
     if obj.id==user.id:s.fail('Cannot delete your own administrator account')
     for session in db.scalars(select(Session).where(Session.user_id==obj.id)):db.delete(session)
     db.delete(obj);s.audit(db,user,'user.delete',user_id);return {'ok':True}
 
 @app.patch('/api/warehouses/{warehouse_id}')
-def warehouse_update(warehouse_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
+def warehouse_update(warehouse_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep,scope='function')):
     obj=s.require(db,Record,warehouse_id)
     if obj.kind!='warehouse':s.fail('Warehouse not found',404)
     capacity=data.get('capacity',obj.data['capacity'])
@@ -479,7 +479,7 @@ def warehouse_update(warehouse_id:str,data:dict,user=Depends(roles('resource_man
     s.audit(db,user,'warehouse.update',obj.id,json.dumps(data),obj.scenario_id);return s.payload(obj)
 
 @app.post('/api/warehouses/{warehouse_id}/storage')
-def warehouse_storage(warehouse_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
+def warehouse_storage(warehouse_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep,scope='function')):
     obj=s.require(db,Record,warehouse_id)
     if obj.kind!='warehouse':s.fail('Warehouse not found',404)
     qty=data.get('quantity',0);action=data.get('action');label=str(data.get('label','Synthetic shipment'))
@@ -490,7 +490,7 @@ def warehouse_storage(warehouse_id:str,data:dict,user=Depends(roles('resource_ma
     s.audit(db,user,'warehouse.'+action,obj.id,f'{qty} units: {label}',obj.scenario_id);return s.payload(obj)
 
 @app.post('/api/import')
-def imports(data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
+def imports(data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep,scope='function')):
     batch=data.get('incidents')
     if not isinstance(batch,list) or not 1<=len(batch)<=1000:s.fail('incidents must contain 1..1000 records',422)
     validated=[];errors=[];seen=set();sid=s.active_id(db)
@@ -538,7 +538,7 @@ def spreadsheet_cell(value):
     return value
 
 @app.get('/api/reports/{format}')
-def report(format:str,user=Depends(authenticated),db=Depends(db_dep)):
+def report(format:str,user=Depends(authenticated),db=Depends(db_dep,scope='function')):
     data=s.state(db,user);stamp=now();header=f'ResQ-Dispatch | SYNTHETIC EDUCATIONAL DATA | {data["scenario"]["name"]} | {stamp}'
     if format=='json':content=json.dumps({'label':header,'assumptions':'Synthetic local operations; estimates are simulated minutes, not validated real dispatch predictions.','data':data},indent=2).encode();mime='application/json'
     elif format=='csv':

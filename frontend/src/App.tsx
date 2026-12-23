@@ -300,6 +300,8 @@ export default function App() {
             setAuthError("");
             try {
               await api("/auth/login", { username, password });
+              // An anonymous request may have started before the new session cookie.
+              await client.cancelQueries({ queryKey: ["state"], exact: true });
               await refresh();
             } catch (e: any) {
               setAuthError(e.message);

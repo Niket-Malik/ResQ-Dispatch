@@ -511,3 +511,34 @@ def test_repeated_failed_sign_in_returns_retry_after(client, monkeypatch):
     blocked=client.post('/api/auth/login',json=credentials)
     assert blocked.status_code==429
     assert 1<=int(blocked.headers['Retry-After'])<=main.LOGIN_WINDOW_SECONDS
+
+def test_login_session_is_committed_before_response_headers(client):
+    import asyncio
+    from hashlib import sha256
+    from http.cookies import SimpleCookie
+
+    import httpx
+    from sqlalchemy.orm import Session as ReadSession
+    from backend.app.models import Session
+    from backend.app.main import db_engine
+
+    committed_sessions = []
+
+    async def inspect_response(scope, receive, send):
+        async def observe(message):
+            if message['type'] == 'http.response.start':
+                for name, value in message['headers']:
+                    if name == b'set-cookie':
+                        cookie = SimpleCookie(value.decode())['resq_session'].value
+                        with ReadSession(db_engine) as db:
+                            committed_sessions.append(db.get(Session, sha256(cookie.encode()).hexdigest()) is not None)
+            await send(message)
+        await app(scope, receive, observe)
+
+    async def login():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=inspect_response), base_url='http://testserver') as browser:
+            response = await browser.post('/api/auth/login', json={'username':'admin','password':'ResQ-Demo-2026!'})
+            assert response.status_code == 200, response.text
+
+    asyncio.run(login())
+    assert committed_sessions == [True]

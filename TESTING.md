@@ -20,7 +20,7 @@ For the engine suite, backend suite and production build together, run `bash scr
 
 ## Release checks
 
-The GitHub Actions workflow builds and tests Ubuntu and Windows, runs the production browser suite, and configures ASan and UBSan for the Ubuntu native engine. A workflow run is required to verify the hosted runners.
+The GitHub Actions workflow builds and tests Ubuntu and Windows, runs the production browser suite, and configures ASan and UBSan for the Ubuntu native engine. See [GitHub Actions](https://github.com/Niket-Malik/ResQ-Dispatch/actions/workflows/ci.yml) for current hosted results.
 
 From the project root in Windows PowerShell, after setup, run the production browser suite with a new database filename:
 
@@ -47,7 +47,11 @@ The backend retention test advances 1,100 ticks and verifies the stored event li
 | Performance | All 28 scheduling benchmark combinations completed. Median wall time across seven policies ranged from 28 to 31 ms at 50 jobs and 217 to 467 ms at 1,000 jobs. |
 | Simulation soak | An 80-second run with 1,000 incidents at 10x remained running and advanced to 770 simulated seconds. All 12 snapshots completed. The slowest took 3.52 seconds with Python allocation tracing enabled. |
 | Dependency checks | The npm audit had zero advisories and pip check passed. The Python audit retained one Pillow advisory. See [Security](SECURITY.md). |
-| Platform limits | No Linux guest or MinGW sanitizer runtime was available on the audit host. Hosted CI, Ubuntu sanitizers, MSVC, full offline operation, and long-run leak behavior remain unverified. |
+| Platform limits | No Linux guest or MinGW sanitizer runtime was available on the audit host. Hosted runner results are recorded separately in GitHub Actions. Full offline operation and long-run leak behavior remain unverified. |
+
+### Publication follow-up
+
+The initial hosted run exposed a race in sign-in. A fresh browser could request its signed-in state before SQLite committed the new session, and a pending anonymous state request could interfere with the refresh. The follow-up verifies commit-before-headers at the ASGI boundary and exercises the delayed anonymous response in Chromium. The updated local run passed 41 backend cases and 12 production browser cases with a fresh database.
 
 ## Historical verification evidence
 

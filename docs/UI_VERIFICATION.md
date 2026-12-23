@@ -55,3 +55,5 @@ Continuous timer fix verified on 23 November 2026 using an isolated database/bro
 For release verification, run the current Playwright suite against a production bundle and a disposable SQLite database. The suite modifies synthetic records. It verifies that a selected historical incident retains a map marker and that selecting another incident clears the previous route. The existing images remain historical screenshots.
 
 The release recheck passed all 11 production Chromium cases on both a new database and a previously exercised database. The historical record above describes the original verification. It does not establish fresh mobile or accessibility testing for this release.
+
+The browser suite also tests signing in while the first anonymous session check is still pending. The signed-in dashboard must load without waiting for the stale anonymous response.
