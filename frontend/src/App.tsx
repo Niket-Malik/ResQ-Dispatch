@@ -302,7 +302,10 @@ export default function App() {
               await api("/auth/login", { username, password });
               // An anonymous request may have started before the new session cookie.
               await client.cancelQueries({ queryKey: ["state"], exact: true });
-              await refresh();
+              await client.invalidateQueries(
+                { queryKey: ["state"], exact: true },
+                { throwOnError: true },
+              );
             } catch (e: any) {
               setAuthError(e.message);
             } finally {

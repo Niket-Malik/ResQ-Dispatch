@@ -2,14 +2,24 @@ import { test, expect } from "@playwright/test";
 
 // Start the local application first. Tests add synthetic records to its active scenario.
 test.beforeEach(async ({ page }) => {
+  const isStateResponse = (response: { url(): string }) =>
+    new URL(response.url()).pathname === "/api/state";
+  const anonymousState = page.waitForResponse(isStateResponse);
   await page.goto("/");
+  expect((await anonymousState).status()).toBe(401);
   const signIn = page.getByRole("button", {
     name: "Sign in to command center",
   });
   await expect(signIn).toBeVisible();
   await page.getByLabel("Username", { exact: true }).fill("admin");
   await page.getByLabel("Password", { exact: true }).fill("ResQ-Demo-2026!");
+  const login = page.waitForResponse(
+    (response) => new URL(response.url()).pathname === "/api/auth/login",
+  );
+  const authenticatedState = page.waitForResponse(isStateResponse);
   await signIn.click();
+  expect((await login).status()).toBe(200);
+  expect((await authenticatedState).status()).toBe(200);
   await expect(
     page.getByRole("heading", { name: "Emergency Command Center" }),
   ).toBeVisible();
