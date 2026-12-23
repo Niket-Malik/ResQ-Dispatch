@@ -6,13 +6,10 @@ command -v node >/dev/null
 command -v npm >/dev/null
 command -v g++ >/dev/null
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install --upgrade 'pip>=26.2,<27'
+.venv/bin/python -m pip install --require-hashes -r requirements.txt
 .venv/bin/python -m alembic -c backend/alembic.ini upgrade head
-if [ -f frontend/package-lock.json ]; then
-  npm --prefix frontend ci
-else
-  npm --prefix frontend install
-fi
+npm --prefix frontend ci
 mkdir -p cpp-engine/build
 if command -v cmake >/dev/null; then
   cmake -S cpp-engine -B cpp-engine/build -DCMAKE_BUILD_TYPE=Release

@@ -42,3 +42,8 @@ The map is a bundled SVG synthetic geography with network nodes, incidents, resp
 
 CSV, JSON and PDF exports derive from the current backend state. Report assumptions and synthetic labels distinguish simulated estimates from measured software timings. Engine benchmark output measures wall-clock execution separately from simulated response/service durations.
 
+## Release behavior
+
+Read-only snapshots use SQLite read transactions. Lab calculations capture the scenario before running the C++ subprocess and open a short write transaction to save the result. The dashboard reads the latest 250 events and audit records by timestamp. Every 100 simulation ticks, the backend trims that scenario's events to 1,000 recent records. Audit and shelter assignment history are preserved.
+
+An approved escalated assignment continues through travel, on-site service, and completion. Restarting validation still requires confirmation before releasing an active assignment. A blocked route returns an affected traveling assignment for replanning and releases its reservations.

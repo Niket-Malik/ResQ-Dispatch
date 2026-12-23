@@ -1,6 +1,6 @@
 """Relational persistence for synthetic command operations."""
 from datetime import datetime, timezone
-from sqlalchemy import create_engine, event, ForeignKey, String, Integer, Boolean, JSON, CheckConstraint
+from sqlalchemy import create_engine, event, ForeignKey, String, Integer, Boolean, JSON, CheckConstraint, Index, text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 import os
 
@@ -75,10 +75,14 @@ class Shelter(Base):
 
 class ShelterAssignment(Base):
     __tablename__ = 'shelter_assignments'
-    __table_args__ = (CheckConstraint('people > 0'),)
+    __table_args__ = (
+        CheckConstraint('people > 0'),
+        Index('uq_shelter_assignments_active_group', 'scenario_id', 'group_id', unique=True, sqlite_where=text('active = 1')),
+    )
     id: Mapped[str] = mapped_column(String, primary_key=True)
     shelter_id: Mapped[str] = mapped_column(ForeignKey('shelters.id'))
-    group_id: Mapped[str] = mapped_column(String, unique=True)
+    scenario_id: Mapped[str] = mapped_column(ForeignKey('scenarios.id'))
+    group_id: Mapped[str] = mapped_column(String)
     people: Mapped[int] = mapped_column(Integer)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
 
@@ -101,6 +105,15 @@ def database(url=None):
     def begin_immediate(connection):
         # Reserve the SQLite writer before reading candidate stock/team state.
         # This also prevents lost updates across independently running API processes.
-        connection.exec_driver_sql('BEGIN IMMEDIATE')
-    Base.metadata.create_all(engine)
-    return engine, sessionmaker(engine, expire_on_commit=False)
+        connection.exec_driver_sql('BEGIN IMMEDIATE' if connection.get_execution_options().get('sqlite_write') else 'BEGIN')
+    from alembic import command
+    from alembic.config import Config
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    config = Config(str(root / 'backend' / 'alembic.ini'))
+    config.set_main_option('script_location', str(root / 'backend' / 'migrations'))
+    with engine.execution_options(sqlite_write=True).begin() as connection:
+        config.attributes['connection'] = connection
+        command.upgrade(config, 'head')
+    return engine, sessionmaker(engine.execution_options(sqlite_write=True), expire_on_commit=False)

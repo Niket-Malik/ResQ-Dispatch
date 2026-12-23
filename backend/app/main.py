@@ -1,5 +1,6 @@
 """Local synthetic decision-support API. Run with uvicorn backend.app.main:app."""
-import asyncio, csv, io, json, hashlib, secrets, os, time, math
+import asyncio, csv, io, json, hashlib, secrets, time, math
+from collections import OrderedDict
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -7,21 +8,28 @@ from fastapi import FastAPI, Depends, Request, Response, WebSocket, WebSocketDis
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import ValidationError
-from sqlalchemy import select
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session as ReadSession
 from .models import database, User, Session, Scenario, Incident, Team, Resource, Shelter, ShelterAssignment, Record, Allocation, now
 from .schemas import IncidentInput, ScenarioInput
 from . import service as s
 from . import engine as cpp
 
 db_engine, SessionLocal = database()
-connections = set()
+connections = {}
+login_failures = OrderedDict()
+LOGIN_WINDOW_SECONDS = 60
+LOGIN_FAILURE_LIMIT = 10
 STATE_VERSION = 0
 
 async def simulation_loop():
     global STATE_VERSION
     last_version=-1
+    loop=asyncio.get_running_loop()
+    next_tick=loop.time()+1
     while True:
-        await asyncio.sleep(1)
+        await asyncio.sleep(max(0,next_tick-loop.time()))
+        next_tick=max(next_tick+1,loop.time()+0.01)
         def advance():
             with s.LOCK, SessionLocal.begin() as db:
                 sid=s.active_id(db);sim=s.config(db,'sim:'+sid) if sid else None
@@ -30,11 +38,21 @@ async def simulation_loop():
                 return (sim['clock'] if sim else 0),changed
         clock,changed=await asyncio.to_thread(advance)
         if changed:STATE_VERSION+=1
-        if STATE_VERSION==last_version:continue
-        last_version=STATE_VERSION
-        for ws in list(connections):
-            try:await ws.send_json({'type':'state_changed','clock':clock})
-            except Exception:connections.discard(ws)
+        version=STATE_VERSION
+        sockets=list(connections.items())
+        if sockets:
+            valid=await asyncio.to_thread(active_sessions,{key for _,key in sockets})
+            for ws,key in sockets:
+                if ws not in connections:continue
+                try:
+                    if key not in valid:
+                        connections.pop(ws,None)
+                        await ws.close(code=4401)
+                    elif version!=last_version:
+                        await asyncio.wait_for(ws.send_json({'type':'state_changed','clock':clock}),timeout=2)
+                except (RuntimeError,TimeoutError,WebSocketDisconnect):
+                    connections.pop(ws,None)
+        last_version=version
 
 @asynccontextmanager
 async def lifespan(app):
@@ -71,13 +89,25 @@ async def service_unavailable(request,error):
     from fastapi.responses import JSONResponse
     return JSONResponse(status_code=503,content={'detail':str(error)})
 
-def db_dep():
+def db_dep(request:Request):
+    if request.method=='GET' and not request.url.path.startswith('/api/reports/'):
+        with ReadSession(db_engine) as db:
+            yield db
+        return
     with s.LOCK, SessionLocal.begin() as db:
         yield db
 
-def authenticated(request:Request,db=Depends(db_dep)):
+def session_key(request):
     token=request.cookies.get('resq_session')
-    session=db.get(Session,hashlib.sha256(token.encode()).hexdigest()) if token else None
+    return hashlib.sha256(token.encode()).hexdigest() if token else None
+
+def active_sessions(keys):
+    with ReadSession(db_engine) as db:
+        return set(db.scalars(select(Session.id).where(Session.id.in_(keys),Session.expires>now())))
+
+def authenticated(request:Request,db=Depends(db_dep)):
+    key=session_key(request)
+    session=db.get(Session,key) if key else None
     if not session or session.expires<now():raise HTTPException(401,'Sign in required')
     return s.require(db,User,session.user_id)
 
@@ -92,8 +122,24 @@ def health():return {'status':'healthy','synthetic':True,'engine_available':cpp.
 
 @app.post('/api/auth/login')
 def login(data:dict,response:Response,request:Request,db=Depends(db_dep)):
-    user=db.scalar(select(User).where(User.username==data.get('username','')))
-    if not user or not s.password_valid(str(data.get('password','')),user.password_hash):raise HTTPException(401,'Invalid credentials')
+    address=request.client.host if request.client else 'local'
+    stamp=time.monotonic()
+    while login_failures and next(iter(login_failures.values()))[0]<=stamp-LOGIN_WINDOW_SECONDS:
+        login_failures.popitem(last=False)
+    first_failure,failures=login_failures.get(address,(stamp,0))
+    if failures>=LOGIN_FAILURE_LIMIT:
+        raise HTTPException(429,'Too many sign-in attempts. Try again shortly.',
+                            headers={'Retry-After':str(max(1,math.ceil(first_failure+LOGIN_WINDOW_SECONDS-stamp)))})
+    username=data.get('username')
+    password=data.get('password')
+    user=db.scalar(select(User).where(User.username==username)) if isinstance(username,str) and len(username)<=50 else None
+    if not user or not isinstance(password,str) or len(password)>1024 or not s.password_valid(password,user.password_hash):
+        if address not in login_failures and len(login_failures)>=2048:
+            login_failures.popitem(last=False)
+        login_failures[address]=(first_failure,failures+1)
+        raise HTTPException(401,'Invalid credentials')
+    login_failures.pop(address,None)
+    db.execute(delete(Session).where(Session.expires<=now()))
     token=secrets.token_urlsafe(32)
     db.add(Session(id=hashlib.sha256(token.encode()).hexdigest(),user_id=user.id,expires=(datetime.now(timezone.utc)+timedelta(hours=8)).isoformat()))
     response.set_cookie('resq_session',token,httponly=True,samesite='strict',secure=request.url.scheme=='https',max_age=28800)
@@ -240,6 +286,7 @@ def update_resource(resource_id:str,data:dict,user=Depends(roles('resource_manag
 def add_team(data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
     sid=s.active_id(db);nid=str(data.get('node_id','N40'));n=s.node(db,nid,sid);caps=data.get('capabilities',['rescue'])
     if not caps or not isinstance(caps,list) or not all(c in ['medical','rescue','fire'] for c in caps):s.fail('Invalid capabilities',422)
+    if len(s.rows(db,Team,sid))>=200:s.fail('A scenario supports up to 200 response teams',422)
     obj=Team(id=s.uid('TEAM'),scenario_id=sid,available=True,data={'name':str(data.get('name','Relief unit')),'capabilities':caps,'node_id':nid,'x':n['x'],'y':n['y'],'vehicle':'rescue','synthetic':True})
     db.add(obj);s.audit(db,user,'team.create',obj.id,scenario_id=sid);return s.payload(obj)
 
@@ -265,11 +312,11 @@ def update_shelter(shelter_id:str,data:dict,user=Depends(roles('resource_manager
 def shelter_allocate(shelter_id:str,data:dict,user=Depends(roles('resource_manager')),db=Depends(db_dep)):
     obj=s.require(db,Shelter,shelter_id);people=data.get('people',0);group=str(data.get('group_id','')).strip()
     if not group or not isinstance(people,int) or isinstance(people,bool) or people<=0:s.fail('Positive group size and group_id required',422)
-    if db.scalar(select(ShelterAssignment).where(ShelterAssignment.group_id==group)):s.fail('Group already has an assignment')
+    if db.scalar(select(ShelterAssignment).where(ShelterAssignment.scenario_id==obj.scenario_id,ShelterAssignment.group_id==group,ShelterAssignment.active.is_(True))):s.fail('Group already has an assignment')
     if obj.data['status']!='OPEN' or people>obj.capacity-obj.occupancy:s.fail('Shelter closed or insufficient capacity')
     if data.get('accessible') and not obj.data['accessible']:s.fail('Shelter does not provide required accessibility')
     if not set(data.get('facilities',[])).issubset(obj.data['facilities']):s.fail('Shelter lacks required facilities')
-    a=ShelterAssignment(id=s.uid('SA'),shelter_id=obj.id,group_id=group,people=people,active=True);db.add(a);obj.occupancy+=people
+    a=ShelterAssignment(id=s.uid('SA'),shelter_id=obj.id,scenario_id=obj.scenario_id,group_id=group,people=people,active=True);db.add(a);obj.occupancy+=people
     s.audit(db,user,'shelter.allocate',obj.id,f'{people} people, group {group}',obj.scenario_id)
     if obj.occupancy/obj.capacity>=.85:s.notification(db,'Shelter nearly full: '+obj.data['name'],'warning',obj.id,obj.scenario_id)
     return {'id':a.id,'shelter':s.payload(obj),'group_id':group,'people':people}
@@ -296,7 +343,7 @@ def road_update(road_id:str,data:dict,user=Depends(roles('dispatcher')),db=Depen
             rt=team.data.get('route',{})
             if obj.id in rt.get('edge_ids',[]):
                 inc=s.require(db,Incident,team.assigned_incident)
-                if inc.status in ['ASSIGNED','EN_ROUTE']:
+                if inc.status in ['ASSIGNED','EN_ROUTE'] or (inc.status=='ESCALATED' and inc.data.get('escalated_phase')!='ON_SITE'):
                     # Stop affected simulated movement and require an explicit new plan.
                     nearest=min(s.records(db,'node',obj.scenario_id),key=lambda n:(n['x']-team.data['x'])**2+(n['y']-team.data['y'])**2)
                     team.data={**team.data,'node_id':nearest['id'],'x':nearest['x'],'y':nearest['y']}
@@ -313,13 +360,20 @@ def routing(data:dict,user=Depends(authenticated),db=Depends(db_dep)):
     s.record(db,'route',rt,sid);return rt
 
 @app.post('/api/algorithms/run')
-def algorithm(data:dict,user=Depends(authenticated),db=Depends(db_dep)):
+def algorithm(data:dict,request:Request):
+    with ReadSession(db_engine) as db:
+        authenticated(request,db)
+        sid=s.active_id(db)
     started=time.perf_counter()
-    try:result=cpp.run(data)
-    except RuntimeError as error:raise HTTPException(503,str(error))
-    s.record(db,'algorithm_result',{'input':data,'result':result,'execution_ms':round((time.perf_counter()-started)*1000,3)},s.active_id(db))
-    if data.get('operation')=='deadlock' and result.get('deadlocked'):s.notification(db,'Deadlock detected in laboratory dependency graph','warning',scenario_id=s.active_id(db))
-    if data.get('operation')=='banker' and not result.get('safe',True):s.notification(db,'Unsafe allocation detected in laboratory safety model','warning',scenario_id=s.active_id(db))
+    result=cpp.run(data)
+    elapsed=round((time.perf_counter()-started)*1000,3)
+    with s.LOCK,SessionLocal.begin() as db:
+        authenticated(request,db)
+        s.record(db,'algorithm_result',{'input':data,'result':result,'execution_ms':elapsed},sid)
+        if data.get('operation')=='deadlock' and result.get('deadlocked'):
+            s.notification(db,'Deadlock detected in laboratory dependency graph','warning',scenario_id=sid)
+        if data.get('operation')=='banker' and not result.get('safe',True):
+            s.notification(db,'Unsafe allocation detected in laboratory safety model','warning',scenario_id=sid)
     return result
 
 @app.get('/api/analytics')
@@ -332,9 +386,9 @@ def whatif(data:dict,user=Depends(authenticated),db=Depends(db_dep)):
     if not .1<=mult<=10 or not -len(teams)+1<=extra<=100 or not 0<=stock<=10 or not -100000<=capacity<=100000:s.fail('Comparison parameters outside permitted range',422)
     import math
     jobs=[{'id':i.id,'arrival':max(0,math.ceil(i.data['arrival_time']/60)),'burst':max(1,math.ceil(i.data['service_duration'])),'priority':5-{'CRITICAL':4,'HIGH':3,'MEDIUM':2,'LOW':1}[i.data['severity']]} for i in incidents]
-    count=max(1,min(1000,int(len(jobs)*mult)));alternate=[{**jobs[index%len(jobs)],'id':f'ALT-{index}'} for index in range(count)]
+    count=max(1,min(1000,int(len(jobs)*mult))) if jobs else 0;alternate=[{**jobs[index%len(jobs)],'id':f'ALT-{index}'} for index in range(count)]
     policy=str(data.get('algorithm','PRIORITY'))
-    baseline=cpp.run({'operation':'schedule','algorithm':policy,'jobs':jobs,'workers':len(teams),'quantum':3})
+    baseline=cpp.run({'operation':'schedule','algorithm':policy,'jobs':jobs,'workers':max(1,len(teams)),'quantum':3})
     modified=cpp.run({'operation':'schedule','algorithm':policy,'jobs':alternate,'workers':len(teams)+extra,'quantum':3})
     baseline_stock={r.category:r.available for r in s.rows(db,Resource,sid)};alternate_stock={k:int(v*stock) for k,v in baseline_stock.items()}
     demand={k:sum(i.data['required_resources'].get(k,0) for i in incidents)*mult for k in baseline_stock}
@@ -377,11 +431,15 @@ def add_user(data:dict,user=Depends(roles()),db=Depends(db_dep)):
     obj=User(id=s.uid('USR'),username=username,password_hash=s.password_hash(password),role=role);db.add(obj);s.audit(db,user,'user.create',obj.id);return {'id':obj.id,'username':obj.username,'role':obj.role}
 
 @app.post('/api/auth/password')
-def change_password(data:dict,user=Depends(authenticated),db=Depends(db_dep)):
+def change_password(data:dict,response:Response,user=Depends(authenticated),db=Depends(db_dep)):
     if not s.password_valid(str(data.get('current_password','')),user.password_hash):s.fail('Current password is incorrect',403)
     new=str(data.get('new_password',''))
     if len(new)<12:s.fail('New password must have at least 12 characters',422)
-    user.password_hash=s.password_hash(new);s.audit(db,user,'user.password_change',user.id);return {'ok':True}
+    user.password_hash=s.password_hash(new)
+    db.execute(delete(Session).where(Session.user_id==user.id))
+    response.delete_cookie('resq_session')
+    s.audit(db,user,'user.password_change',user.id)
+    return {'ok':True}
 
 @app.patch('/api/users/{user_id}')
 def update_user(user_id:str,data:dict,user=Depends(roles()),db=Depends(db_dep)):
@@ -435,31 +493,49 @@ def warehouse_storage(warehouse_id:str,data:dict,user=Depends(roles('resource_ma
 def imports(data:dict,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
     batch=data.get('incidents')
     if not isinstance(batch,list) or not 1<=len(batch)<=1000:s.fail('incidents must contain 1..1000 records',422)
-    validated=[];errors=[];sid=s.active_id(db)
+    validated=[];errors=[];seen=set();sid=s.active_id(db)
     for index,item in enumerate(batch):
         try:
             value=IncidentInput.model_validate(item);s.node(db,value.node_id,sid)
-            if any(v.node_id==value.node_id and v.type==value.type and v.description==value.description for v in validated):raise ValueError('Duplicate row in import')
+            key=json.dumps(value.model_dump(),sort_keys=True,separators=(',',':'))
+            if key in seen:raise ValueError('Duplicate row in import')
+            seen.add(key)
             validated.append(value)
         except (ValidationError,ValueError,HTTPException) as error:errors.append({'row':index+1,'error':str(error)})
     if errors:raise HTTPException(422,errors)
     result=[s.create_incident(db,v,sid).id for v in validated];s.audit(db,user,'incident.import',sid,f'{len(result)} records',sid);return {'created':len(result),'ids':result}
 
 @app.post('/api/import/csv')
-async def import_csv(request:Request,user=Depends(roles('dispatcher')),db=Depends(db_dep)):
-    body=await request.body()
-    if len(body)>5_000_000:s.fail('CSV import is limited to 5 MB',422)
+async def import_csv(request:Request):
+    def authorize():
+        with ReadSession(db_engine) as db:
+            roles('dispatcher')(authenticated(request,db))
+    await asyncio.to_thread(authorize)
+    body=bytearray()
+    async for chunk in request.stream():
+        if len(body)+len(chunk)>5_000_000:s.fail('CSV import is limited to 5 MB',413)
+        body.extend(chunk)
     try:
-        text=body.decode('utf-8-sig');lines=text.splitlines()
-        if lines and lines[0].startswith('ResQ-Dispatch'):lines=lines[1:]
+        source=io.StringIO(body.decode('utf-8-sig'),newline='')
+        if not source.readline().startswith('ResQ-Dispatch'):source.seek(0)
         parsed=[]
-        for row in csv.DictReader(lines):
+        for row in csv.DictReader(source,strict=True):
             item={key:value for key,value in row.items() if key in IncidentInput.model_fields and value not in ['',None]}
             for key in ['required_resources','capabilities']:
                 if key in item:item[key]=json.loads(item[key])
             parsed.append(item)
-        return imports({'incidents':parsed},user,db)
+            if len(parsed)>1000:s.fail('CSV import is limited to 1000 records',422)
+        def persist():
+            with s.LOCK,SessionLocal.begin() as db:
+                user=roles('dispatcher')(authenticated(request,db))
+                return imports({'incidents':parsed},user,db)
+        return await asyncio.to_thread(persist)
     except (UnicodeDecodeError,csv.Error,json.JSONDecodeError) as error:s.fail('Malformed UTF-8 CSV: '+str(error),422)
+
+def spreadsheet_cell(value):
+    if isinstance(value,str) and value.lstrip().startswith(('=','+','-','@','Ã¯Â»Â¿')):
+        return "'"+value
+    return value
 
 @app.get('/api/reports/{format}')
 def report(format:str,user=Depends(authenticated),db=Depends(db_dep)):
@@ -467,7 +543,7 @@ def report(format:str,user=Depends(authenticated),db=Depends(db_dep)):
     if format=='json':content=json.dumps({'label':header,'assumptions':'Synthetic local operations; estimates are simulated minutes, not validated real dispatch predictions.','data':data},indent=2).encode();mime='application/json'
     elif format=='csv':
         output=io.StringIO();writer=csv.writer(output);writer.writerow([header]);writer.writerow(['id','type','severity','status','affected','location','assigned_team','synthetic','title','description','node_id','service_duration','mode','required_resources','capabilities'])
-        for inc in data['incidents']:writer.writerow([inc['id'],inc['type'],inc['severity'],inc['status'],inc['affected'],inc['location'],inc['assigned_team'],True,inc['title'],inc['description'],inc['node_id'],inc['service_duration'],inc['mode'],json.dumps(inc['required_resources']),json.dumps(inc['capabilities'])])
+        for inc in data['incidents']:writer.writerow(map(spreadsheet_cell,[inc['id'],inc['type'],inc['severity'],inc['status'],inc['affected'],inc['location'],inc['assigned_team'],True,inc['title'],inc['description'],inc['node_id'],inc['service_duration'],inc['mode'],json.dumps(inc['required_resources']),json.dumps(inc['capabilities'])]))
         content=output.getvalue().encode('utf-8-sig');mime='text/csv'
     elif format=='pdf':
         from reportlab.pdfgen import canvas
@@ -492,18 +568,23 @@ def report(format:str,user=Depends(authenticated),db=Depends(db_dep)):
 async def websocket(ws:WebSocket):
     if ws.headers.get('origin') and ws.headers['origin'] not in origins:
         await ws.close(code=4403);return
-    token=ws.cookies.get('resq_session')
+    key=session_key(ws)
     def check_session():
-        with s.LOCK, SessionLocal() as db:
-            session=db.get(Session,hashlib.sha256(token.encode()).hexdigest()) if token else None
-            return bool(session and session.expires>now()),s.config(db,'sim:'+s.active_id(db),{'clock':0})['clock']
-    authorized,clock=await asyncio.to_thread(check_session)
-    if not authorized:await ws.close(code=4401);return
-    await ws.accept();connections.add(ws)
-    await ws.send_json({'type':'state_changed','version':STATE_VERSION,'clock':clock})
+        with ReadSession(db_engine) as db:
+            session=db.get(Session,key) if key else None
+            if session and session.expires>now():
+                return s.config(db,'sim:'+s.active_id(db),{'clock':0})['clock']
+    clock=await asyncio.to_thread(check_session)
+    if clock is None:await ws.close(code=4401);return
+    await ws.accept()
     try:
+        await ws.send_json({'type':'state_changed','version':STATE_VERSION,'clock':clock})
+        connections[ws]=key
         while True:await ws.receive_text()
-    except WebSocketDisconnect:connections.discard(ws)
+    except WebSocketDisconnect:
+        pass
+    finally:
+        connections.pop(ws,None)
 
 if Path('frontend/dist').is_dir():
     from fastapi.staticfiles import StaticFiles

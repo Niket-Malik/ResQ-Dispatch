@@ -275,3 +275,34 @@ test("persistent incidents survive a browser reload", async ({ page }) => {
   await page.getByLabel("Search incidents", { exact: true }).fill(id);
   await expect(page.locator(".incident-card")).toHaveCount(1);
 });
+
+test("selected historical incident has a marker and routes follow selection", async ({ page }) => {
+  const initial = await page.request.get("/api/state");
+  const state = await initial.json();
+  const created = await page.request.post("/api/incidents", {
+    data: { title: "Historical map regression", node_id: "N40" },
+  });
+  expect(created.status()).toBe(201);
+  const historical = await created.json();
+  const closed = await page.request.post("/api/incidents/" + historical.id + "/transition", {
+    data: { status: "CANCELLED" },
+  });
+  expect(closed.ok()).toBeTruthy();
+  await page.reload();
+  const search = page.getByLabel("Search incidents", { exact: true });
+  await search.fill(historical.id);
+  await page.locator(".incident-card").click();
+  await expect(page.locator('.map-marker[aria-label$="' + historical.id + '"]')).toBeVisible();
+  await page.locator(".detail-panel").getByRole("button", { name: "Route", exact: true }).click();
+  await page.getByRole("button", { name: "Calculate route", exact: true }).click();
+  await expect(page.locator(".route-summary")).toContainText("Route calculated");
+  await expect(page.getByTestId("selected-incident-route")).toBeVisible();
+  const other = state.incidents.find((incident: any) =>
+    incident.id !== historical.id && incident.arrival_time <= state.simulation.clock
+  );
+  await search.fill(other.id);
+  await page.locator(".incident-card").click();
+  await expect(page.getByTestId("selected-incident-route")).toHaveCount(0);
+  await page.locator(".detail-panel").getByRole("button", { name: "Route", exact: true }).click();
+  await expect(page.locator(".route-summary")).toHaveCount(0);
+});

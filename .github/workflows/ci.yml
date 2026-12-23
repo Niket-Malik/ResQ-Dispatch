@@ -1,0 +1,62 @@
+name: Build and test
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      RESQ_DATABASE_URL: sqlite:///./backend/ci-demo.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build on Ubuntu
+        if: runner.os == 'Linux'
+        run: bash scripts/setup.sh
+      - name: Build on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/setup.ps1 -PythonPath (Get-Command python).Source
+      - name: Ubuntu native, API, and frontend tests
+        if: runner.os == 'Linux'
+        run: bash scripts/verify.sh
+      - name: Windows native, API, and frontend tests
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/verify.ps1
+      - name: Install Chromium on Ubuntu
+        if: runner.os == 'Linux'
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Install Chromium on Windows
+        if: runner.os == 'Windows'
+        working-directory: frontend
+        run: npx playwright install chromium
+      - name: Ubuntu native sanitizers
+        if: runner.os == 'Linux'
+        run: |
+          g++ -std=c++17 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -no-pie -pthread -I cpp-engine/include cpp-engine/src/main.cpp -o cpp-engine/build/resq-engine-sanitized
+          .venv/bin/python cpp-engine/tests/test_engine.py cpp-engine/build/resq-engine-sanitized
+        env:
+          UBSAN_OPTIONS: halt_on_error=1
+          ASAN_OPTIONS: detect_leaks=1
+      - name: Production browser tests
+        working-directory: frontend
+        env:
+          RESQ_DATABASE_URL: sqlite:///./backend/ci-browser.db
+          RESQ_BROWSER_BASE_URL: http://127.0.0.1:8000
+          RESQ_BROWSER_SERVER: ${{ runner.os == 'Windows' && '".venv/Scripts/python.exe" -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000' || '.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000' }}
+        run: npm run test:e2e

@@ -37,3 +37,4 @@ Authentication uses PBKDF2-HMAC-SHA256 with unique 128-bit salts and 350,000 ite
 - Admin supports user creation, role/name changes, password reset and deletion. Operators can change their own password. Self-deletion and self-removal of administrator role are prevented.
 - Use one Uvicorn worker for one authoritative simulation loop. SQLite transactions protect commits across processes, but multi-process simulation clocks are not supported.
 
+The checks above describe the original verification. Release regression coverage includes schema migration of populated databases, escalation completion, repeat shelter allocation, sample imports, worker-count limits, session revocation, and event retention. See [TESTING.md](../../TESTING.md).

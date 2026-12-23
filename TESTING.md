@@ -18,7 +18,38 @@ Windows uses `.venv\Scripts\python.exe` and `npm.cmd`. CMake also registers the 
 
 For the engine suite, backend suite and production build together, run `bash scripts/verify.sh` on Ubuntu or `powershell -ExecutionPolicy Bypass -File scripts/verify.ps1` on Windows. The benchmark is a separate command so repeated correctness checks do not silently overwrite measured performance evidence.
 
-## Current evidence
+## Release checks
+
+The GitHub Actions workflow builds and tests Ubuntu and Windows, runs the production browser suite, and configures ASan and UBSan for the Ubuntu native engine. A workflow run is required to verify the hosted runners.
+
+From the project root in Windows PowerShell, after setup, run the production browser suite with a new database filename:
+
+~~~powershell
+$env:RESQ_DATABASE_URL = 'sqlite:///./backend/browser-test.db'
+$env:RESQ_BROWSER_BASE_URL = 'http://127.0.0.1:8000'
+$env:RESQ_BROWSER_SERVER = '".venv/Scripts/python.exe" -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000'
+npm.cmd --prefix frontend exec -- playwright install chromium
+npm.cmd --prefix frontend run test:e2e
+~~~
+
+On Ubuntu, set the same variables with export, substitute .venv/bin/python in RESQ_BROWSER_SERVER, and use npm. Stop other processes you own on port 8000 first. The suite leaves its SQLite file in place. Reuse the file to check saved-state behavior or choose a new filename for a clean run.
+
+The backend retention test advances 1,100 ticks and verifies the stored event limit and dashboard slice. The migration regression upgrades a populated revision-001 database and checks historical rows, new assignments, and uniqueness and capacity constraints. Recharts 2 remains pinned for this release. A major chart-library upgrade needs visual regression testing across all workspaces.
+
+### Windows release recheck
+
+| Check | Observed result |
+| --- | --- |
+| Clean Windows onboarding | Python 3.14.6 was discovered using the Windows launcher. The documented setup installed locked packages, upgraded SQLite, and built the engine and frontend. Both Windows launchers served the UI and returned a healthy engine status. |
+| Native C++ | 18 engine cases passed. MinGW GCC 6.3 direct and CMake/Ninja builds passed strict warnings, and CTest passed. |
+| Backend and frontend | 40 backend cases and 27 frontend unit cases passed. The production build and unused TypeScript declaration check passed. |
+| Production browser | 11 Chromium cases passed on a fresh database and 11 passed on a previously exercised database. |
+| Performance | All 28 scheduling benchmark combinations completed. Median wall time across seven policies ranged from 28 to 31 ms at 50 jobs and 217 to 467 ms at 1,000 jobs. |
+| Simulation soak | An 80-second run with 1,000 incidents at 10x remained running and advanced to 770 simulated seconds. All 12 snapshots completed. The slowest took 3.52 seconds with Python allocation tracing enabled. |
+| Dependency checks | The npm audit had zero advisories and pip check passed. The Python audit retained one Pillow advisory. See [Security](SECURITY.md). |
+| Platform limits | No Linux guest or MinGW sanitizer runtime was available on the audit host. Hosted CI, Ubuntu sanitizers, MSVC, full offline operation, and long-run leak behavior remain unverified. |
+
+## Historical verification evidence
 
 | Area | Status | Evidence / boundary |
 | --- | --- | --- |
@@ -33,7 +64,7 @@ For the engine suite, backend suite and production build together, run `bash scr
 | Browser end-to-end flows | Core workflows passed | Connected-browser checks detailed in `docs/UI_VERIFICATION.md`; production and phone layout inspected |
 | Standalone Playwright suite | 10 tests discovered; runner unexecuted | Source included in `frontend/tests/e2e/`; browser checks above are separate evidence |
 | Ubuntu runtime / pthread branch | Unverified on original host | Windows host has no configured Linux runtime; Ubuntu build instructions supplied |
-| Offline runtime | Designed for local assets | No remote tiles/CDNs/routing; a fully disconnected installation was not tested |
+| Offline runtime | Designed for local assets | No remote map tiles or routing; Swagger UI uses a CDN, and a fully disconnected installation was not tested |
 
 Measured scheduling wall times below are ranges across all seven policies, using medians of three runs per policy and four simulated workers. They include executable startup, JSON transport and computation on the original Windows 11 / Python 3.14.6 / MinGW G++ 6.3 `-O2` environment.
 

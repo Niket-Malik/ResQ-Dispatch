@@ -46,3 +46,5 @@ Open OS Algorithm Lab, choose a scheduling policy and run the C++ engine. Change
 ## H. Persistence
 
 Create an incident and an approved assignment. Stop the service and restart using the same database. Sign in again if needed and verify records, assignment and stock remain consistent. Review the saved scenario; start or resume simulation deliberately rather than assuming a restarted process is already running.
+
+An assigned incident can continue its approved response while escalated. To return it to triage instead, choose Restart validation and confirm release of the team and reservation. A selected completed or cancelled incident remains visible on the map. Choosing a different incident clears the previous route. A shelter group can return after release, and both visits remain in the assignment history.

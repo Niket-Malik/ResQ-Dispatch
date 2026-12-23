@@ -9,11 +9,6 @@ import {
   Layers,
   Search,
   Navigation,
-  MapPin,
-  ShieldPlus,
-  Truck,
-  Home,
-  Building2,
   X,
 } from "lucide-react";
 import { Badge, label } from "./lib";
@@ -81,10 +76,13 @@ export default function OperationsMap({
     x: Number(v.x ?? v.location?.x ?? 170 + ((i * 131) % 670)),
     y: Number(v.y ?? v.location?.y ?? 180 + ((i * 97) % 590)),
   });
+  const visibleIncidents = incidents.filter(
+    (incident: any) =>
+      incident.id === selected?.id ||
+      !["COMPLETED", "CANCELLED"].includes(incident.status),
+  );
   const incidentGroups = new Map<string, any[]>();
-  for (const incident of incidents.filter(
-    (i: any) => !["COMPLETED", "CANCELLED"].includes(i.status),
-  )) {
+  for (const incident of visibleIncidents) {
     const key = incident.node_id || `${incident.x},${incident.y}`;
     incidentGroups.set(key, [...(incidentGroups.get(key) || []), incident]);
   }
@@ -102,7 +100,7 @@ export default function OperationsMap({
                 },
               ],
       )
-    : incidents;
+    : visibleIncidents;
   const reset = () => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
@@ -345,7 +343,7 @@ export default function OperationsMap({
           {layers["Blocked roads"] &&
             (data.roads || [])
               .filter((r: any) => r.blocked || roadEdit)
-              .map((r: any, i: number) => {
+              .map((r: any) => {
                 let a = nodes.find(
                     (n: any) => n.id === r.source || n.id === r.from_node,
                   ),
@@ -380,6 +378,7 @@ export default function OperationsMap({
               })}
           {layers["Route lines"] && pathPoints && (
             <polyline
+              data-testid="selected-incident-route"
               points={pathPoints}
               fill="none"
               stroke="#40e2e7"
@@ -468,11 +467,7 @@ export default function OperationsMap({
               );
             })}
           {layers.Incidents &&
-            markerIncidents
-              .filter(
-                (v: any) => !["COMPLETED", "CANCELLED"].includes(v.status),
-              )
-              .map((v: any, i: number) => {
+            markerIncidents.map((v: any, i: number) => {
                 let q = p(v, i),
                   critical = ["CRITICAL", "critical", 5, "5"].includes(
                     v.severity,

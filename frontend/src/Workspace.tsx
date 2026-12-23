@@ -1,14 +1,11 @@
 import LabVisuals from "./LabVisuals";
-import type { RecordData } from "./lib";
 import { useState } from "react";
 import {
   Activity,
-  ArrowUpRight,
   BarChart3,
   Check,
   ChevronRight,
   Download,
-  FlaskConical,
   GitBranch,
   House,
   Pause,
@@ -34,8 +31,6 @@ import {
   Pie,
   Cell,
   CartesianGrid,
-  AreaChart,
-  Area,
 } from "recharts";
 import {
   api,
@@ -835,7 +830,7 @@ export default function Workspace({
                         context_switch: 0,
                         jobs: incidents
                           .slice(0, 1000)
-                          .map((i: any, j: number) => ({
+                          .map((i: any) => ({
                             id: i.id,
                             arrival: Math.max(
                               0,
@@ -873,7 +868,7 @@ export default function Workspace({
                           aging: 10,
                           jobs: incidents
                             .slice(0, 1000)
-                            .map((i: any, j: number) => ({
+                            .map((i: any) => ({
                               id: i.id,
                               arrival: Math.max(
                                 0,

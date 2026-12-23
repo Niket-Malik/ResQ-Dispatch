@@ -30,7 +30,7 @@ Verified through the browser against the running local development application a
 
 Screenshots in `docs/screenshots/` record desktop and phone layouts. UI operations are asynchronous; assertions must wait for their resulting state, not only the click to finish.
 
-## Reusable end-to-end suite
+## Original end-to-end suite
 
 On 23 November 2026 the triage action was verified again in the production build. A new synthetic incident progressed through validation and into Pending; Continue to dispatch opened the planning controls. An approved incident at On Site displayed an enabled View response progress action instead of an unexplained disabled validation button. The panel now states the current status and next action. A running simulation may automatically advance NEW to VALIDATING; pause it for a manual three-click demonstration. Sixteen isolated frontend regression tests cover these state/role combinations.
 
@@ -51,3 +51,7 @@ The checks are not a complete accessibility audit, exhaustive test of every role
 Escalation restart was subsequently verified on 23 November 2026: an assigned synthetic incident was escalated, Restart validation opened the release confirmation, Keep current response left it escalated, and confirmation returned it to VALIDATING. Advance validation then progressed through TRIAGED to PENDING. The original user incidents were left unchanged. The current regression suites have 18 frontend unit tests and 22 backend tests; the standalone Playwright suite remains unexecuted.
 
 Continuous timer fix verified on 23 November 2026 using an isolated database/browser preview: starting at 59:59 advanced to 01:00:00 and remained Running. The clock continued past 01:01 while the old 3600-second duration remained configured and auto-stop was disabled. Timed/Continuous mode changes preserved elapsed time, and Pause/Resume continued working beyond the boundary. The preview was shut down after verification; production incident records were not reset. Screenshot: `docs/screenshots/continuous-timer-fix.jpg`. Latest verification: 27 backend tests, 27 frontend unit tests and production build passed.
+
+For release verification, run the current Playwright suite against a production bundle and a disposable SQLite database. The suite modifies synthetic records. It verifies that a selected historical incident retains a map marker and that selecting another incident clears the previous route. The existing images remain historical screenshots.
+
+The release recheck passed all 11 production Chromium cases on both a new database and a previously exercised database. The historical record above describes the original verification. It does not establish fresh mobile or accessibility testing for this release.

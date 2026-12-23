@@ -1,20 +1,23 @@
 """Integration tests use isolated SQLite and the actual compiled C++ subprocess."""
 import os
+import csv
+import io
+import tempfile
+from secrets import token_urlsafe
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import pytest
 
-os.environ['RESQ_DATABASE_URL']='sqlite:///./backend/test-resq.db'
+test_db_dir = Path(tempfile.mkdtemp(prefix='resq-pytest-'))
+os.environ['RESQ_DATABASE_URL'] = 'sqlite:///' + (test_db_dir / 'test.db').as_posix()
 from backend.app.main import app, SessionLocal, db_engine
-from backend.app.models import Base, User, Incident, Resource, Team
+from backend.app.models import User, Incident, Resource, Team
 from backend.app import service as s
 from backend.app import engine as cpp
 from fastapi.testclient import TestClient
 
 @pytest.fixture(scope='module')
 def client():
-    Base.metadata.drop_all(db_engine)
-    Base.metadata.create_all(db_engine)
     with TestClient(app) as c:
         r=c.post('/api/auth/login',json={'username':'admin','password':'ResQ-Demo-2026!'})
         assert r.status_code==200
@@ -362,3 +365,149 @@ def test_reset_preserves_selected_run_mode_and_duration(client,clock_scenario):
     assert reset.status_code==200,reset.text
     assert reset.json()['clock']==0 and reset.json()['status']=='stopped'
     assert reset.json()['auto_stop'] is True and reset.json()['duration']==120
+
+
+def test_escalated_inflight_completes_and_releases(client):
+    before = state(client)
+    inc = new_incident(client)
+    prepare(client, inc)
+    url = f'/api/incidents/{inc["id"]}'
+    proposal = client.post(url+'/recommend').json()
+    team_id = proposal['team_id']
+    approval = client.post(url+'/dispatch', json={'team_id':team_id,'recommendation_id':proposal['id']})
+    assert approval.status_code == 200, approval.text
+    assert client.post(url+'/transition',json={'status':'ESCALATED'}).status_code == 200
+    with s.LOCK, SessionLocal.begin() as db:
+        s.tick(db,inc['scenario_id'],7200)
+    after=state(client)
+    assert next(row for row in after['incidents'] if row['id']==inc['id'])['status']=='COMPLETED'
+    assert after['resources']==before['resources']
+    team=next(row for row in after['teams'] if row['id']==team_id)
+    assert team['available'] and team['node_id']==inc['node_id']
+
+
+def test_released_shelter_group_can_return(client):
+    shelter=state(client)['shelters'][0]
+    url=f'/api/shelters/{shelter["id"]}/allocate'
+    group={'group_id':'returning-family','people':3}
+    first=client.post(url,json=group)
+    assert first.status_code==200,first.text
+    assert client.delete('/api/shelter-assignments/'+first.json()['id']).status_code==200
+    second=client.post(url,json=group)
+    assert second.status_code==200,second.text
+    assignments=[a for a in state(client)['shelter_assignments'] if a['group_id']==group['group_id']]
+    assert {a['id']:a['active'] for a in assignments}=={first.json()['id']:False,second.json()['id']:True}
+
+
+@pytest.mark.parametrize('extension',['csv','json'])
+def test_bundled_samples_import(client,extension):
+    source=Path('data/sample-csv')/f'incidents-25.{extension}'
+    url='/api/import/csv' if extension=='csv' else '/api/import'
+    response=client.post(url,content=source.read_bytes(),
+                         headers={'Content-Type':'text/csv' if extension=='csv' else 'application/json'})
+    assert response.status_code==200,response.text
+    assert response.json()['created']==25
+
+
+@pytest.mark.parametrize('teams,extra',[(64,1),(65,0),(200,100)])
+def test_what_if_worker_boundary(client,teams,extra):
+    previous=state(client)['scenario']['id']
+    generated=client.post('/api/scenarios/generate',json={'count':2,'teams':teams})
+    assert generated.status_code==200,generated.text
+    try:
+        response=client.post('/api/what-if',json={'extra_teams':extra})
+        assert response.status_code==200,response.text
+    finally:
+        assert client.post(f'/api/scenarios/{previous}/activate').status_code==200
+
+
+def test_escalation_does_not_bypass_triage_or_bind_wrong_team(client):
+    inc=new_incident(client)
+    url=f'/api/incidents/{inc["id"]}'
+    assert client.post(url+'/transition',json={'status':'ESCALATED'}).status_code==200
+    rec=client.post(url+'/recommend').json()
+    assert not rec['feasible']
+    assert client.post(url+'/dispatch',json={'team_id':rec['team_id']}).status_code==409
+    assert client.post(url+'/transition',json={'status':'PENDING'}).status_code==409
+    prepare(client,inc)
+    rec=client.post(url+'/recommend').json()
+    assert rec['feasible'] and rec['alternatives']
+    mismatch=client.post(url+'/dispatch',json={'team_id':rec['alternatives'][0]['team_id'],'recommendation_id':rec['id']})
+    assert mismatch.status_code==409
+    assert client.post(url+'/dispatch',json={'team_id':rec['team_id'],'recommendation_id':rec['id']}).status_code==200
+    assert client.post(url+'/transition',json={'status':'CANCELLED'}).status_code==200
+
+
+def test_csv_multiline_size_and_spreadsheet_export(client):
+    text='First line.\nSecond line.'
+    buffer=io.StringIO(newline='')
+    writer=csv.writer(buffer)
+    writer.writerow(['title','description'])
+    writer.writerow(['=Synthetic CSV safety marker',text])
+    response=client.post('/api/import/csv',content=buffer.getvalue().encode())
+    assert response.status_code==200,response.text
+    identifier=response.json()['ids'][0]
+    incident=next(row for row in state(client)['incidents'] if row['id']==identifier)
+    assert incident['description']==text
+    response=client.get('/api/reports/csv')
+    source=io.StringIO(response.content.decode('utf-8-sig'),newline='')
+    source.readline()
+    row=next(row for row in csv.DictReader(source) if row['id']==identifier)
+    assert row['title']=="'=Synthetic CSV safety marker" and row['description']==text
+    oversized=client.post('/api/import/csv',content=b' '*5_000_001)
+    assert oversized.status_code==413
+
+
+def test_password_change_revokes_other_sessions_and_websocket(client):
+    from starlette.websockets import WebSocketDisconnect
+
+    username='session-regression'
+    old_password=token_urlsafe(18)
+    new_password=token_urlsafe(18)
+    assert client.post('/api/users',json={'username':username,'password':old_password,'role':'analyst'}).status_code==201
+    with TestClient(app) as first, TestClient(app) as second:
+        for browser in (first,second):
+            assert browser.post('/api/auth/login',json={'username':username,'password':old_password}).status_code==200
+        with second.websocket_connect('/ws') as ws:
+            assert ws.receive_json()['type']=='state_changed'
+            change=first.post('/api/auth/password',json={'current_password':old_password,'new_password':new_password})
+            assert change.status_code==200,change.text
+            assert first.get('/api/auth/me').status_code==401
+            assert second.get('/api/auth/me').status_code==401
+            with pytest.raises(WebSocketDisconnect) as ended:
+                while True:
+                    ws.receive_json()
+            assert ended.value.code==4401
+        assert second.post('/api/auth/login',json={'username':username,'password':new_password}).status_code==200
+
+
+def test_event_retention_during_continuous_simulation(client):
+    previous=state(client)['scenario']['id']
+    generated=client.post('/api/scenarios/generate',json={'count':2,'teams':2})
+    assert generated.status_code==200,generated.text
+    sid=generated.json()['id']
+    try:
+        for _ in range(11):
+            with s.LOCK, SessionLocal.begin() as db:
+                for _ in range(100):
+                    s.tick(db,sid,10)
+        current=state(client)
+        assert current['simulation']['clock']==11_000
+        assert len(current['events'])==250
+        assert current['events'][-1]['clock']==11_000
+        with SessionLocal() as db:
+            assert len(s.records(db,'event',sid))==1000
+    finally:
+        assert client.post(f'/api/scenarios/{previous}/activate').status_code==200
+
+def test_repeated_failed_sign_in_returns_retry_after(client, monkeypatch):
+    from collections import OrderedDict
+    from backend.app import main
+
+    monkeypatch.setattr(main,'login_failures',OrderedDict())
+    credentials={'username':'sign-in-rate-test','password':'invalid-test-password'}
+    for _ in range(main.LOGIN_FAILURE_LIMIT):
+        assert client.post('/api/auth/login',json=credentials).status_code==401
+    blocked=client.post('/api/auth/login',json=credentials)
+    assert blocked.status_code==429
+    assert 1<=int(blocked.headers['Retry-After'])<=main.LOGIN_WINDOW_SECONDS

@@ -15,12 +15,12 @@ All paths below are prefixed with `/api`. Except for health and login, requests 
 | Dispatch | `POST /incidents/{id}/dispatch`, `POST /incidents/{id}/reassign` | Atomic reservation or reassignment |
 | Rejection | `POST /recommendations/{id}/reject` | Audited operator rejection |
 | Scenarios | `GET /scenarios`, `POST /scenarios/generate`, `POST /scenarios/{id}/activate` | Create or switch preserved scenarios |
-| Simulation | `POST /simulation/control` | Start, pause, resume, stop, reset, step or speed control |
+| Simulation | `POST /simulation/control` | Start, pause, resume, stop, reset, step, speed, or timed-run configuration |
 | Inventory | `POST /resources`, `PATCH /resources/{id}` | Add or update stock with constraints |
 | Warehouses | `PATCH /warehouses/{id}`, `POST /warehouses/{id}/storage` | Update capacity or store/release bounded independent volume |
 | Teams | `POST /teams`, `PATCH /teams/{id}` | Add or update response teams |
 | Shelters | `PATCH /shelters/{id}`, `POST /shelters/{id}/allocate` | Capacity/status changes and constrained group placement |
-| Release shelter | `DELETE /shelter-assignments/{id}` | Deallocate a recorded group placement |
+| Release shelter | `DELETE /shelter-assignments/{id}` | Release capacity, retain history, and allow the group to reserve again |
 | Roads | `PATCH /roads/{id}` | Block or reopen synthetic road edges |
 | Routing | `POST /routes` | Dijkstra or A* route on the current network |
 | C++ laboratory | `POST /algorithms/run` | Execute engine JSON operation |
@@ -30,8 +30,8 @@ All paths below are prefixed with `/api`. Except for health and login, requests 
 | Audit | `GET /audit` | Persisted decisions and mutations |
 | Settings | `PATCH /settings` | Administrator priority-weight configuration |
 | Users | `GET /users`, `POST /users`, `PATCH /users/{id}`, `DELETE /users/{id}` | Administrator account management and password reset; self-deletion/demotion is prevented |
-| Password | `POST /auth/password` | Change the current account's password using `current_password` and `new_password` (at least 12 characters) |
-| Import | `POST /import`, `POST /import/csv` | Validate a JSON batch or raw UTF-8 CSV and insert atomically |
+| Password | `POST /auth/password` | Change the current account's password using `current_password` and `new_password` (at least 12 characters), then sign in again |
+| Import | `POST /import`, `POST /import/csv` | Validate a JSON batch or raw UTF-8 CSV and insert atomically. CSV supports quoted newlines and a 5 MB limit |
 | Exports | `GET /reports/json`, `/reports/csv`, `/reports/pdf` | Download current scenario output |
 
 ## Dispatch example
@@ -86,4 +86,3 @@ The result contains actual Gantt segments, per-job timing and aggregate metrics.
 ## Realtime
 
 Connect to `/ws` using the authenticated session cookie. `{ "type": "state_changed", ... }` messages signal that the browser should refetch `/api/state`. The socket is an invalidation channel, not an independent source of editable operational state.
-

@@ -1,6 +1,6 @@
 import hashlib, hmac, secrets, random, math, json, threading
 from datetime import datetime, timedelta, timezone
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from fastapi import HTTPException
 from .models import User, Session, Scenario, Incident, Team, Resource, Allocation, Shelter, ShelterAssignment, Record, now
 from .schemas import IncidentInput, ScenarioInput
@@ -13,8 +13,8 @@ TRANSITIONS = {
     'NEW': {'VALIDATING','CANCELLED','ESCALATED'}, 'VALIDATING': {'TRIAGED','CANCELLED','BLOCKED','ESCALATED'},
     'TRIAGED': {'PENDING','BLOCKED','ESCALATED','CANCELLED'}, 'PENDING': {'BLOCKED','ESCALATED','CANCELLED'},
     'ASSIGNED': {'EN_ROUTE','CANCELLED','BLOCKED','ESCALATED'}, 'EN_ROUTE': {'ON_SITE','BLOCKED','ESCALATED','CANCELLED'},
-    'ON_SITE': {'COMPLETED','BLOCKED','ESCALATED','CANCELLED'}, 'BLOCKED': {'PENDING','CANCELLED','ESCALATED'},
-    'ESCALATED': {'VALIDATING','PENDING','EN_ROUTE','ON_SITE','CANCELLED'}, 'COMPLETED': set(), 'CANCELLED': set()
+    'ON_SITE': {'COMPLETED','BLOCKED','ESCALATED','CANCELLED'}, 'BLOCKED': {'VALIDATING','PENDING','CANCELLED','ESCALATED'},
+    'ESCALATED': {'VALIDATING','PENDING','EN_ROUTE','ON_SITE','COMPLETED','BLOCKED','CANCELLED'}, 'COMPLETED': set(), 'CANCELLED': set()
 }
 
 def uid(prefix): return f'{prefix}-{secrets.token_hex(5)}'
@@ -56,7 +56,12 @@ def payload(obj):
     elif isinstance(obj,Shelter): value.update(capacity=obj.capacity,occupancy=obj.occupancy,available=obj.capacity-obj.occupancy)
     return value
 def rows(db,model,sid): return list(db.scalars(select(model).where(model.scenario_id==sid)))
-def records(db,kind,sid): return [payload(x) for x in db.scalars(select(Record).where(Record.kind==kind,Record.scenario_id==sid))]
+def records(db,kind,sid,limit=None):
+    query=select(Record).where(Record.kind==kind,Record.scenario_id==sid)
+    if limit is None:
+        return [payload(row) for row in db.scalars(query)]
+    query=query.order_by(Record.data['created_at'].as_string().desc(),Record.id.desc()).limit(limit)
+    return [payload(row) for row in reversed(db.scalars(query).all())]
 def node(db,nid,sid):
     r=db.get(Record,f'{sid}:{nid}')
     if not r or r.kind!='node': fail('Unknown network node',422)
@@ -139,6 +144,15 @@ def stock_feasible(db,inc):
         if available<qty: missing.append(f'{cat}: need {qty}, available {available}')
     return missing
 
+def dispatch_eligible(inc):
+    if inc.status in {'TRIAGED','PENDING'}:
+        return True
+    if inc.status in {'ESCALATED','BLOCKED'}:
+        for entry in reversed(inc.data.get('history',[])):
+            if entry['status'] in {'TRIAGED','PENDING','VALIDATING','NEW'}:
+                return entry['status'] in {'TRIAGED','PENDING'}
+    return False
+
 def recommend(db,inc,user):
     arrived=inc.data['arrival_time']<=config(db,'sim:'+inc.scenario_id)['clock']
     missing=stock_feasible(db,inc);rejected=[];choices=[]
@@ -151,15 +165,15 @@ def recommend(db,inc,user):
         if not rt.get('reachable'):rejected.append({'team_id':team.id,'name':team.data['name'],'reason':'Road inaccessible'});continue
         choices.append({'team_id':team.id,'name':team.data['name'],'route':rt,'estimated_minutes':round(rt['travel_time'],2)})
     choices.sort(key=lambda x:x['estimated_minutes']);best=choices[0] if choices else None
-    feasible=bool(arrived and best and not missing and not inc.assigned_team and inc.status in ['TRIAGED','PENDING','ESCALATED'])
+    feasible=bool(arrived and best and not missing and not inc.assigned_team and dispatch_eligible(inc))
     explanation='; '.join(missing) if missing else f"{best['name']} has the required capability, is available, and has the shortest reachable travel time among eligible teams. Operator approval is required." if best else 'No compatible available team has an accessible route.'
-    if inc.status not in ['TRIAGED','PENDING','ESCALATED']:explanation=f'Incident must be validated and triaged before dispatch (current: {inc.status}). '+explanation
+    if not dispatch_eligible(inc):explanation=f'Incident must be validated and triaged before dispatch (current: {inc.status}). '+explanation
     if inc.assigned_team:explanation='Incident already has an active team. Review its progress or explicitly reassign to an eligible alternative. '+explanation
     if not arrived:explanation='Incident has not arrived on the simulation clock. Dispatch approval is blocked until its scheduled arrival. '+explanation
     shelters=[s for s in rows(db,Shelter,inc.scenario_id) if s.capacity-s.occupancy>=inc.data['affected'] and s.data['status']=='OPEN']
     travel_weight=config(db,'settings')['travel_weight']
     score=round(inc.data['priority_score']-(best['estimated_minutes']*travel_weight if best else 0),2)
-    data={'incident_id':inc.id,'team_id':best['team_id'] if best else None,'route':best['route'] if best else None,'estimated_minutes':best['estimated_minutes'] if best else None,'alternatives':choices[1:],'feasible':feasible,'resource_feasible':not missing,'shortages':missing,'explanation':explanation,'rejected':rejected,'score':score,'score_explanation':f'Incident priority {inc.data["priority_score"]} minus travel minutes × travel weight {travel_weight}. Academic scoring only.','shelter':payload(shelters[0]) if shelters else None,'status':'proposed'}
+    data={'incident_id':inc.id,'incident_updated_at':inc.data.get('updated_at'),'team_id':best['team_id'] if best else None,'route':best['route'] if best else None,'estimated_minutes':best['estimated_minutes'] if best else None,'alternatives':choices[1:],'feasible':feasible,'resource_feasible':not missing,'shortages':missing,'explanation':explanation,'rejected':rejected,'score':score,'score_explanation':f'Incident priority {inc.data["priority_score"]} minus travel minutes × travel weight {travel_weight}. Academic scoring only.','shelter':payload(shelters[0]) if shelters else None,'status':'proposed'}
     rec=record(db,'recommendation',data,inc.scenario_id)
     audit(db,user,'dispatch.recommend',inc.id,explanation,inc.scenario_id)
     return {'id':rec.id,**data}
@@ -178,7 +192,7 @@ def release(db,inc):
 def dispatch(db,inc,team_id,user,recommendation_id=None,reassignment=False):
     if inc.data['arrival_time']>config(db,'sim:'+inc.scenario_id)['clock']:fail('Incident has not arrived on the simulation clock')
     if inc.assigned_team and not reassignment:fail('Incident already has an active assignment')
-    if inc.status not in ['TRIAGED','PENDING','ESCALATED'] and not reassignment:fail('Validate and triage incident before dispatch')
+    if not reassignment and not dispatch_eligible(inc):fail('Validate and triage incident before dispatch')
     team=require(db,Team,team_id)
     if team.scenario_id!=inc.scenario_id or not team.available:fail('Team unavailable')
     if not set(inc.data['capabilities']).issubset(team.data['capabilities']):fail('Team lacks required capabilities')
@@ -190,6 +204,11 @@ def dispatch(db,inc,team_id,user,recommendation_id=None,reassignment=False):
     if recommendation_id:
         rec=require(db,Record,recommendation_id)
         if rec.kind!='recommendation' or rec.data['incident_id']!=inc.id or rec.data['status']!='proposed':fail('Recommendation is stale or already committed')
+        reviewed=rec.data.get('route') or {}
+        if not rec.data.get('feasible') or rec.data.get('team_id')!=team.id or rec.data.get('incident_updated_at')!=inc.data.get('updated_at'):
+            fail('Recommendation does not match this dispatch. Request a new recommendation.')
+        if any(reviewed.get(key)!=rt.get(key) for key in ('path','edge_ids','travel_time')):
+            fail('The route changed. Request a new recommendation.')
         rec.data={**rec.data,'status':'approved','approved_by':user.username}
     for cat,qty in inc.data['required_resources'].items():
         remaining=qty
@@ -204,21 +223,34 @@ def dispatch(db,inc,team_id,user,recommendation_id=None,reassignment=False):
     sim=config(db,'sim:'+inc.scenario_id)
     team.available=False;team.assigned_incident=inc.id
     team.data={**team.data,'route':rt,'route_progress':0,'dispatch_clock':sim['clock'],'origin_node':team.data['node_id']}
-    inc.assigned_team=team.id;inc.status='ASSIGNED';inc.data={**inc.data,'assigned_operator':user.username,'dispatch_clock':sim['clock'],'estimated_minutes':rt['travel_time']}
-    add_history(inc,'Dispatch approved',user)
-    record(db,'assignment',{'incident_id':inc.id,'team_id':team.id,'route':rt,'operator':user.username},inc.scenario_id)
+    inc.assigned_team=team.id;inc.status='ASSIGNED';inc.data={**inc.data,'assigned_operator':user.username,'dispatch_clock':sim['clock'],'estimated_minutes':rt['travel_time'],'on_site_clock':None}
+    add_history(inc,'Dispatch approved' if recommendation_id else 'Direct dispatch approved',user)
+    record(db,'assignment',{'incident_id':inc.id,'team_id':team.id,'route':rt,'operator':user.username,'recommendation_id':recommendation_id},inc.scenario_id)
     audit(db,user,'dispatch.commit',inc.id,team.id,inc.scenario_id)
     return {'incident':payload(inc),'team':payload(team),'route':rt}
 
-def transition(db,inc,status,user,note='',release_assignment=False):
+def transition(db,inc,status,user,note='',release_assignment=False,arrival_clock=None):
     if status not in TRANSITIONS.get(inc.status,set()):fail(f'Invalid transition: {inc.status} → {status}')
     if status in ['EN_ROUTE','ON_SITE','COMPLETED'] and not inc.assigned_team:fail('Active team assignment is required')
+    if status=='COMPLETED' and inc.status=='ESCALATED' and inc.data.get('escalated_phase')!='ON_SITE':
+        fail('The assigned team must be on site before completion.')
     if status=='TRIAGED' and (not inc.data['description'] or not inc.data['capabilities']):fail('Description and required capabilities must be validated')
     if inc.status=='ESCALATED' and status=='PENDING' and inc.assigned_team:fail('Use Restart validation in Triage before returning an assigned escalated incident to Pending.')
     if inc.status=='ESCALATED' and status=='VALIDATING' and inc.assigned_team:
         if not release_assignment:fail('Restarting validation releases the assigned team and reserved resources. Confirm Restart validation in Triage to continue.')
         release(db,inc)
         note=note or 'Escalated incident returned for validation; assigned team and reserved resources released.'
+    if inc.status in {'ESCALATED','BLOCKED'} and status=='PENDING' and not dispatch_eligible(inc):
+        fail('Restart validation and complete triage before returning to Pending.')
+    if status=='ESCALATED' and inc.assigned_team:
+        inc.data={**inc.data,'escalated_phase':inc.status}
+    elif inc.status=='ESCALATED':
+        inc.data={key:value for key,value in inc.data.items() if key!='escalated_phase'}
+    if status=='ON_SITE':
+        team=require(db,Team,inc.assigned_team)
+        destination=node(db,inc.data['node_id'],inc.scenario_id)
+        team.data={**team.data,'node_id':destination['id'],'x':destination['x'],'y':destination['y'],'route_progress':1}
+        inc.data={**inc.data,'on_site_clock':arrival_clock if arrival_clock is not None else config(db,'sim:'+inc.scenario_id)['clock']}
     inc.status=status
     if status in TERMINAL: release(db,inc)
     if status=='BLOCKED' and inc.assigned_team:release(db,inc)
@@ -233,28 +265,44 @@ def tick(db,sid,seconds=5):
     # Legacy scenarios also default to continuous mode; only an explicit timed run ends automatically.
     if sim.get('auto_stop',False):clock=max(sim['clock'],min(clock,sim['duration']))
     sim={**sim,'clock':round(clock,2),'tick':sim['tick']+1}
+    settings=config(db,'settings')
     for inc in rows(db,Incident,sid):
+        if inc.status in TERMINAL: continue
         if inc.status=='NEW' and inc.data['arrival_time']<=sim['clock']:
             transition(db,inc,'VALIDATING','simulation','Synthetic incident arrived')
         if inc.assigned_team:
             team=require(db,Team,inc.assigned_team);rt=team.data.get('route',{});elapsed=(sim['clock']-inc.data.get('dispatch_clock',sim['clock']))/60
             travel=rt.get('travel_time',0)
             progress=min(1,elapsed/max(travel,.01));path=rt.get('path',[])
-            if path:
+            on_site=inc.status=='ON_SITE' or (inc.status=='ESCALATED' and inc.data.get('escalated_phase')=='ON_SITE')
+            if path and not on_site:
                 position=progress*(len(path)-1);i=min(int(position),len(path)-1);a=node(db,path[i],sid);b=node(db,path[min(i+1,len(path)-1)],sid);part=position-i
                 team.data={**team.data,'x':a['x']+(b['x']-a['x'])*part,'y':a['y']+(b['y']-a['y'])*part,'route_progress':progress}
+            arrived_at=inc.data.get('dispatch_clock',sim['clock'])+travel*60
             if inc.status=='ASSIGNED':transition(db,inc,'EN_ROUTE','simulation')
-            if inc.status=='EN_ROUTE' and elapsed>=travel:
-                team.data={**team.data,'node_id':inc.data['node_id']};transition(db,inc,'ON_SITE','simulation')
-            if inc.status=='ON_SITE' and elapsed>=travel+inc.data['service_duration']:transition(db,inc,'COMPLETED','simulation')
+            if not on_site and elapsed>=travel:
+                if inc.status=='EN_ROUTE':
+                    transition(db,inc,'ON_SITE','simulation',arrival_clock=arrived_at)
+                elif inc.status=='ESCALATED':
+                    destination=node(db,inc.data['node_id'],sid)
+                    team.data={**team.data,'node_id':destination['id'],'x':destination['x'],'y':destination['y'],'route_progress':1}
+                    inc.data={**inc.data,'escalated_phase':'ON_SITE','on_site_clock':arrived_at}
+                on_site=True
+            service_start=inc.data.get('on_site_clock')
+            if on_site and sim['clock']-(service_start if service_start is not None else arrived_at)>=inc.data['service_duration']*60:
+                transition(db,inc,'COMPLETED','simulation')
         waiting=max(0,sim['clock']-inc.data['arrival_time'])/60
-        inc.data={**inc.data,'priority_score':priority(inc.data['severity'],inc.data['affected'],waiting,config(db,'settings'))}
+        inc.data={**inc.data,'priority_score':priority(inc.data['severity'],inc.data['affected'],waiting,settings)}
         if waiting>30 and inc.status in ['PENDING','ESCALATED']:
             notification(db,'Incident waiting beyond 30 minutes','warning',inc.id,sid)
     if sim.get('auto_stop',False) and clock>=sim['duration']:
         sim['status']='completed';notification(db,'Simulation completed','success',sid,sid)
     put_config(db,'sim:'+sid,sim)
     record(db,'event',{'action':'tick','clock':sim['clock'],'seconds':seconds},sid)
+    if sim['tick'] % 100 == 0:
+        recent=select(Record.id).where(Record.kind=='event',Record.scenario_id==sid).order_by(
+            Record.data['created_at'].as_string().desc(),Record.id.desc()).limit(1000)
+        db.execute(delete(Record).where(Record.kind=='event',Record.scenario_id==sid,Record.id.not_in(recent)))
     return sim
 
 def metrics(db,sid):
@@ -274,4 +322,4 @@ def state(db,user):
     ns=records(db,'node',sid)
     # Record identifiers are scenario-qualified internally; graph identifiers remain compact.
     for n in ns:n['id']=n['id'].split(':')[-1]
-    return {'user':{'id':user.id,'username':user.username,'role':user.role},'scenario':{'id':sid,'name':scenario.name,**scenario.data},'scenarios':[{'id':s.id,'name':s.name,**s.data} for s in db.scalars(select(Scenario))],'incidents':[payload(i) for i in rows(db,Incident,sid)],'teams':[payload(t) for t in rows(db,Team,sid)],'resources':[payload(r) for r in rows(db,Resource,sid)],'shelters':[payload(s) for s in rows(db,Shelter,sid)],'shelter_assignments':[{'id':a.id,'shelter_id':a.shelter_id,'group_id':a.group_id,'people':a.people,'active':a.active} for a in db.scalars(select(ShelterAssignment)) if db.get(Shelter,a.shelter_id).scenario_id==sid],'warehouses':records(db,'warehouse',sid),'nodes':ns,'roads':records(db,'road',sid),'notifications':records(db,'notification',sid),'audit':records(db,'audit',sid)[-250:],'events':records(db,'event',sid)[-250:],'simulation':config(db,'sim:'+sid),'metrics':metrics(db,sid),'settings':config(db,'settings'),'engine_available':cpp.executable() is not None}
+    return {'user':{'id':user.id,'username':user.username,'role':user.role},'scenario':{'id':sid,'name':scenario.name,**scenario.data},'scenarios':[{'id':s.id,'name':s.name,**s.data} for s in db.scalars(select(Scenario))],'incidents':[payload(i) for i in rows(db,Incident,sid)],'teams':[payload(t) for t in rows(db,Team,sid)],'resources':[payload(r) for r in rows(db,Resource,sid)],'shelters':[payload(s) for s in rows(db,Shelter,sid)],'shelter_assignments':[{'id':a.id,'shelter_id':a.shelter_id,'group_id':a.group_id,'people':a.people,'active':a.active} for a in db.scalars(select(ShelterAssignment).where(ShelterAssignment.scenario_id==sid))],'warehouses':records(db,'warehouse',sid),'nodes':ns,'roads':records(db,'road',sid),'notifications':records(db,'notification',sid),'audit':records(db,'audit',sid,limit=250),'events':records(db,'event',sid,limit=250),'simulation':config(db,'sim:'+sid),'metrics':metrics(db,sid),'settings':config(db,'settings'),'engine_available':cpp.executable() is not None}

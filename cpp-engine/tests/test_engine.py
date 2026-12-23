@@ -2,6 +2,7 @@
 """Run the compiled engine against known results, invariants and timed workloads."""
 import concurrent.futures
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -9,7 +10,14 @@ import time
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-ENGINE = pathlib.Path(sys.argv.pop(1)) if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else ROOT / 'build' / ('resq-engine.exe' if sys.platform == 'win32' else 'resq-engine')
+BUILD = ROOT / 'build'
+CANDIDATES = [BUILD / 'resq-engine.exe', BUILD / 'Release' / 'resq-engine.exe'] if sys.platform == 'win32' else [BUILD / 'resq-engine']
+if len(sys.argv) > 1 and not sys.argv[1].startswith('-'):
+    ENGINE = pathlib.Path(sys.argv.pop(1))
+elif os.environ.get('RESQ_ENGINE'):
+    ENGINE = pathlib.Path(os.environ['RESQ_ENGINE'])
+else:
+    ENGINE = next((path for path in CANDIDATES if path.is_file()), CANDIDATES[0])
 
 def run(operation, **payload):
     process = subprocess.run([str(ENGINE)], input=json.dumps(dict(operation=operation, **payload)), capture_output=True, text=True, timeout=30)
@@ -150,6 +158,12 @@ class EngineTests(unittest.TestCase):
         out=run('concurrency',jobs=100,workers=4,resources=2,cancel_after=20)
         self.assertEqual(out['completed'],20)
         self.assertEqual(out['cancelled'],80)
+
+    def test_schedule_worker_limit_and_large_banker_totals(self):
+        job = {'id':'task','arrival':0,'burst':1,'priority':1}
+        self.assertEqual(run('schedule',jobs=[job],workers=300)['jobs'][0]['completion'],1)
+        self.assertTrue(run('banker',available=[2147483647],
+                            maximum=[[2147483647],[1]],allocation=[[2147483647],[0]])['safe'])
 
 if __name__=='__main__':unittest.main()
 

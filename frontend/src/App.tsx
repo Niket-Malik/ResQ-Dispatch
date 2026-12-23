@@ -33,13 +33,9 @@ import {
   AlertTriangle,
   Zap,
   Pause,
-  Square,
   StepForward,
-  ArrowUpRight,
   X,
-  LoaderCircle,
   Check,
-  Navigation,
   HeartPulse,
   Flame,
 } from "lucide-react";
@@ -142,8 +138,13 @@ export default function App() {
       );
       ws.onopen = () => setConnected(true);
       ws.onmessage = () => refresh();
-      ws.onclose = () => {
+      ws.onclose = (event) => {
         setConnected(false);
+        if (disposed) return;
+        if (event.code === 4401) {
+          refresh();
+          return;
+        }
         retry = setTimeout(connect, 4000);
       };
     };
@@ -183,6 +184,7 @@ export default function App() {
   const choose = (i: any) => {
     setSelectedId(i.id);
     setRecommendation(null);
+    setRoute(null);
     setTab("Overview");
   };
   const incidents: any[] = data.incidents || [];
@@ -198,6 +200,10 @@ export default function App() {
     incidents[0];
   const selectedRef = useRef<string | undefined>(selected?.id);
   selectedRef.current = selected?.id;
+  const activeRoute =
+    route && route.incidentId === selected?.id && route.scenarioId === data.scenario?.id
+      ? route.value
+      : null;
   const canUpdateIncidents = ["admin", "dispatcher"].includes(user?.role);
   const triageAction = getTriageAction(
     selected?.status,
@@ -269,7 +275,7 @@ export default function App() {
     let r = await run(`/incidents/${selected.id}/recommend`);
     if (r && selectedRef.current === incidentId) {
       setRecommendation(r);
-      setRoute(r.route);
+      setRoute({ incidentId, scenarioId: data.scenario.id, value: r.route });
       setTab("Dispatch");
     }
   };
@@ -765,7 +771,7 @@ export default function App() {
                 data={{ ...data, incidents: arrived }}
                 selected={selected}
                 onSelect={choose}
-                route={route}
+                route={activeRoute}
                 onRoad={(id, blocked) => {
                   run("/roads/" + id, { blocked }, "PATCH").then(() => {
                     setRoute(null);
@@ -1282,13 +1288,14 @@ export default function App() {
                             let start = new FormData(e.currentTarget).get(
                               "start",
                             );
+                            const incidentId = selected.id;
                             const r = await run("/routes", {
                               start,
                               goal: selected.node_id,
                               algorithm: "dijkstra",
                             });
-                            if (r) {
-                              setRoute(r);
+                            if (r && selectedRef.current === incidentId) {
+                              setRoute({ incidentId, scenarioId: data.scenario.id, value: r });
                               setMessage({
                                 text: "Computed route displayed on the map.",
                               });
@@ -1306,32 +1313,32 @@ export default function App() {
                           </Field>
                           <Submit busy={busy}>Calculate route</Submit>
                         </form>
-                        {route && (
+                        {activeRoute && (
                           <div className="route-summary">
                             <b>
-                              {route.reachable === false
+                              {activeRoute.reachable === false
                                 ? "Destination unreachable"
                                 : "Route calculated"}
                             </b>
                             <p>
                               Distance:{" "}
                               {Number(
-                                route.distance || route.total_distance || 0,
+                                activeRoute.distance || activeRoute.total_distance || 0,
                               ).toFixed(2)}{" "}
                               km
                             </p>
                             <p>
                               Travel:{" "}
                               {Number(
-                                route.travel_time ||
-                                  route.cost ||
-                                  route.distance ||
+                                activeRoute.travel_time ||
+                                  activeRoute.cost ||
+                                  activeRoute.distance ||
                                   0,
                               ).toFixed(1)}{" "}
                               min
                             </p>
                             <p>
-                              {(route.path || [])
+                              {(activeRoute.path || [])
                                 .map((p: any) => p.id || p)
                                 .join(" → ")}
                             </p>
@@ -1865,7 +1872,7 @@ export default function App() {
               ) {
                 setModal("");
                 setMessage({
-                  text: "Password changed. Use the new password on your next sign-in.",
+                  text: "Password changed. Sign in again with your new password.",
                 });
               }
             }}

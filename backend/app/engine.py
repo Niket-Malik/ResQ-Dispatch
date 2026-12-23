@@ -13,7 +13,10 @@ def run(payload):
     path = executable()
     if not path:
         raise RuntimeError('C++ engine is not built. Run the documented engine build command.')
-    result = subprocess.run([str(path)], input=json.dumps(payload), text=True, capture_output=True, timeout=20)
+    try:
+        result = subprocess.run([str(path)], input=json.dumps(payload), text=True, capture_output=True, timeout=20)
+    except subprocess.TimeoutExpired as error:
+        raise RuntimeError('C++ engine did not finish within 20 seconds') from error
     if result.returncode:
         raise ValueError(result.stderr.strip() or result.stdout.strip() or 'Engine failed')
     try:

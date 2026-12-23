@@ -13,7 +13,7 @@ bash scripts/setup.sh
 bash scripts/run.sh
 ```
 
-Setup creates `.venv`, installs the pinned-range Python dependencies and frontend lockfile dependencies, compiles the engine, and builds the frontend. The application starts at `http://127.0.0.1:5173`; Vite proxies `/api` and `/ws` to `127.0.0.1:8000`. Keep the terminal open. Ctrl+C stops the frontend and the backend started by the run script.
+Setup creates `.venv`, updates pip to at least 26.2, installs the hash-locked Python dependencies and frontend lockfile dependencies, compiles the engine, and builds the frontend. The application starts at `http://127.0.0.1:5173`; Vite proxies `/api` and `/ws` to `127.0.0.1:8000`. Keep the terminal open. Ctrl+C stops the frontend and the backend started by the run script.
 
 The C++ engine can also be built independently:
 
@@ -38,7 +38,7 @@ powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
 powershell -ExecutionPolicy Bypass -File scripts/run.ps1
 ```
 
-The Windows fallback compiler uses the engine's native Windows synchronization branch. Ubuntu uses pthreads and POSIX semaphores. Those are distinct platform paths; passing Windows tests does not establish that the Ubuntu path was executed.
+If setup cannot discover Python, pass -PythonPath with the full path to python.exe. The Windows fallback compiler uses the engine's native Windows synchronization branch. Ubuntu uses pthreads and POSIX semaphores. Those are distinct platform paths; passing Windows tests does not establish that the Ubuntu path was executed.
 
 ## Separate development terminals
 
@@ -53,11 +53,11 @@ Windows uses `.venv\Scripts\python.exe` and `npm.cmd` for the equivalent command
 
 ## Offline runtime and state
 
-Internet access is needed for initial system and package installation. No external maps, map tiles, routing, imagery, or hosted fonts are required by the interface. Preserve the installed environment and `node_modules` if the next run must be offline. The source ZIP intentionally excludes those dependencies.
+Internet access is needed for initial system and package installation. No external maps, map tiles, routing, imagery, or hosted fonts are required by the interface. The interactive Swagger UI loads CSS and JavaScript from a CDN. Preserve the installed environment and `node_modules` if the next run must be offline. The source ZIP intentionally excludes those dependencies.
 
 SQLite data remains on disk across backend restarts. Seed data is created on first initialization. Scenario generation selects a new scenario while preserving prior scenarios. Changing the active scenario does not require deleting the database. Back up the SQLite file while the service is stopped before experiments that change stored data.
 
-The initial Alembic migration is included. From the project root, `.venv/bin/python -m alembic -c backend/alembic.ini upgrade head` applies the initial schema; `.venv/bin/python -m alembic -c backend/alembic.ini current` shows the revision. Windows uses `.venv\Scripts\python.exe`. The application also creates missing tables during local initialization. The initial migration skips tables already present, supporting the local startup-created schema; it does not infer or repair arbitrary schema drift.
+Alembic migrations run before local startup and during setup. Revision 002_shelter_history backfills scenario IDs for existing shelter assignments and preserves released rows and the positive group-size constraint. A group can have one active assignment per scenario. From the project root, `.venv/bin/python -m alembic -c backend/alembic.ini upgrade head` applies the initial schema; `.venv/bin/python -m alembic -c backend/alembic.ini current` shows the revision. Windows uses `.venv\Scripts\python.exe`. The initial migration supports earlier startup-created databases. To test an existing installation, stop the service and migrate a separate copy of its database.
 
 ## Troubleshooting
 

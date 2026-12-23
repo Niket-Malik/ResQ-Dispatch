@@ -16,3 +16,23 @@ frontend/test-results/
 frontend/playwright-report/
 *.tsbuildinfo
 
+
+# Local editor settings, environment overrides, and private key material
+.vscode/
+.idea/
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.exe
+*.obj
+*.o
+*.pdb
