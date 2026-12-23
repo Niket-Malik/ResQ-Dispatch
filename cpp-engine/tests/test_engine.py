@@ -165,6 +165,18 @@ class EngineTests(unittest.TestCase):
         self.assertTrue(run('banker',available=[2147483647],
                             maximum=[[2147483647],[1]],allocation=[[2147483647],[0]])['safe'])
 
+    def test_native_inputs_require_integral_quantities(self):
+        with self.assertRaises(ValueError):
+            run('disk', requests=[12.5])
+        with self.assertRaises(ValueError):
+            run('allocate', capacities=[2**32 + 75], demands=[10])
+
+    def test_deadlock_walks_long_dependency_chain(self):
+        graph = {f'T{index:04}': [f'T{index+1:04}'] for index in range(1500)}
+        self.assertFalse(run('deadlock', graph=graph)['deadlocked'])
+        graph['T1500'] = ['T1498']
+        self.assertEqual(run('deadlock', graph=graph)['cycle'], ['T1498', 'T1499', 'T1500', 'T1498'])
+
 if __name__=='__main__':unittest.main()
 
 

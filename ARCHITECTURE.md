@@ -40,7 +40,7 @@ The backend owns the simulation clock and lifecycle progression. Browser simulat
 
 The map is a bundled SVG synthetic geography with network nodes, incidents, responders, shelters, selected routes and road restrictions. It uses no paid tiles, external map SDK or routing API. Geographic labels provide context, but coordinates and travel estimates are educational rather than surveyed Toronto road geometry.
 
-CSV, JSON and PDF exports derive from the current backend state. Report assumptions and synthetic labels distinguish simulated estimates from measured software timings. Engine benchmark output measures wall-clock execution separately from simulated response/service durations.
+CSV, JSON and PDF exports derive from the current backend state. The pypdf briefing contains text with standard PDF fonts and uses no raster image processing. JSON preserves the complete Unicode source data. Report assumptions and synthetic labels distinguish simulated estimates from measured software timings. Engine benchmark output measures wall-clock execution separately from simulated response/service durations.
 
 ## Release behavior
 

@@ -137,7 +137,7 @@ export default function LabVisuals({
             affects only the simulated model.
           </p>
           {result.recovery && (
-            <pre className="result-json">
+            <pre className="result-json" tabIndex={0} role="region" aria-label="JSON result">
               {JSON.stringify(result.recovery, null, 2)}
             </pre>
           )}

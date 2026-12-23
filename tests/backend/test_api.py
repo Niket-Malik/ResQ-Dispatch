@@ -148,7 +148,15 @@ def test_reports_real_data(client):
         assert len(response.content)>100
         assert 'attachment' in response.headers['content-disposition']
         if format=='json':assert response.json()['data']['incidents']
-        if format=='pdf':assert response.content.startswith(b'%PDF')
+        if format=='pdf':
+            from pypdf import PdfReader
+
+            report=PdfReader(io.BytesIO(response.content),strict=True)
+            assert len(report.pages)>1
+            texts=[page.extract_text() for page in report.pages]
+            assert all('SYNTHETIC EDUCATIONAL DATA' in page for page in texts)
+            assert 'Incident summary' in texts[0]
+            assert all(row['id'] in '\n'.join(texts) for row in state(client)['incidents'])
 
 def test_import_atomic_validation(client):
     before=len(state(client)['incidents'])

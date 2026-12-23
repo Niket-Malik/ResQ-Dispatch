@@ -57,3 +57,7 @@ For release verification, run the current Playwright suite against a production 
 The release recheck passed all 11 production Chromium cases on both a new database and a previously exercised database. The historical record above describes the original verification. It does not establish fresh mobile or accessibility testing for this release.
 
 The browser suite also tests signing in while the first anonymous session check is still pending. The signed-in dashboard must load without waiting for the stale anonymous response.
+
+## Showcase browser checks
+
+The [gallery](SHOWCASE.md) contains nine captures from the running production application at 1440 × 900. Chromium checks include 390 × 844 layouts, keyboard activation of incident markers, focus on scrollable results, and charts with computed data. Automated axe checks sample the command center, shelters, algorithm lab, and analytics at desktop and mobile sizes. This is targeted coverage and leaves full manual assistive-technology testing open.

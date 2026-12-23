@@ -177,7 +177,7 @@ export function JsonRun({
       </button>
       {error && <p className="error">{error}</p>}
       {result && (
-        <pre className="result-json">{JSON.stringify(result, null, 2)}</pre>
+        <pre className="result-json" tabIndex={0} role="region" aria-label="JSON result">{JSON.stringify(result, null, 2)}</pre>
       )}
     </>
   );

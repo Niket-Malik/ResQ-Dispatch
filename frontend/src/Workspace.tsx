@@ -311,7 +311,7 @@ export default function Workspace({
                 >
                   Reject plan
                 </button>
-                <pre className="result-json">
+                <pre className="result-json" tabIndex={0} role="region" aria-label="JSON result">
                   {JSON.stringify(result.rejected || [], null, 2)}
                 </pre>
               </>
@@ -550,40 +550,42 @@ export default function Workspace({
             />
             {(data.shelter_assignments || []).filter((a: any) => a.active)
               .length ? (
-              <table>
-                <thead>
-                  <tr>
-                    <th>Group</th>
-                    <th>Shelter</th>
-                    <th>People</th>
-                    <th />
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.shelter_assignments
-                    .filter((a: any) => a.active)
-                    .map((a: any) => (
-                      <tr key={a.id}>
-                        <td>{a.group_id}</td>
-                        <td>{a.shelter_id}</td>
-                        <td>{a.people}</td>
-                        <td>
-                          <button
-                            onClick={() =>
-                              call(
-                                "/shelter-assignments/" + a.id,
-                                undefined,
-                                "DELETE",
-                              )
-                            }
-                          >
-                            Release places
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
+              <div className="table-scroll" tabIndex={0} role="region" aria-label="Active shelter assignments">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Group</th>
+                      <th>Shelter</th>
+                      <th>People</th>
+                      <th />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.shelter_assignments
+                      .filter((a: any) => a.active)
+                      .map((a: any) => (
+                        <tr key={a.id}>
+                          <td>{a.group_id}</td>
+                          <td>{a.shelter_id}</td>
+                          <td>{a.people}</td>
+                          <td>
+                            <button
+                              onClick={() =>
+                                call(
+                                  "/shelter-assignments/" + a.id,
+                                  undefined,
+                                  "DELETE",
+                                )
+                              }
+                            >
+                              Release places
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
             ) : (
               <p className="subtle">
                 Allocations are recorded by group. Use a shelter above to place
@@ -914,7 +916,7 @@ export default function Workspace({
                       ))}
                     </div>
                     <h3>Computed Gantt timeline</h3>
-                    <div className="gantt-scroll">
+                    <div className="gantt-scroll" tabIndex={0} role="region" aria-label="Scheduling timeline">
                       {Array.from({ length: workers }, (_, w) => (
                         <div className="gantt-row" key={w}>
                           <span>Worker {w + 1}</span>
@@ -1434,7 +1436,7 @@ export default function Workspace({
               <Submit busy={busy}>Compare scenario</Submit>
             </form>
             {whatIf && (
-              <pre className="result-json">
+              <pre className="result-json" tabIndex={0} role="region" aria-label="JSON result">
                 {JSON.stringify(whatIf, null, 2)}
               </pre>
             )}

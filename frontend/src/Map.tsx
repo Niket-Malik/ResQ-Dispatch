@@ -489,7 +489,10 @@ export default function OperationsMap({
                       aria-label={`Show ${v.__cluster.length} clustered incidents`}
                       onClick={() => setClusterPopup(v.__cluster)}
                       onKeyDown={(e) => {
-                        if (e.key === "Enter") setClusterPopup(v.__cluster);
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setClusterPopup(v.__cluster);
+                        }
                       }}
                     >
                       <title>
@@ -528,7 +531,10 @@ export default function OperationsMap({
                     className="map-marker"
                     onClick={() => onSelect(v)}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") onSelect(v);
+                      if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          onSelect(v);
+                        }
                     }}
                   >
                     <title>

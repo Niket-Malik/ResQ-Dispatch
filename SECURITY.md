@@ -4,4 +4,6 @@ ResQ-Dispatch runs as a single-process, loopback-only educational demonstration 
 
 Report suspected security issues privately to the maintainer through GitHub private vulnerability reporting if available. Include the affected version, impact, and environment details. Please omit credentials, session cookies, and personal information.
 
-The dependency lock retains ReportLab's Pillow dependency. The vendor identifies Pillow 13.1.0 as the fix for the ImageMath advisory. This version was unavailable from the public package index during verification. The report path generates text and does not process submitted images. Track the patched release and rerun dependency and report tests after updating the lock.
+CVE-2026-137940 was tracked when the PDF export used ReportLab. The current text-only export uses pypdf, so the locked environment no longer installs ReportLab or Pillow. Run dependency audits against a freshly installed locked environment. Older environments may still have packages left over from previous builds.
+
+The project configures monthly Dependabot checks for Python, npm, and GitHub Actions.

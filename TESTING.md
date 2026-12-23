@@ -34,7 +34,7 @@ npm.cmd --prefix frontend run test:e2e
 
 On Ubuntu, set the same variables with export, substitute .venv/bin/python in RESQ_BROWSER_SERVER, and use npm. Stop other processes you own on port 8000 first. The suite leaves its SQLite file in place. Reuse the file to check saved-state behavior or choose a new filename for a clean run.
 
-The backend retention test advances 1,100 ticks and verifies the stored event limit and dashboard slice. The migration regression upgrades a populated revision-001 database and checks historical rows, new assignments, and uniqueness and capacity constraints. Recharts 2 remains pinned for this release. A major chart-library upgrade needs visual regression testing across all workspaces.
+The backend retention test advances 1,100 ticks and verifies the stored event limit and dashboard slice. The migration regression upgrades a populated revision-001 database and checks historical rows, new assignments, and uniqueness and capacity constraints.
 
 ### Windows release recheck
 
@@ -52,6 +52,16 @@ The backend retention test advances 1,100 ticks and verifies the stored event li
 ### Publication follow-up
 
 The initial hosted run exposed a race in sign-in. A fresh browser could request its signed-in state before SQLite committed the new session, and a pending anonymous state request could interfere with the refresh. The follow-up verifies commit-before-headers at the ASGI boundary and exercises the delayed anonymous response in Chromium. The updated local run passed 41 backend cases and 12 production browser cases with a fresh database.
+
+### Showcase verification
+
+The clean Windows installation was checked with Python 3.14.6, Node.js 24, and MinGW GCC 6.3. The engine passed 20 cases including checked integer input and an iterative walk of a 1,500-edge dependency chain. The API passed 41 cases including the populated SQLite migration and strict PDF parsing of all incident IDs across multiple pages. The frontend passed 27 unit cases. Production Chromium covers 14 workflows, including keyboard map selection, mobile shelter tables and timelines, analytics, and the What-if calculation.
+
+The Windows verification used scripts/setup.ps1 and scripts/verify.ps1 from an isolated source copy. The direct C++ build also used -Wall -Wextra -Wpedantic -Werror. The browser runs used a disposable SQLite database with the production server environment above, then reused it for a second run. The benchmark command in Reproduce checks completed all 28 cases. Across seven policies the 1,000-job median wall times ranged from 322 to 839 ms.
+
+A Windows load check used a generated 1,000-incident, 65-team scenario at 10× playback. For 175 seconds, batches of four parallel state snapshots and two parallel shelter placement and release pairs ran every six seconds. The clock advanced 1,750 simulated seconds, and all 120 snapshots and 120 writes succeeded. Read latency was 1.23 seconds at the 95th percentile, with a 1.40-second maximum. Process working set was 109 MiB after warm-up, 134 MiB at the sampled peak, and 127 MiB at the last sample. The final SQLite database and WAL were 1.25 and 4.09 MiB. All load-test shelter placements were released. The independent retention regression exercises the pruning threshold. These results describe a limited local workload. They leave multi-hour stability and production deployment unverified.
+
+Fresh-environment pip-audit and npm audit reported zero known advisories. The Pillow finding in the historical table refers to the previous ReportLab-based PDF export.
 
 ## Historical verification evidence
 

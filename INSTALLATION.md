@@ -2,7 +2,7 @@
 
 ## Ubuntu
 
-Use Python 3.10 or newer, Node.js 20 or newer, npm, and G++ supporting C++17. Ubuntu's default Node.js package may be older; use a supported Node release before setup.
+Use Python 3.10 or newer, Node.js 22 or newer, npm, and G++ supporting C++17. Ubuntu's default Node.js package may be older; use a supported Node release before setup.
 
 ```bash
 sudo apt update
@@ -39,6 +39,8 @@ powershell -ExecutionPolicy Bypass -File scripts/run.ps1
 ```
 
 If setup cannot discover Python, pass -PythonPath with the full path to python.exe. The Windows fallback compiler uses the engine's native Windows synchronization branch. Ubuntu uses pthreads and POSIX semaphores. Those are distinct platform paths; passing Windows tests does not establish that the Ubuntu path was executed.
+
+For a clean dependency audit, install from a fresh clone or create a separate environment. Re-running setup installs the current lock but can leave unused dependencies from earlier builds in an existing environment.
 
 ## Separate development terminals
 

@@ -14,6 +14,7 @@ from .models import database, User, Session, Scenario, Incident, Team, Resource,
 from .schemas import IncidentInput, ScenarioInput
 from . import service as s
 from . import engine as cpp
+from .reports import operations_pdf
 
 db_engine, SessionLocal = database()
 connections = {}
@@ -533,7 +534,7 @@ async def import_csv(request:Request):
     except (UnicodeDecodeError,csv.Error,json.JSONDecodeError) as error:s.fail('Malformed UTF-8 CSV: '+str(error),422)
 
 def spreadsheet_cell(value):
-    if isinstance(value,str) and value.lstrip().startswith(('=','+','-','@','Ã¯Â»Â¿')):
+    if isinstance(value,str) and value.lstrip().startswith(('=','+','-','@','\ufeff')):
         return "'"+value
     return value
 
@@ -546,20 +547,7 @@ def report(format:str,user=Depends(authenticated),db=Depends(db_dep,scope='funct
         for inc in data['incidents']:writer.writerow(map(spreadsheet_cell,[inc['id'],inc['type'],inc['severity'],inc['status'],inc['affected'],inc['location'],inc['assigned_team'],True,inc['title'],inc['description'],inc['node_id'],inc['service_duration'],inc['mode'],json.dumps(inc['required_resources']),json.dumps(inc['capabilities'])]))
         content=output.getvalue().encode('utf-8-sig');mime='text/csv'
     elif format=='pdf':
-        from reportlab.pdfgen import canvas
-        from reportlab.lib.pagesizes import A4
-        output=io.BytesIO();pdf=canvas.Canvas(output,pagesize=A4);width,height=A4
-        def title():
-            pdf.setFont('Helvetica-Bold',18);pdf.drawString(36,height-45,'ResQ-Dispatch operations report');pdf.setFont('Helvetica',9);pdf.drawString(36,height-63,'SYNTHETIC EDUCATIONAL DATA - Not connected to emergency services');pdf.drawString(36,height-79,stamp);pdf.drawString(36,height-95,data['scenario']['name'])
-        title();y=height-122;pdf.setFont('Helvetica',10)
-        for key in ['total','active','critical','completed','available_responders','utilization','average_waiting','estimated_response_time']:
-            pdf.drawString(36,y,f'{key.replace("_"," ").title()}: {data["metrics"][key]}');y-=16
-        y-=14;pdf.setFont('Helvetica-Bold',10);pdf.drawString(36,y,'Incident summary');y-=20;pdf.setFont('Helvetica',8)
-        for inc in data['incidents']:
-            if y<50:pdf.showPage();title();y=height-125;pdf.setFont('Helvetica',8)
-            text=f'{inc["id"]} | {inc["type"]} | {inc["severity"]} | {inc["status"]} | affected {inc["affected"]}'
-            pdf.drawString(36,y,text[:120]);y-=14
-        pdf.save();content=output.getvalue();mime='application/pdf'
+        content=operations_pdf(data,stamp);mime='application/pdf'
     else:s.fail('Choose json, csv or pdf',422)
     s.record(db,'report',{'format':format,'generated_at':stamp,'bytes':len(content),'scenario':data['scenario']['id']},s.active_id(db));s.audit(db,user,'report.export',format,scenario_id=s.active_id(db))
     return Response(content,media_type=mime,headers={'Content-Disposition':f'attachment; filename="resq-operations.{format}"'})

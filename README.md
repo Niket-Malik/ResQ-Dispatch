@@ -1,55 +1,93 @@
 # ResQ-Dispatch
 
-ResQ-Dispatch is a local educational disaster-relief planner with a screenshot-inspired emergency command center, a persistent FastAPI service, and a compiled C++ operating-systems laboratory. All records and geography are synthetic. It has no connection to emergency services and is not intended for unsupervised real-world dispatch.
+[![Build and test](https://github.com/Niket-Malik/ResQ-Dispatch/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Niket-Malik/ResQ-Dispatch/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C)
 
-The command center combines a selectable incident queue, a bundled interactive map, response recommendations, operator-approved dispatch, constrained resource reservation, shelter placement, simulation controls, reports, and audit records. Scheduling, safety, deadlock, allocation, disk scheduling, routing, and concurrency demonstrations call the C++ subprocess; its results are computed rather than canned chart values.
+**Explore operating systems algorithms through a simulated disaster response.** ResQ-Dispatch gives an operator a synthetic incident queue, road network, response teams, supplies, and shelter capacity. It brings scheduling, resource contention, and synchronization into a scenario where the consequences are visible.
 
-Simulation defaults to Continuous mode and runs until paused or stopped, including beyond the former one-hour limit. Optional Timed mode is available in Simulation Control. Existing saved clocks and assignments are preserved.
+ResQ-Dispatch is a user-space educational web application. All incidents, geography, and response estimates are synthetic. The app runs locally and has no connection to emergency services.
 
-## Run locally
+![ResQ-Dispatch command center with synthetic incidents, responders, road network, and selected incident details](docs/screenshots/showcase/command-center.jpg)
 
-On Windows after completing setup, double-click `run.bat`. It starts the built app at `http://127.0.0.1:8000` and opens your browser after the server is ready. Keep its console open; Ctrl+C stops the server it started. If the app is already running, the launcher opens that instance. On a fresh installation, run the setup script below first.
+## What you can do
 
-Ubuntu prerequisites: Python 3.10+, Node.js 20+, npm, G++ with C++17 support, and optionally CMake. Install system packages first, then:
+- **Triage and dispatch.** Validate an incident, review a team and route recommendation, then approve the assignment. The backend reserves supplies and releases them when the response closes.
+- **Plan routes and manage capacity.** Inspect a bundled interactive map, calculate routes around blocked roads, track inventory, and allocate or release shelter places.
+- **Run scenarios.** Pause, step, or run the clock continuously. Compare alternative staffing, demand, supplies, and shelter capacity while preserving the baseline.
+- **Review the outcome.** Inspect analytics and audit records, and export CSV, JSON, or a printable PDF briefing.
 
-```bash
+| Dispatch and routing | Algorithm lab |
+| --- | --- |
+| ![Operator review of a dispatch recommendation and its route](docs/screenshots/showcase/dispatch-plan.jpg) | ![Computed Gantt timeline from the C++ scheduling lab](docs/screenshots/showcase/algorithm-lab.jpg) |
+
+See the [application gallery](docs/SHOWCASE.md) for triage, routes, resources, shelters, analytics, and what-if comparisons.
+
+## Operating systems lab
+
+| Concept | What the engine demonstrates |
+| --- | --- |
+| CPU scheduling | FCFS, SJF, priority, round robin, SRTF, preemptive priority, and multilevel feedback queues. Incidents become jobs and teams become simulated workers. Gantt charts show the scheduling decisions. |
+| Resource safety and deadlocks | Banker's algorithm checks whether a proposed allocation leaves a safe sequence. A wait-for graph illustrates cycle detection and simulated recovery. |
+| Memory and disk allocation | First, best, worst, and next fit place groups into capacity bins. FCFS, SSTF, SCAN, and C-SCAN illustrate disk head movement in a separate model. |
+| Synchronization | A native worker pool demonstrates bounded queues, mutual exclusion, counting semaphores, and orderly shutdown. |
+
+The engine also calculates Dijkstra and A* routes on the synthetic road network. Operational dispatch uses separate capability, stock, and reachability checks, with human approval.
+
+## How it runs
+
+The frontend uses **React, TypeScript, Vite, and Recharts**. **FastAPI and SQLAlchemy** own state in **SQLite**, with **Alembic** migrations. The backend sends JSON to a **C++17** subprocess for algorithm results. A WebSocket invalidates the browser's snapshot after changes, with polling as a fallback.
+
+~~~mermaid
+flowchart LR
+    UI["React command center"] -->|"HTTP operations"| API["FastAPI service"]
+    API -->|"SQLAlchemy transactions"| DB[("SQLite and Alembic")]
+    API -->|"JSON input"| Engine["C++17 executable"]
+    Engine -->|"JSON results"| API
+    Clock["Server simulation clock"] --> API
+    API -->|"WebSocket state invalidation"| UI
+    API --> Reports["CSV, JSON, and PDF reports"]
+~~~
+
+## Quick start
+
+From the repository root, use Python 3.10+, Node.js 22+ with npm, and a C++17 compiler. The first setup downloads locked dependencies, migrates a local database, and builds the frontend and engine. See the [installation guide](INSTALLATION.md) for toolchain installation, interpreter discovery, and troubleshooting.
+
+**Windows PowerShell**
+
+~~~powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
+.\run.bat
+~~~
+
+The Windows production launcher serves the built app at **http://127.0.0.1:8000**. For frontend development, use the documented PowerShell launcher.
+
+**Ubuntu**
+
+~~~bash
 bash scripts/setup.sh
 bash scripts/run.sh
-```
+~~~
 
-Open [the local app](http://127.0.0.1:5173). [FastAPI's interactive API reference](http://127.0.0.1:8000/docs) is available while the backend runs. Initial setup downloads packages. The running app uses bundled code and synthetic map data, without remote tiles, routing, or hosted fonts. The interactive Swagger UI at /docs loads assets from a CDN.
+The development dashboard is at **http://127.0.0.1:5173** and the backend at **http://127.0.0.1:8000**. The login screen lists a built-in demo account for the local synthetic database.
 
-On Windows, run `powershell -ExecutionPolicy Bypass -File scripts/setup.ps1`, then `powershell -ExecutionPolicy Bypass -File scripts/run.ps1` from the project directory. Setup tries the Python launcher and then Python on PATH. See [installation and troubleshooting](INSTALLATION.md) if discovery fails.
+## Tests and repository guide
 
-## Local demo accounts
+GitHub Actions builds Windows and Ubuntu, runs the native, API, frontend, and production Chromium suites, and runs the Ubuntu native engine with ASan and UBSan. The [testing guide](TESTING.md) lists local commands and verification evidence.
 
-| Username | Role | Password |
-| --- | --- | --- |
-| `admin` | Administrator | `ResQ-Demo-2026!` |
-| `dispatcher` | Dispatcher | `ResQ-Demo-2026!` |
-| `resource_manager` | Resource manager | `ResQ-Demo-2026!` |
-| `analyst` | Analyst | `ResQ-Demo-2026!` |
-
-These are deliberately documented demo credentials. Change them before any deployment outside a local demonstration. The supplied run scripts bind to the loopback interface.
-
-## Project guide
-
-| Area | Location |
+| Directory | Contents |
 | --- | --- |
-| React / TypeScript / Vite interface | `frontend/` |
-| FastAPI, persistence, dispatch and simulation | `backend/` |
-| C++17 algorithms and executable tests | `cpp-engine/` |
-| Installation and troubleshooting | [INSTALLATION.md](INSTALLATION.md) |
-| Architecture and data flow | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| API usage | [API_DOCUMENTATION.md](API_DOCUMENTATION.md) |
-| Verification and known limits | [TESTING.md](TESTING.md) |
-| Demo workflows | [docs/WORKFLOWS.md](docs/WORKFLOWS.md) |
-| OS explanation and synopsis mapping | [docs/VIVA.md](docs/VIVA.md) |
+| frontend/ | Command center, labs, and browser and frontend unit tests |
+| backend/ | API, dispatch and simulation services, SQLite models, and migrations |
+| cpp-engine/ | Native algorithms, engine tests, and benchmark harness |
+| data/ | Synthetic scenario snapshots and import samples |
+| tests/ and scripts/ | Backend verification and setup, launch, and packaging commands |
+| docs/ | Workflows, screenshots, OS concepts, and verification notes |
 
-Run `python scripts/package.py` to create `resq-dispatch-source.zip`. The ZIP contains files tracked by Git in the checkout. Build outputs, local settings, dependencies, and runtime databases belong outside the tracked tree. Rebuild the engine after extraction.
+[Architecture](ARCHITECTURE.md) · [API reference](API_DOCUMENTATION.md) · [Engine reference](cpp-engine/README.md) · [Demo walkthrough](docs/WORKFLOWS.md) · [Contributing](CONTRIBUTING.md)
 
-After building the frontend, FastAPI also serves the production application directly at [port 8000](http://127.0.0.1:8000/). Start it from the repository root with `.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000` (use `.venv\Scripts\python.exe` on Windows).
+## Scope and license
 
-Linked sample datasets for 25, 50, 100, 500 and 1,000 incidents are bundled under `data/scenarios/`. Importable incident samples are in `data/sample-csv/`. Reproduce these without changing the running database using `python scripts/generate_sample_data.py`. Browser verification evidence and optional Playwright instructions are in [docs/UI_VERIFICATION.md](docs/UI_VERIFICATION.md).
+The simulator uses a single local backend process and public demo accounts. OS lab outputs illustrate algorithm behavior and simulated time. They are educational estimates rather than operational emergency guidance. See [Security](SECURITY.md) for reporting and supported use.
 
-This repository is a substantial educational implementation. The verification report distinguishes tested behavior from unverified platform branches and incomplete advanced requirements; the broad master specification should not be read as a claim that every requested feature is complete.
+Distributed under the [MIT license](LICENSE). The bundled [nlohmann/json notice](cpp-engine/include/JSON-LICENSE.MIT) is included.

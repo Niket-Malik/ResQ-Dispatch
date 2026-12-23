@@ -51,7 +51,7 @@ vector<vector<int>> quantity_matrix(const json& values) {
     for (auto& row:values) result.push_back(quantities(row));
     return result;
 }
-string upper(string s){for(char& c:s){if(c=='-'||c==' ')c='_';else c=toupper(c);}return s;}
+string upper(string s){for(char& c:s){if(c=='-'||c==' ')c='_';else c=static_cast<char>(toupper(static_cast<unsigned char>(c)));}return s;}
 json schedule(const json& in){
  string policy=upper(in.value("algorithm",string("FCFS")));set<string> supported={"FCFS","SJF","PRIORITY","RR","SRTF","PREEMPTIVE_PRIORITY","MLFQ"};if(!supported.count(policy))throw runtime_error("Unknown scheduling policy");
  auto input=in.at("jobs");if(!input.is_array()||input.size()>10000)throw runtime_error("jobs must be an array with at most 10000 elements");
@@ -188,38 +188,50 @@ json banker(const json &in) {
 }
 json deadlock(const json &in) {
     map<string, vector<string>> graph;
-    for (auto it = in.at("graph").begin(); it != in.at("graph").end(); ++it) {
-        for (auto &v : it.value())
-            graph[it.key()].push_back(sid(v));
-        if (it.value().empty())
-            graph[it.key()] = {};
+    const auto &dependencies = in.at("graph");
+    if (!dependencies.is_object())
+        throw runtime_error("Graph must map task IDs to arrays of dependencies");
+    for (auto it = dependencies.begin(); it != dependencies.end(); ++it) {
+        if (!it.value().is_array())
+            throw runtime_error("Task dependencies must be arrays");
+        auto &neighbors = graph[it.key()];
+        for (const auto &dependency : it.value())
+            neighbors.push_back(sid(dependency));
     }
+
     map<string, int> color;
-    vector<string> stack, cycle;
-    function<bool(string)> dfs = [&](string v) {
-        color[v] = 1;
-        stack.push_back(v);
-        for (auto &u : graph[v]) {
-            if (color[u] == 0) {
-                if (dfs(u))
-                    return true;
-            } else if (color[u] == 1) {
-                auto at = find(stack.begin(), stack.end(), u);
-                cycle.assign(at, stack.end());
-                cycle.push_back(u);
-                return true;
+    vector<string> cycle;
+    vector<pair<string, size_t>> stack;
+    for (const auto &entry : graph) {
+        const string &root = entry.first;
+        if (color[root] != 0)
+            continue;
+        stack.emplace_back(root, 0);
+        color[root] = 1;
+        while (!stack.empty() && cycle.empty()) {
+            auto &frame = stack.back();
+            const auto &neighbors = graph[frame.first];
+            if (frame.second == neighbors.size()) {
+                color[frame.first] = 2;
+                stack.pop_back();
+                continue;
+            }
+            const auto &next = neighbors[frame.second++];
+            if (color[next] == 0) {
+                color[next] = 1;
+                stack.emplace_back(next, 0);
+            } else if (color[next] == 1) {
+                const auto start = find_if(stack.begin(), stack.end(), [&](const auto &item) {
+                    return item.first == next;
+                });
+                for (auto item = start; item != stack.end(); ++item)
+                    cycle.push_back(item->first);
+                cycle.push_back(next);
             }
         }
-        stack.pop_back();
-        color[v] = 2;
-        return false;
-    };
-    vector<string> nodes;
-    for (auto &p : graph)
-        nodes.push_back(p.first);
-    for (auto &v : nodes)
-        if (color[v] == 0 && dfs(v))
+        if (!cycle.empty())
             break;
+    }
     json original = cycle;
     json recovery = nullptr;
     if (!cycle.empty() && in.value("recover", false)) {
@@ -244,16 +256,13 @@ json deadlock(const json &in) {
             {"model", "wait-for graph with single-instance exclusive resources; cycles imply deadlock"}};
 }
 json allocate(const json &in) {
-    auto cap = in.at("capacities").get<vector<int>>(), dem = in.at("demands").get<vector<int>>();
+    auto cap = quantities(in.at("capacities")), dem = quantities(in.at("demands"));
     string algo = upper(in.value("algorithm", string("FIRST_FIT")));
     if (algo != "FIRST_FIT" && algo != "BEST_FIT" && algo != "WORST_FIT" && algo != "NEXT_FIT")
         throw runtime_error("Unknown allocation policy");
     long long total = 0, used = 0;
-    for (int v : cap) {
-        if (v < 0)
-            throw runtime_error("Negative capacity");
+    for (int v : cap)
         total += v;
-    }
     json placements = json::array(), un = json::array();
     int next = 0;
     for (int d = 0; d < int(dem.size()); d++) {
@@ -297,12 +306,12 @@ json allocate(const json &in) {
              "Non-splitting groups in reusable capacity bins; remaining capacity is not inherently waste"}};
 }
 json disk(const json &in) {
-    auto req = in.at("requests").get<vector<int>>();
+    auto req = quantities(in.at("requests"));
     int head = bounded(in, "head", 50, 0, 100000), maxc = bounded(in, "max_cylinder", 199, 0, 100000);
     if (head > maxc)
         throw runtime_error("Head beyond final cylinder");
     for (int v : req)
-        if (v < 0 || v > maxc)
+        if (v > maxc)
             throw runtime_error("Request outside disk");
     string algo = upper(in.value("algorithm", string("FCFS")));
     bool up = in.value("direction", string("up")) != "down";

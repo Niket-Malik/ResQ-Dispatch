@@ -208,6 +208,12 @@ test("shelter allocation updates occupied capacity", async ({ page }) => {
   await expect(page.locator(".stat-card").nth(1).locator("strong")).toHaveText(
     String(before + 2),
   );
+  await page.setViewportSize({ width: 390, height: 844 });
+  const assignments = page.getByRole("region", { name: "Active shelter assignments" });
+  await expect(assignments).toBeVisible();
+  await assignments.focus();
+  await expect(assignments).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
 test("all non-scheduling labs calculate their inputs", async ({ page }) => {
@@ -305,4 +311,33 @@ test("selected historical incident has a marker and routes follow selection", as
   await expect(page.getByTestId("selected-incident-route")).toHaveCount(0);
   await page.locator(".detail-panel").getByRole("button", { name: "Route", exact: true }).click();
   await expect(page.locator(".route-summary")).toHaveCount(0);
+});
+
+test("keyboard map selection and mobile timeline remain usable", async ({ page }) => {
+  const marker = page.locator('.map-marker[aria-label^="Select "]').last();
+  const incidentId = (await marker.getAttribute("aria-label"))?.split(" ").at(-1);
+  expect(incidentId).toBeTruthy();
+  await marker.focus();
+  await expect(marker).toBeFocused();
+  await marker.press("Space");
+  await expect(page.locator(".detail-heading .mono")).toHaveText(incidentId!);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "OS Algorithm Lab", exact: true }).click();
+  await page.getByRole("button", { name: "Run policy on scenario" }).click();
+  const timeline = page.getByRole("region", { name: "Scheduling timeline" });
+  await expect(timeline).toBeVisible();
+  await timeline.focus();
+  await expect(timeline).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test("analytics charts and what-if comparison render computed data", async ({ page }) => {
+  await page.locator(".nav-rail").getByRole("button", { name: "Analytics", exact: true }).click();
+  await expect(page.locator(".recharts-bar-rectangle").first()).toBeVisible();
+  await expect(page.locator(".recharts-pie-sector path").first()).toBeVisible();
+  await page.getByRole("button", { name: "Compare scenario", exact: true }).click();
+  const result = page.getByRole("region", { name: "JSON result" });
+  await expect(result).toContainText('"baseline"');
+  await expect(result).toContainText('"modified"');
 });
